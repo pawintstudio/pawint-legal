@@ -8,7 +8,7 @@
 <!--
   작성 메모 (공개 페이지에 보이지 않음)
   - 2026-11-29 게시. 근거는 RuneBound 저장소 Assets/RuneBound/Scripts/Services/ (2026-11-29 기준)와 Design/약관-개인정보-초안.md의 근거 표.
-  - 로그인은 Unity Authentication 게스트(익명) 계정뿐이다. Google Play 게임즈·Game Center 연결(RunePlatformLogin.cs)은 아직 「준비 중」이라 적지 않았다. 연결을 켜는 빌드를 내기 전에 1·4·5절과 삭제 페이지에 추가할 것.
+  - 로그인은 Unity Authentication 게스트(익명) 계정이 기본이고, Android는 Google Play 게임즈를 그 계정에 연결할 수 있다(RunePlatformLogin.cs, 2026-12-22 추가). Game Center 연결은 iOS 출시 전에 1·4·5절에 추가할 것.
   - 광고는 보상형만(RuneServiceConfig: 배너·전면 단위 없음). 네트워크는 Assets/LevelPlay/Editor의 어댑터(Unity Ads, Google AdMob, Meta Audience Network)만. 어댑터를 추가하면 표 세 곳을 같이 고칠 것.
   - Firebase Crashlytics 등 오류 수집 SDK는 없다(HoneyBits와 다름).
   - 법률 자문을 대신하지 않음.
@@ -53,7 +53,7 @@
 
 <header class="top">
   <h1>RuneBound 개인정보처리방침<br><span style="font-size:.8em">Privacy Policy</span></h1>
-  <div class="meta">Pawint Studio · 시행일 / Effective date: 2026-11-29</div>
+  <div class="meta">Pawint Studio · 시행일 / Effective date: 2026-12-29</div>
   <nav class="lang"><a href="#ko">한국어</a><a href="#en">English</a></nav>
 </header>
 
@@ -62,13 +62,14 @@
 
 <p>Pawint Studio(이하 "회사")는 모바일 게임 <strong>RuneBound(룬바운드)</strong>(이하 "게임")를 이용하는 분의 개인정보를 소중히 다루며, 「개인정보 보호법」 등 관련 법령을 준수합니다. 이 방침은 게임이 어떤 정보를 어떤 목적으로 처리하는지, 누구와 공유하는지, 이용자가 어떤 권리를 가지는지 설명합니다.</p>
 
-<div class="note">요약: 게임은 이름·이메일·전화번호·정확한 위치·연락처 입력을 요구하지 않습니다. 이용약관과 이 방침에 동의하면 익명 <strong>게스트 계정</strong>이 만들어지고, 그 <strong>게임 플레이어 ID</strong>로 진행을 저장합니다. 보상형 광고를 위해 <strong>광고 ID·기기 정보</strong> 등이 자동으로 처리됩니다. 인터넷에 연결되지 않아도 이 기기에 저장하며 플레이할 수 있습니다.</div>
+<div class="note">요약: 게임은 이름·이메일·전화번호·정확한 위치·연락처 입력을 요구하지 않습니다. 이용약관과 이 방침에 동의하면 익명 <strong>게스트 계정</strong>이 만들어지고, 그 <strong>게임 플레이어 ID</strong>로 진행을 저장합니다. Android에서는 <strong>Google Play 게임즈</strong> 계정을 연결해 진행을 이어 갈 수 있습니다. 보상형 광고를 위해 <strong>광고 ID·기기 정보</strong> 등이 자동으로 처리됩니다. 인터넷에 연결되지 않아도 이 기기에 저장하며 플레이할 수 있습니다.</div>
 
 <h2>1. 처리하는 정보</h2>
 <p>게임을 처음 시작할 때 이용약관과 개인정보처리방침 동의를 받습니다. 동의하기 전에는 게임 서버에 연결하지 않고, 이용 통계를 보내지 않으며, 광고 SDK를 시작하지 않습니다.</p>
 <div class="table-wrap"><table>
   <tr><th>구분</th><th>항목</th><th>수집 방법</th></tr>
   <tr><td>게임 계정·진행</td><td>게임 플레이어 ID(익명), 로그인 세션 정보, 게임 진행 데이터(골드·젬·재료 보유량, 영웅과 성장 상태, 스테이지 기록, 편성, 월정액·패스 상태, 구매 지급 기록)</td><td>약관 동의 뒤 게스트 계정 생성, 판이 끝날 때·구매 직후·앱을 내릴 때 클라우드 저장 (Unity Gaming Services)</td></tr>
+  <tr><td>Google Play 게임즈 연결 (Android)</td><td>Google Play 게임즈 플레이어 ID, 표시 이름, 일회용 인증 코드</td><td>게임을 시작할 때 이 기기가 Google Play 게임즈에 이미 로그인되어 있거나 설정에서 「연결」을 누르면 받아, 게임 계정을 확인하고 연결하기 위해 Unity Authentication으로 보냄. 표시 이름은 연결할 계정을 확인하는 화면에 보여 줌. Google 비밀번호와 이메일은 받지 않음</td></tr>
   <tr><td>서버 확인</td><td>플랫폼(Android·iOS), 앱 버전</td><td>게임을 시작할 때 서버 시간·점검·최소 버전 확인 (Unity Cloud Code)</td></tr>
   <tr><td>결제</td><td>구매 상품, 구매 시각, 스토어 거래 번호, 영수증, 계정 토큰(게임 플레이어 ID로 만든 되돌릴 수 없는 해시 값)</td><td>Google Play·App Store 결제 시스템을 통해 전달되며, 영수증은 확인을 위해 Unity Cloud Code를 거쳐 Google·Apple 서버로 보냄 (카드 번호 등 결제수단 정보는 회사가 받지 않음)</td></tr>
   <tr><td>광고</td><td>광고 ID(Google 광고 ID, iOS는 추적을 허용한 경우의 IDFA), IP 주소, 기기 정보(모델, OS 버전, 언어, 통신사, 화면 크기 등), 광고 노출·시청 기록 등 앱 내 상호작용, IP로 추정한 대략적 위치(국가·도시 수준), 게임 플레이어 ID</td><td>보상형 광고를 준비·표시할 때 광고 SDK가 자동 수집 (Unity LevelPlay 및 연동 광고 네트워크)</td></tr>
@@ -80,7 +81,7 @@
 
 <h2>2. 처리 목적</h2>
 <ul>
-  <li>게임 제공: 게스트 계정 생성과 로그인, 진행 저장과 클라우드에서 불러오기, 서버 시간 기준 일일 보상·광고 횟수 계산, 점검·업데이트 안내</li>
+  <li>게임 제공: 게스트 계정 생성과 로그인, Google Play 게임즈 계정 연결, 진행 저장과 클라우드에서 불러오기, 서버 시간 기준 일일 보상·광고 횟수 계산, 점검·업데이트 안내</li>
   <li>인앱 결제 처리: 영수증 확인, 상품 지급, 중복·부정 지급 방지, 월정액·패스 상태 유지, 환불·분쟁 대응</li>
   <li>광고 제공: 이용자가 직접 고른 보상형 광고 게재와 보상 지급, 광고 성과 측정, 맞춤형 광고(이용자가 허용한 경우)</li>
   <li>부정 이용 방지 및 보안: 광고 사기·결제 부정 탐지</li>
@@ -104,10 +105,11 @@
 <p>회사는 이용자의 정보를 판매하지 않습니다. 게임 운영을 위해 아래 사업자에게 처리를 위탁하거나, 광고 사업자가 광고 SDK를 통해 정보를 직접 수집합니다.</p>
 <div class="table-wrap"><table>
   <tr><th>받는 자</th><th>역할·목적</th><th>항목</th><th>개인정보처리방침</th></tr>
-  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics)</td><td>게스트 계정 인증, 게임 진행 저장, 서버 시간·버전 확인, 영수증 확인, 이용 통계 (처리 위탁)</td><td>게임 플레이어 ID, 게임 진행 데이터, 구매 정보, 기기 정보, 이용 통계 항목</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics)</td><td>게스트 계정과 Google Play 게임즈 인증, 게임 진행 저장, 서버 시간·버전 확인, 영수증 확인, 이용 통계 (처리 위탁)</td><td>게임 플레이어 ID, Google Play 게임즈 플레이어 ID와 인증 코드, 게임 진행 데이터, 구매 정보, 기기 정보, 이용 통계 항목</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
   <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>광고 미디에이션: 여러 광고 네트워크 중 보상형 광고 선택·게재, 성과 측정, 사기 방지</td><td>광고 ID, IP, 기기 정보, 앱 내 상호작용, 대략적 위치, 게임 플레이어 ID</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">ironSource Mobile Privacy Policy</a></td></tr>
   <tr><td>LevelPlay 연동 광고 네트워크: Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>광고 게재, 성과 측정, 맞춤형 광고, 사기 방지</td><td>위 광고 항목과 동일</td><td>각 사 개인정보처리방침</td></tr>
   <tr><td>Google LLC (User Messaging Platform)</td><td>유럽경제지역·영국·스위스 맞춤형 광고 동의 양식(Google 인증 동의 관리 플랫폼)</td><td>동의 여부(TCF 동의 문자열), 기기 정보, IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play 게임즈)</td><td>Android 플랫폼 로그인</td><td>Google Play 게임즈 플레이어 ID, 표시 이름, 인증 정보</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
   <tr><td>Google LLC (Google Play 결제 시스템)</td><td>Android 인앱 결제 처리와 영수증 확인</td><td>구매 상품, 주문 번호, 구매 토큰 (결제수단 정보는 Google이 직접 처리)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
   <tr><td>Apple Inc. (App Store)</td><td>iOS 인앱 결제 처리와 영수증 확인</td><td>구매 상품, 거래 번호, 영수증 (결제수단 정보는 Apple이 직접 처리)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
 </table></div>
@@ -116,11 +118,12 @@
 <p>게임 서비스 제공과 광고 게재를 위해 아래와 같이 정보가 국외로 이전됩니다. 이전은 게임 실행 중 네트워크를 통해 수시로 이루어집니다. 이전을 원하지 않으면 게임 이용을 중단하고 앱을 삭제할 수 있으며, 이 경우 게임을 이용할 수 없습니다.</p>
 <div class="table-wrap"><table>
   <tr><th>이전받는 자 (연락처)</th><th>이전 국가</th><th>이전 항목</th><th>이전 목적</th><th>보유·이용 기간</th></tr>
-  <tr><td>Unity Technologies (dpo@unity3d.com)</td><td>미국 등 Unity 서버 소재국</td><td>게임 플레이어 ID, 게임 진행 데이터, 구매 정보, 기기 정보, 이용 통계 항목</td><td>로그인, 진행 저장, 서버 확인, 영수증 확인, 이용 통계</td><td>이용 기간 또는 삭제 요청 시까지</td></tr>
+  <tr><td>Unity Technologies (dpo@unity3d.com)</td><td>미국 등 Unity 서버 소재국</td><td>게임 플레이어 ID, Google Play 게임즈 플레이어 ID와 인증 코드, 게임 진행 데이터, 구매 정보, 기기 정보, 이용 통계 항목</td><td>로그인, 진행 저장, 서버 확인, 영수증 확인, 이용 통계</td><td>이용 기간 또는 삭제 요청 시까지</td></tr>
   <tr><td>ironSource Mobile Ltd. / Unity LevelPlay (dpo@unity3d.com)</td><td>이스라엘, 미국 등</td><td>광고 ID, IP, 기기 정보, 앱 내 상호작용, 대략적 위치, 게임 플레이어 ID</td><td>광고 미디에이션, 성과 측정, 사기 방지</td><td>해당 사 방침에 따름</td></tr>
   <tr><td>Unity Ads (Unity Technologies, dpo@unity3d.com)</td><td>미국 등 Unity 서버 소재국</td><td>위와 동일</td><td>광고 게재</td><td>해당 사 방침에 따름</td></tr>
   <tr><td>Google LLC (Google AdMob · User Messaging Platform)</td><td>미국 등 Google 서버 소재국</td><td>광고 ID, IP, 기기 정보, 앱 내 상호작용, 대략적 위치, 맞춤형 광고 동의 여부</td><td>광고 게재, 성과 측정, 유럽 동의 양식</td><td>해당 사 방침에 따름</td></tr>
   <tr><td>Meta Platforms, Inc. (Meta Audience Network)</td><td>미국 등 Meta 서버 소재국</td><td>광고 ID, IP, 기기 정보, 앱 내 상호작용, 대략적 위치</td><td>광고 게재, 성과 측정</td><td>해당 사 방침에 따름</td></tr>
+  <tr><td>Google LLC (Google Play 게임즈)</td><td>미국 등 Google 서버 소재국</td><td>Google Play 게임즈 플레이어 ID, 표시 이름, 인증 정보</td><td>플랫폼 로그인</td><td>해당 사 방침에 따름</td></tr>
   <tr><td>Google LLC (Google Play)</td><td>미국</td><td>구매 상품, 주문 번호, 구매 토큰</td><td>결제 처리, 영수증 확인</td><td>해당 사 방침 및 관련 법령에 따름</td></tr>
   <tr><td>Apple Inc. (App Store)</td><td>미국</td><td>구매 상품, 거래 번호, 영수증</td><td>결제 처리, 영수증 확인</td><td>해당 사 방침 및 관련 법령에 따름</td></tr>
 </table></div>
@@ -185,7 +188,7 @@
 <h2>13. 문의</h2>
 <p>Pawint Studio · 이메일 pawintstudio@gmail.com · 웹사이트 https://pawintstudio.github.io/pawint-legal/</p>
 
-<p class="meta">시행일: 2026년 11월 29일 (2026년 11월 29일 제정)</p>
+<p class="meta">시행일: 2026년 12월 29일 (2026년 11월 29일 제정 · 2026년 12월 22일 공지: Android의 Google Play 게임즈 로그인 항목 추가)</p>
 </section>
 
 <!-- ===================== English ===================== -->
@@ -193,13 +196,14 @@
 
 <p>Pawint Studio ("we", "us") respects the privacy of players of the mobile game <strong>RuneBound</strong> (the "Game"). This policy explains what information the Game processes, why, who it is shared with, and what choices you have. If the Korean and English versions differ, the Korean version prevails for users in Korea.</p>
 
-<div class="note">The Game does not ask you to enter your name, email, phone number, precise location or contacts. When you accept the Terms and this policy, an anonymous <strong>guest account</strong> is created and its <strong>game player ID</strong> is used to save your progress. <strong>Advertising ID and device information</strong> are used to show rewarded ads. You can play offline; progress is then saved on your device.</div>
+<div class="note">The Game does not ask you to enter your name, email, phone number, precise location or contacts. When you accept the Terms and this policy, an anonymous <strong>guest account</strong> is created and its <strong>game player ID</strong> is used to save your progress. On Android you can link your <strong>Google Play Games</strong> account to keep your progress. <strong>Advertising ID and device information</strong> are used to show rewarded ads. You can play offline; progress is then saved on your device.</div>
 
 <h2>1. Information we process</h2>
 <p>The Game asks you to accept the Terms of Service and this Privacy Policy when you first start it. Until you do, it does not connect to the game servers, send usage statistics or start the ad SDK.</p>
 <div class="table-wrap"><table>
   <tr><th>Category</th><th>Data</th><th>How it is collected</th></tr>
   <tr><td>Game account &amp; progress</td><td>Game player ID (anonymous), sign-in session; game progress (gold, gems and materials held, heroes and their growth, stage records, formations, monthly pass and pass state, purchase delivery records)</td><td>Guest account created after you accept the Terms; cloud save after each run, after a purchase and when the app goes to the background (Unity Gaming Services)</td></tr>
+  <tr><td>Google Play Games link (Android)</td><td>Google Play Games player ID, display name, one-time authorization code</td><td>Received when the Game starts if this device is already signed in to Google Play Games, or when you choose to link it in Settings; sent to Unity Authentication to verify and link your game account. The display name is shown on the screen where you confirm the account to link. We do not receive your Google password or email address</td></tr>
   <tr><td>Server check</td><td>Platform (Android/iOS), app version</td><td>When the Game starts, to check server time, maintenance and minimum version (Unity Cloud Code)</td></tr>
   <tr><td>Purchases</td><td>Product purchased, time of purchase, store transaction ID, receipt, account token (an irreversible hash made from your game player ID)</td><td>Provided through Google Play or App Store billing; receipts are sent through Unity Cloud Code to Google or Apple for verification (we never receive your card or payment details)</td></tr>
   <tr><td>Advertising</td><td>Advertising ID (Google Advertising ID; on iOS, IDFA only if you allow tracking), IP address, device information (model, OS version, language, carrier, screen size, etc.), ad interactions (impressions, views), approximate location derived from IP (country/city level), game player ID</td><td>Collected automatically by ad SDKs when a rewarded ad is prepared or shown (Unity LevelPlay and its mediated ad networks)</td></tr>
@@ -211,7 +215,7 @@
 
 <h2>2. Why we use it</h2>
 <ul>
-  <li>To run the Game: create and sign in to your guest account, save and load progress, count daily rewards and ad limits by server time, announce maintenance and updates</li>
+  <li>To run the Game: create and sign in to your guest account, link your Google Play Games account, save and load progress, count daily rewards and ad limits by server time, announce maintenance and updates</li>
   <li>To process in-app purchases: verify receipts, deliver items, prevent duplicate or fraudulent delivery, keep monthly pass and pass state, handle refunds and disputes</li>
   <li>To show ads: serve the rewarded ads you choose and grant their rewards, measure ad performance, and personalize ads where permitted</li>
   <li>Fraud prevention and security: detect ad fraud and purchase abuse</li>
@@ -234,10 +238,11 @@
 <p>We do not sell your personal information. We use the following service providers, and ad providers collect data directly through their SDKs.</p>
 <div class="table-wrap"><table>
   <tr><th>Recipient</th><th>Role / purpose</th><th>Data</th><th>Privacy policy</th></tr>
-  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics)</td><td>Guest account authentication, cloud save, server time and version check, receipt verification, usage statistics (service provider)</td><td>Game player ID, game progress, purchase data, device information, usage statistics data</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics)</td><td>Guest account and Google Play Games authentication, cloud save, server time and version check, receipt verification, usage statistics (service provider)</td><td>Game player ID, Google Play Games player ID and authorization code, game progress, purchase data, device information, usage statistics data</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
   <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>Ad mediation: selecting and serving rewarded ads from multiple networks, measurement, fraud prevention</td><td>Advertising ID, IP, device info, ad interactions, approximate location, game player ID</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">ironSource Mobile Privacy Policy</a></td></tr>
   <tr><td>Ad networks mediated by LevelPlay: Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>Ad serving, measurement, personalized ads, fraud prevention</td><td>Same as above</td><td>See each network's privacy policy</td></tr>
   <tr><td>Google LLC (User Messaging Platform)</td><td>Personalized-ads consent form in the EEA, the UK and Switzerland (Google-certified consent management platform)</td><td>Your consent choices (TCF consent string), device info, IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Games)</td><td>Android platform sign-in</td><td>Google Play Games player ID, display name, authentication information</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
   <tr><td>Google LLC (Google Play Billing)</td><td>Android payment processing and receipt verification</td><td>Product, order ID, purchase token (payment details are handled by Google)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
   <tr><td>Apple Inc. (App Store)</td><td>iOS payment processing and receipt verification</td><td>Product, transaction ID, receipt (payment details are handled by Apple)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
 </table></div>
@@ -287,7 +292,7 @@
 <h2>12. Contact</h2>
 <p>Pawint Studio · Email pawintstudio@gmail.com · Website https://pawintstudio.github.io/pawint-legal/</p>
 
-<p class="meta">Effective date: November 29, 2026 (first published November 29, 2026)</p>
+<p class="meta">Effective date: December 29, 2026 (first published November 29, 2026; notice of change posted December 22, 2026: added Google Play Games sign-in on Android)</p>
 </section>
 
 <footer>© 2026 Pawint Studio · RuneBound</footer>
