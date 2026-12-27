@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line Arcana Privacy Policy / 개인정보처리방침</title>
+<meta name="description" content="Line Arcana (Pawint Studio) Privacy Policy / 개인정보처리방침">
+<style>
+  :root {
+    --bg: #fbfdfb; --fg: #1d2a29; --muted: #5a6b69; --accent: #14786f;
+    --card: #ffffff; --line: #d3e2de; --note: #e4f3ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121a1a; --fg: #e8efec; --muted: #a3b5b1; --accent: #7fd1c4;
+      --card: #182322; --line: #2b3b39; --note: #1c2e2b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
+  header.top { border-bottom: 3px solid var(--accent); margin-bottom: 24px; padding-bottom: 12px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 36px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  .meta { color: var(--muted); font-size: .92rem; }
+  a { color: var(--accent); }
+  .table-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--note); }
+  .note { background: var(--note); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 4px; margin: 12px 0; }
+  .lang-section + .lang-section { margin-top: 64px; padding-top: 24px; border-top: 3px solid var(--accent); }
+  ul { padding-left: 1.3em; }
+  footer { margin-top: 48px; color: var(--muted); font-size: .85rem; text-align: center; }
+  /* 언어 탭 (허니비츠 문서와 같은 모양). 스크립트가 꺼져 있으면 영어, 한국어 순서로 모두 보인다. */
+  nav.lang { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 2px solid var(--line); overflow-x: auto; }
+  nav.lang a { flex: none; padding: 10px 18px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 600; text-decoration: none; }
+  nav.lang a:hover { color: var(--fg); }
+  nav.lang a[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  h1 span[data-lang], .meta span[data-lang] { display: block; }
+  h1 { word-break: keep-all; }
+  html.tabs:lang(en) [data-lang="ko"], html.tabs:lang(ko) [data-lang="en"] { display: none; }
+  /* scroll-margin-top: 주소에 #ko · #en이 있어도 제목과 탭부터 보인다. */
+  html.tabs .lang-section { margin-top: 0; padding-top: 0; border-top: 0; scroll-margin-top: 100vh; }
+</style>
+<script>
+  // 보여 줄 언어: 주소 끝의 #ko · #en, 없으면 한국어 기기는 한국어, 나머지는 모두 영어.
+  (function () {
+    var hash = location.hash.slice(1);
+    var korean = /^ko\b/i.test(navigator.language || "");
+    document.documentElement.lang = hash === "ko" || hash === "en" ? hash : korean ? "ko" : "en";
+    document.documentElement.className = "tabs";
+  })();
+</script>
+</head>
+<body>
+<main>
+
+<header class="top">
+  <h1><span data-lang="en" lang="en">Line Arcana Privacy Policy</span><span data-lang="ko" lang="ko">Line Arcana 개인정보처리방침</span></h1>
+  <div class="meta"><span data-lang="en" lang="en">Pawint Studio · Published December 28, 2026</span><span data-lang="ko" lang="ko">Pawint Studio · 2026년 12월 28일 게시</span></div>
+</header>
+
+<nav class="lang" aria-label="Language">
+  <a id="tab-en" href="#en" lang="en">English</a>
+  <a id="tab-ko" href="#ko" lang="ko">한국어</a>
+</nav>
+
+<!-- ===================== English ===================== -->
+<section class="lang-section" id="en" data-lang="en" lang="en">
+
+<p>Pawint Studio ("we", "us") respects the privacy of players of the mobile game <strong>Line Arcana</strong> (the "Game"). This policy explains what information the Game processes, why, who it is shared with, and what choices you have. If the Korean and English versions differ, the Korean version prevails for users in Korea.</p>
+
+<div class="note">The Game does not ask you to enter your name, email, phone number, precise location or contacts. When you accept the Terms and this policy, an anonymous <strong>guest account</strong> is created and its <strong>game player ID</strong> is used to save your progress. On Android you can link your <strong>Google Play Games</strong> account to keep your progress. <strong>Advertising ID and device information</strong> are used to show rewarded ads. You can play offline; progress is then saved on your device.</div>
+
+<h2>1. Information we process</h2>
+<p>The Game asks you to accept the Terms of Service and this Privacy Policy when you first start it. Until you do, it does not connect to the game servers, send usage statistics or start the ad SDK.</p>
+<div class="table-wrap"><table>
+  <tr><th>Category</th><th>Data</th><th>How it is collected</th></tr>
+  <tr><td>Game account &amp; progress</td><td>Game player ID (anonymous), sign-in session; game progress (story and battle records, stars and best results, album, story choices and endings, ribbons and tickets held, cosmetics, achievements and daily records, bundles owned, purchase delivery records, counts of screens viewed and purchase attempts); a random device ID made by the Game to tell your devices apart</td><td>Guest account created after you accept the Terms; cloud save after each battle, after a purchase and when the app goes to the background (Unity Gaming Services)</td></tr>
+  <tr><td>Google Play Games link (Android)</td><td>Google Play Games player ID, display name, one-time authorization code</td><td>Received when the Game starts if this device is already signed in to Google Play Games, or when you choose to link it in Settings; sent to Unity Authentication to verify and link your game account. The display name is shown on the screen where you confirm the account to link. We do not receive your Google password or email address</td></tr>
+  <tr><td>Server check</td><td>Platform (Android/iOS), app version</td><td>When the Game starts, to check server time and minimum version (Unity Cloud Code)</td></tr>
+  <tr><td>Purchases</td><td>Product purchased, price and currency, time of purchase, store transaction ID, receipt, account token (an irreversible hash made from your game player ID)</td><td>Processed through Google Play or App Store billing; the account token is sent to the store with the purchase to tell which game account made it. The product, time and transaction ID are kept in your game progress to prevent duplicate delivery. Unity In-App Purchasing, which provides the purchase feature, sends the receipt and purchase details to Unity for purchase statistics, together with your game player ID, installation ID and device information (we never receive your card or payment details)</td></tr>
+  <tr><td>Advertising</td><td>Advertising ID (Google Advertising ID; on iOS, IDFA only if you allow tracking), IP address, device information (model, OS version, language, carrier, screen size, etc.), ad interactions (impressions, views), approximate location derived from IP (country/city level), game player ID</td><td>Collected automatically by ad SDKs when a rewarded ad is prepared or shown (Unity LevelPlay and its mediated ad networks)</td></tr>
+  <tr><td>Ad consent record</td><td>EEA/UK/Switzerland: your choices in Google's consent form (TCF consent string); iOS: tracking permission; your in-game personalized-ads choice</td><td>Stored on your device</td></tr>
+  <tr><td>Usage statistics</td><td>Game player ID, installation ID, session start and end times and play time, device information (model, OS version, language), app version, country derived from IP; gameplay records (first-launch steps, battle start, result and first win, episodes opened, bundle page views, purchase starts, results and restores, rewarded ad selections, completions, failures and grants, daily promise rewards, account link results, how saves from two devices were settled, ad consent results &mdash; numbers and IDs only)</td><td>Collected by Unity Analytics after you accept the Terms (not collected on devices whose region or time zone indicates the EEA, the UK or Switzerland)</td></tr>
+  <tr><td>Device settings</td><td>Sound, vibration and display settings, reading position, accepted terms version, ad choice</td><td>Stored on your device only (not sent to servers)</td></tr>
+</table></div>
+<p>We do not collect your name, email address, phone number, precise location, contacts or photos. If you email us, we receive your email address and message only for the purpose of answering you. The in-game contact button fills in your Player ID, app version, device model and OS version in the draft; you can remove them before sending. The Game does not use a crash-reporting SDK.</p>
+
+<h2>2. Why we use it</h2>
+<ul>
+  <li>To run the Game: create and sign in to your guest account, link your Google Play Games account, save and load progress, keep an account on one device at a time, count ad limits by server time, announce updates</li>
+  <li>To process in-app purchases: confirm purchases, deliver items, prevent duplicate or fraudulent delivery, restore purchased bundles, handle refunds and disputes</li>
+  <li>To show ads: serve the rewarded ads you choose and grant their rewards, measure ad performance, and personalize ads where permitted</li>
+  <li>Fraud prevention and security: detect ad fraud and purchase abuse</li>
+  <li>To improve the Game: game balance and quality, usage statistics (active players, retention) and purchase statistics</li>
+  <li>To answer your emails and handle deletion requests</li>
+</ul>
+
+<h2>3. Retention</h2>
+<div class="table-wrap"><table>
+  <tr><th>Data</th><th>Retention</th></tr>
+  <tr><td>Game player ID and game progress</td><td>While you use the Game; deleted immediately when you delete your account in the Game, or within 30 days after a verified email request</td></tr>
+  <tr><td>Usage statistics</td><td>Under Unity Analytics' retention policy; when you delete your account, we ask Unity to delete that player's analytics data</td></tr>
+  <tr><td>Game data stored on your device</td><td>Removed when you uninstall the app</td></tr>
+  <tr><td>Advertising data</td><td>As set out in each ad provider's privacy policy</td></tr>
+  <tr><td>Purchase records</td><td>As required by law (e.g., 5 years for payment and supply records and 3 years for complaint/dispute records under the Korean Act on Consumer Protection in Electronic Commerce)</td></tr>
+  <tr><td>Support emails</td><td>1 year after the inquiry is resolved</td></tr>
+</table></div>
+
+<h2>4. Third parties</h2>
+<p>We do not sell your personal information. We use the following service providers, and ad providers collect data directly through their SDKs.</p>
+<div class="table-wrap"><table>
+  <tr><th>Recipient</th><th>Role / purpose</th><th>Data</th><th>Privacy policy</th></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics, In-App Purchasing)</td><td>Guest account and Google Play Games authentication, cloud save, server time and version check, usage statistics, purchase statistics (service provider)</td><td>Game player ID, Google Play Games player ID and authorization code, game progress, purchase data (including receipts), device information, usage statistics data</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>Ad mediation: selecting and serving rewarded ads from multiple networks, measurement, fraud prevention</td><td>Advertising ID, IP, device info, ad interactions, approximate location, game player ID</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">ironSource Mobile Privacy Policy</a></td></tr>
+  <tr><td>Ad networks mediated by LevelPlay: Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>Ad serving, measurement, personalized ads, fraud prevention</td><td>Same as above</td><td>See each network's privacy policy</td></tr>
+  <tr><td>Google LLC (User Messaging Platform)</td><td>Personalized-ads consent form in the EEA, the UK and Switzerland (Google-certified consent management platform)</td><td>Your consent choices (TCF consent string), device info, IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Games)</td><td>Android platform sign-in</td><td>Google Play Games player ID, display name, authentication information</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Billing)</td><td>Android payment processing</td><td>Product, order ID, purchase token (payment details are handled by Google)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc. (App Store)</td><td>iOS payment processing</td><td>Product, transaction ID, receipt (payment details are handled by Apple)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. International transfers</h2>
+<p>We are based in the Republic of Korea. To provide the Game and show ads, your information is transferred over the network while you play to servers operated by the providers above, which may be located in the United States, Israel, the EU and other countries. These providers protect data under their own safeguards, such as standard contractual clauses where applicable. If you do not want your information transferred, you can stop using the Game and uninstall it.</p>
+
+<h2>6. Advertising ID and personalized ads</h2>
+<ul>
+  <li>The Game has <strong>only rewarded ads</strong> that you choose to watch; there are no banner or interstitial ads.</li>
+  <li>You can delete or reset your advertising ID in Android <strong>Settings → Google → Ads</strong>. You will still see ads, but they will not be personalized.</li>
+  <li>In the EEA, the UK and Switzerland, the Game shows a consent form provided by Google's User Messaging Platform (a Google-certified consent management platform) before any ad is requested. You can consent, decline, or choose per purpose; if you decline, ads are not personalized. You can change your answer at any time in <strong>Settings → Account &amp; Save (계정과 저장) → Ad privacy settings (광고 개인정보 설정)</strong>, which reopens the form. If Google's form is not available there, the Game asks you directly whether to allow personalized ads, and you can change your answer under <strong>Personalized ads (맞춤 광고)</strong> on the same screen.</li>
+  <li>On iOS, after applicable consent, Apple's App Tracking Transparency (ATT) permission may be requested. Declining does not prevent gameplay or rewarded ads; you can change it in iOS <strong>Settings → Privacy &amp; Security → Tracking</strong>.</li>
+  <li>Ad requests wait if consent cannot be established. You can play without watching ads.</li>
+  <li>The Game does not use web cookies.</li>
+</ul>
+
+<h2>7. Your rights and how to request deletion</h2>
+<p>You may ask to access, correct, delete or stop the processing of your information at any time. Depending on where you live (e.g., EEA/UK GDPR, California CCPA/CPRA, Korea PIPA), you may have additional rights, including the right to lodge a complaint with a supervisory authority. There are two ways to delete your data; see <a href="https://pawintstudio.github.io/pawint-legal/linearcana/delete.html#en">Delete your account and data</a> for details.</p>
+<h3>Delete it yourself, in the Game</h3>
+<ol>
+  <li>Open <strong>Settings → Account &amp; Save (계정과 저장)</strong> in the Game, tap <strong>Delete account (계정 삭제)</strong>, then <strong>Continue (계속)</strong>.</li>
+  <li>Tap <strong>Delete all records (기록을 모두 지우기)</strong> to confirm. Your cloud save and game account are deleted from our servers right away, we ask Unity to delete your usage statistics, and the progress and consent records stored on your device are erased.</li>
+</ol>
+<p>You need an internet connection. If you start the Game again afterwards, you will be asked to accept the Terms again and start over with a new guest account.</p>
+<h3>Or ask us by email</h3>
+<ol>
+  <li>Open <strong>Settings → Account &amp; Save (계정과 저장)</strong> in the Game and tap your <strong>Player ID (플레이어 ID)</strong> to copy it.</li>
+  <li>Email <strong>pawintstudio@gmail.com</strong> with the subject "Data deletion request" and include your Player ID.</li>
+  <li>We will delete the server data linked to that Player ID (progress, currencies, usage statistics) within 30 days and reply to confirm. Purchase records we must keep by law are stored separately and deleted when that period ends.</li>
+</ol>
+<p>Deleted progress and currencies, including purchased tickets, cannot be restored. Purchased episode bundles stay on your store account and can be restored with the same store account. Data on your device is removed when you uninstall the app. To unlink data held by ad providers, delete or reset your advertising ID, or contact the provider directly.</p>
+
+<h2>8. Children</h2>
+<p>The Game is intended for players aged 15 and over and is not directed to children; it does not tell ad SDKs that it is a child-directed app. We do not knowingly collect personal information from children under 13 (or under 14 in Korea, or the applicable age in your country). If we learn that we have, we will delete it promptly. Parents or guardians can contact us at pawintstudio@gmail.com.</p>
+
+<h2>9. Security</h2>
+<p>Data sent between the Game and servers is encrypted in transit (HTTPS/TLS). Server data is stored in Unity Gaming Services with access controls, and we keep internal access to a minimum. The account token used to tell which account made a purchase is an irreversible hash of your Player ID. No method of transmission or storage is 100% secure, but we take reasonable steps to protect your information.</p>
+
+<h2>10. Privacy officer</h2>
+<p>Privacy team, Pawint Studio · pawintstudio@gmail.com</p>
+
+<h2>11. Changes to this policy</h2>
+<p>We will post any changes on this page at least 7 days before they take effect (30 days for material changes) and update the effective date below. For material changes, the Game will also tell you and ask for your agreement again when you open it.</p>
+
+<h2>12. Contact</h2>
+<p>Pawint Studio · Email pawintstudio@gmail.com · Website https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Published December 28, 2026 · effective from the day the Game is released</p>
+</section>
+
+<!-- ===================== 한국어 ===================== -->
+<section class="lang-section" id="ko" data-lang="ko" lang="ko">
+
+<p>Pawint Studio(이하 "회사")는 모바일 게임 <strong>Line Arcana(라인 아르카나)</strong>(이하 "게임")를 이용하는 분의 개인정보를 소중히 다루며, 「개인정보 보호법」 등 관련 법령을 준수합니다. 이 방침은 게임이 어떤 정보를 어떤 목적으로 처리하는지, 누구와 공유하는지, 이용자가 어떤 권리를 가지는지 설명합니다.</p>
+
+<div class="note">요약: 게임은 이름·이메일·전화번호·정확한 위치·연락처 입력을 요구하지 않습니다. 이용약관과 이 방침에 동의하면 익명 <strong>게스트 계정</strong>이 만들어지고, 그 <strong>게임 플레이어 ID</strong>로 진행을 저장합니다. Android에서는 <strong>Google Play 게임즈</strong> 계정을 연결해 진행을 이어 갈 수 있습니다. 보상형 광고를 위해 <strong>광고 ID·기기 정보</strong> 등이 자동으로 처리됩니다. 인터넷에 연결되지 않아도 이 기기에 저장하며 플레이할 수 있습니다.</div>
+
+<h2>1. 처리하는 정보</h2>
+<p>게임을 처음 시작할 때 이용약관과 개인정보처리방침 동의를 받습니다. 동의하기 전에는 게임 서버에 연결하지 않고, 이용 통계를 보내지 않으며, 광고 SDK를 시작하지 않습니다.</p>
+<div class="table-wrap"><table>
+  <tr><th>구분</th><th>항목</th><th>수집 방법</th></tr>
+  <tr><td>게임 계정·진행</td><td>게임 플레이어 ID(익명), 로그인 세션 정보, 게임 진행 데이터(이야기와 전투 기록, 별과 최고 기록, 앨범, 갈림길 선택과 엔딩, 리본·해금권 보유량, 꾸미기, 업적과 출석 기록, 묶음 보유 상태, 구매 지급 기록, 화면 열람·구매 시도 횟수), 기기를 구분하려고 게임이 만든 임의의 기기 ID</td><td>약관 동의 뒤 게스트 계정 생성, 전투가 끝날 때·구매 직후·앱을 내릴 때 클라우드 저장 (Unity Gaming Services)</td></tr>
+  <tr><td>Google Play 게임즈 연결 (Android)</td><td>Google Play 게임즈 플레이어 ID, 표시 이름, 일회용 인증 코드</td><td>게임을 시작할 때 이 기기가 Google Play 게임즈에 이미 로그인되어 있거나 설정에서 「연결」을 누르면 받아, 게임 계정을 확인하고 연결하기 위해 Unity Authentication으로 보냄. 표시 이름은 연결할 계정을 확인하는 화면에 보여 줌. Google 비밀번호와 이메일은 받지 않음</td></tr>
+  <tr><td>서버 확인</td><td>플랫폼(Android·iOS), 앱 버전</td><td>게임을 시작할 때 서버 시간·최소 버전 확인 (Unity Cloud Code)</td></tr>
+  <tr><td>결제</td><td>구매 상품, 가격과 통화, 구매 시각, 스토어 거래 번호, 영수증, 계정 토큰(게임 플레이어 ID로 만든 되돌릴 수 없는 해시 값)</td><td>Google Play·App Store 결제 시스템을 통해 처리하며, 계정 토큰은 구매한 계정을 구분하기 위해 스토어에 함께 보냄. 구매 상품·시각·거래 번호는 중복 지급을 막기 위해 게임 진행 데이터에 저장함. 영수증과 구매 정보는 결제 기능을 제공하는 Unity In-App Purchasing이 게임 플레이어 ID, 설치 ID, 기기 정보와 함께 구매 통계용으로 Unity에 보냄 (카드 번호 등 결제수단 정보는 회사가 받지 않음)</td></tr>
+  <tr><td>광고</td><td>광고 ID(Google 광고 ID, iOS는 추적을 허용한 경우의 IDFA), IP 주소, 기기 정보(모델, OS 버전, 언어, 통신사, 화면 크기 등), 광고 노출·시청 기록 등 앱 내 상호작용, IP로 추정한 대략적 위치(국가·도시 수준), 게임 플레이어 ID</td><td>보상형 광고를 준비·표시할 때 광고 SDK가 자동 수집 (Unity LevelPlay 및 연동 광고 네트워크)</td></tr>
+  <tr><td>광고 동의 기록</td><td>유럽경제지역·영국·스위스: Google 동의 양식의 선택(TCF 동의 문자열), iOS: 추적 허용 여부, 게임 안 맞춤 광고 선택</td><td>기기에 저장</td></tr>
+  <tr><td>이용 통계</td><td>게임 플레이어 ID, 설치 ID, 게임 실행·종료 시각과 이용 시간, 기기 정보(모델, OS 버전, 언어), 앱 버전, IP로 추정한 국가, 게임 이용 기록(첫 실행 단계, 전투 시작·결과·첫 승리, 개인편 열기, 묶음 안내 열람·구매 시작과 결과·복원, 보상형 광고 선택·완료·실패·지급, 오늘의 약속 보상, 계정 연결 결과, 기기 사이 저장 정리 결과, 광고 동의 결과 — 숫자와 ID만)</td><td>약관 동의 뒤 Unity Analytics가 수집 (기기의 지역·시간대로 유럽경제지역·영국·스위스로 판단되는 기기에서는 수집하지 않음)</td></tr>
+  <tr><td>기기 설정</td><td>소리·진동·화면 설정, 읽던 위치, 동의한 약관 판, 광고 선택</td><td>기기에만 저장 (서버로 보내지 않음)</td></tr>
+</table></div>
+<p>회사는 이름, 이메일, 전화번호, 정확한 위치, 연락처, 사진 등은 수집하지 않습니다. 이용자가 문의 이메일을 보내는 경우에만 이메일 주소와 문의 내용을 받게 됩니다. 게임의 「문의하기」를 누르면 메일 본문에 플레이어 ID, 앱 버전, 기기 모델과 OS 버전이 미리 적히며, 보내기 전에 지울 수 있습니다. 게임은 오류·비정상 종료 수집 SDK를 사용하지 않습니다.</p>
+
+<h2>2. 처리 목적</h2>
+<ul>
+  <li>게임 제공: 게스트 계정 생성과 로그인, Google Play 게임즈 계정 연결, 진행 저장과 클라우드에서 불러오기, 한 계정을 한 기기에서 쓰도록 확인, 서버 시간 기준 광고 횟수 계산, 업데이트 안내</li>
+  <li>인앱 결제 처리: 구매 확인, 상품 지급, 중복·부정 지급 방지, 구매한 묶음 복원, 환불·분쟁 대응</li>
+  <li>광고 제공: 이용자가 직접 고른 보상형 광고 게재와 보상 지급, 광고 성과 측정, 맞춤형 광고(이용자가 허용한 경우)</li>
+  <li>부정 이용 방지 및 보안: 광고 사기·결제 부정 탐지</li>
+  <li>서비스 개선: 게임 밸런스와 품질 개선, 이용 통계(접속자 수·재방문율)와 구매 통계 확인</li>
+  <li>문의 응대: 이메일 문의에 대한 답변과 삭제 요청 처리</li>
+</ul>
+
+<h2>3. 보유 및 이용 기간</h2>
+<div class="table-wrap"><table>
+  <tr><th>항목</th><th>보유 기간</th></tr>
+  <tr><td>게임 플레이어 ID, 게임 진행 데이터</td><td>게임을 이용하는 동안. 게임 안에서 삭제하면 즉시, 이메일로 요청하면 확인 후 30일 이내 삭제</td></tr>
+  <tr><td>이용 통계</td><td>Unity Analytics 보관 정책에 따름. 계정을 삭제하면 Unity에 해당 플레이어의 분석 데이터 삭제를 요청</td></tr>
+  <tr><td>기기에 저장된 게임 데이터</td><td>앱을 삭제하면 기기에서 함께 삭제</td></tr>
+  <tr><td>광고 관련 정보</td><td>각 광고 사업자의 개인정보처리방침에서 정한 기간</td></tr>
+  <tr><td>결제 기록</td><td>「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 대금결제 및 재화 등의 공급에 관한 기록 5년, 소비자 불만·분쟁 처리 기록 3년</td></tr>
+  <tr><td>문의 이메일</td><td>처리 완료 후 1년</td></tr>
+</table></div>
+<p>보유 기간이 끝나거나 목적이 달성된 정보는 지체 없이 파기합니다. 전자 파일은 복구할 수 없는 방법으로 삭제합니다.</p>
+
+<h2>4. 제3자 제공 및 처리 위탁</h2>
+<p>회사는 이용자의 정보를 판매하지 않습니다. 게임 운영을 위해 아래 사업자에게 처리를 위탁하거나, 광고 사업자가 광고 SDK를 통해 정보를 직접 수집합니다.</p>
+<div class="table-wrap"><table>
+  <tr><th>받는 자</th><th>역할·목적</th><th>항목</th><th>개인정보처리방침</th></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics, In-App Purchasing)</td><td>게스트 계정과 Google Play 게임즈 인증, 게임 진행 저장, 서버 시간·버전 확인, 이용 통계, 구매 통계 (처리 위탁)</td><td>게임 플레이어 ID, Google Play 게임즈 플레이어 ID와 인증 코드, 게임 진행 데이터, 구매 정보(영수증 포함), 기기 정보, 이용 통계 항목</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>광고 미디에이션: 여러 광고 네트워크 중 보상형 광고 선택·게재, 성과 측정, 사기 방지</td><td>광고 ID, IP, 기기 정보, 앱 내 상호작용, 대략적 위치, 게임 플레이어 ID</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">ironSource Mobile Privacy Policy</a></td></tr>
+  <tr><td>LevelPlay 연동 광고 네트워크: Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>광고 게재, 성과 측정, 맞춤형 광고, 사기 방지</td><td>위 광고 항목과 동일</td><td>각 사 개인정보처리방침</td></tr>
+  <tr><td>Google LLC (User Messaging Platform)</td><td>유럽경제지역·영국·스위스 맞춤형 광고 동의 양식(Google 인증 동의 관리 플랫폼)</td><td>동의 여부(TCF 동의 문자열), 기기 정보, IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play 게임즈)</td><td>Android 플랫폼 로그인</td><td>Google Play 게임즈 플레이어 ID, 표시 이름, 인증 정보</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play 결제 시스템)</td><td>Android 인앱 결제 처리</td><td>구매 상품, 주문 번호, 구매 토큰 (결제수단 정보는 Google이 직접 처리)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc. (App Store)</td><td>iOS 인앱 결제 처리</td><td>구매 상품, 거래 번호, 영수증 (결제수단 정보는 Apple이 직접 처리)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. 개인정보의 국외 이전</h2>
+<p>게임 서비스 제공과 광고 게재를 위해 아래와 같이 정보가 국외로 이전됩니다. 이전은 게임 실행 중 네트워크를 통해 수시로 이루어집니다. 이전을 원하지 않으면 게임 이용을 중단하고 앱을 삭제할 수 있으며, 이 경우 게임을 이용할 수 없습니다.</p>
+<div class="table-wrap"><table>
+  <tr><th>이전받는 자 (연락처)</th><th>이전 국가</th><th>이전 항목</th><th>이전 목적</th><th>보유·이용 기간</th></tr>
+  <tr><td>Unity Technologies (dpo@unity3d.com)</td><td>미국 등 Unity 서버 소재국</td><td>게임 플레이어 ID, Google Play 게임즈 플레이어 ID와 인증 코드, 게임 진행 데이터, 구매 정보(영수증 포함), 기기 정보, 이용 통계 항목</td><td>로그인, 진행 저장, 서버 확인, 이용 통계, 구매 통계</td><td>이용 기간 또는 삭제 요청 시까지</td></tr>
+  <tr><td>ironSource Mobile Ltd. / Unity LevelPlay (dpo@unity3d.com)</td><td>이스라엘, 미국 등</td><td>광고 ID, IP, 기기 정보, 앱 내 상호작용, 대략적 위치, 게임 플레이어 ID</td><td>광고 미디에이션, 성과 측정, 사기 방지</td><td>해당 사 방침에 따름</td></tr>
+  <tr><td>Unity Ads (Unity Technologies, dpo@unity3d.com)</td><td>미국 등 Unity 서버 소재국</td><td>위와 동일</td><td>광고 게재</td><td>해당 사 방침에 따름</td></tr>
+  <tr><td>Google LLC (Google AdMob · User Messaging Platform)</td><td>미국 등 Google 서버 소재국</td><td>광고 ID, IP, 기기 정보, 앱 내 상호작용, 대략적 위치, 맞춤형 광고 동의 여부</td><td>광고 게재, 성과 측정, 유럽 동의 양식</td><td>해당 사 방침에 따름</td></tr>
+  <tr><td>Meta Platforms, Inc. (Meta Audience Network)</td><td>미국 등 Meta 서버 소재국</td><td>광고 ID, IP, 기기 정보, 앱 내 상호작용, 대략적 위치</td><td>광고 게재, 성과 측정</td><td>해당 사 방침에 따름</td></tr>
+  <tr><td>Google LLC (Google Play 게임즈)</td><td>미국 등 Google 서버 소재국</td><td>Google Play 게임즈 플레이어 ID, 표시 이름, 인증 정보</td><td>플랫폼 로그인</td><td>해당 사 방침에 따름</td></tr>
+  <tr><td>Google LLC (Google Play)</td><td>미국</td><td>구매 상품, 주문 번호, 구매 토큰</td><td>결제 처리</td><td>해당 사 방침 및 관련 법령에 따름</td></tr>
+  <tr><td>Apple Inc. (App Store)</td><td>미국</td><td>구매 상품, 거래 번호, 영수증</td><td>결제 처리</td><td>해당 사 방침 및 관련 법령에 따름</td></tr>
+</table></div>
+
+<h2>6. 광고 ID와 맞춤형 광고 (행태정보)</h2>
+<p>게임에는 이용자가 직접 골라 보는 <strong>보상형 광고만</strong> 있으며, 배너·전면 광고는 없습니다. 게임은 광고 ID와 앱 사용 기록을 광고 사업자가 수집하도록 허용하며, 이 정보는 맞춤형 광고와 광고 성과 측정에 쓰일 수 있습니다. 게임은 웹 쿠키를 사용하지 않습니다.</p>
+<ul>
+  <li>광고 ID 삭제·재설정: Android <strong>설정 → Google → 광고</strong>에서 "광고 ID 삭제" 또는 "광고 ID 재설정". 광고 ID를 삭제해도 광고는 표시되지만, 맞춤형이 아닌 광고가 표시됩니다.</li>
+  <li>유럽경제지역(EEA)·영국·스위스에서는 광고를 요청하기 전에 Google User Messaging Platform(Google 인증 동의 관리 플랫폼)이 제공하는 동의 양식을 보여 줍니다. 모두 동의·거부하거나 목적별로 고를 수 있으며, 거부하면 맞춤형이 아닌 광고가 표시됩니다. 고른 뒤에도 게임의 <strong>설정 → 계정과 저장 → 광고 개인정보 설정</strong>에서 양식을 다시 열어 바꿀 수 있습니다. 이 지역에서 Google 동의 양식을 쓸 수 없으면 게임이 맞춤 광고 허용 여부를 직접 묻고, 답은 같은 화면의 <strong>맞춤 광고</strong>에서 바꿀 수 있습니다.</li>
+  <li>iOS에서는 필요한 동의 절차가 끝난 뒤 Apple 앱 추적 투명성(ATT) 허용을 요청할 수 있습니다. 거부해도 게임과 보상형 광고를 그대로 이용할 수 있으며, 허용 여부는 iOS <strong>설정 → 개인정보 보호 및 보안 → 추적</strong>에서 바꿀 수 있습니다.</li>
+  <li>광고 동의를 확인하지 못하면 광고 요청을 보류합니다. 광고를 보지 않아도 게임을 이용할 수 있습니다.</li>
+</ul>
+
+<h2>7. 이용자의 권리와 삭제 요청 방법</h2>
+<p>이용자는 언제든지 자신의 정보에 대한 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다. 삭제 방법은 두 가지이며, 자세한 안내는 <a href="https://pawintstudio.github.io/pawint-legal/linearcana/delete.html">계정 및 데이터 삭제</a> 페이지에 있습니다.</p>
+<h3>게임 안에서 바로 삭제</h3>
+<ol>
+  <li>게임의 <strong>설정 → 계정과 저장</strong>에서 <strong>계정 삭제</strong>를 누르고 <strong>계속</strong>을 누릅니다.</li>
+  <li>확인 창에서 <strong>기록을 모두 지우기</strong>를 누르면 서버의 클라우드 저장과 게임 계정이 즉시 삭제되고, Unity에 이용 통계 데이터 삭제를 요청하며, 기기에 저장된 게임 진행과 동의 기록도 함께 지워집니다.</li>
+</ol>
+<p>인터넷에 연결되어 있어야 합니다. 삭제 뒤 게임을 다시 시작하면 약관 동의를 다시 받고 새 게스트 계정으로 처음부터 시작합니다.</p>
+<h3>이메일로 요청</h3>
+<ol>
+  <li>게임의 <strong>설정 → 계정과 저장</strong> 화면에서 <strong>플레이어 ID</strong>를 눌러 복사합니다.</li>
+  <li><strong>pawintstudio@gmail.com</strong> 로 제목 "데이터 삭제 요청", 본문에 플레이어 ID를 적어 보냅니다.</li>
+  <li>회사는 확인 후 30일 이내에 해당 플레이어 ID의 서버 데이터(게임 진행, 재화, 이용 통계)를 삭제하고 결과를 회신합니다. 법령상 보관 의무가 있는 결제 기록은 해당 기간 동안 분리 보관 후 파기합니다.</li>
+</ol>
+<p>삭제하면 진행 상황과 보유 재화(구매한 해금권 포함)는 복구할 수 없습니다. 구매한 개인편 묶음은 스토어 계정에 기록이 남아 같은 스토어 계정으로 되찾을 수 있습니다. 기기에 남은 데이터는 앱을 삭제하면 지워집니다. 광고 사업자가 수집한 정보는 광고 ID 삭제·재설정으로 연결을 끊을 수 있으며, 각 사업자에게 직접 요청할 수도 있습니다.</p>
+<p>만 14세 미만 아동의 법정대리인도 위 방법으로 아동 정보의 열람·삭제를 요청할 수 있습니다.</p>
+
+<h2>8. 아동의 개인정보</h2>
+<p>게임은 만 15세 이상 이용자를 대상으로 하며, 아동을 대상으로 하지 않습니다. 광고 SDK에도 아동 대상 앱으로 알리지 않습니다. 회사는 만 14세 미만 아동의 개인정보를 알면서 수집하지 않습니다. 아동의 정보가 처리된 사실을 알게 되면 지체 없이 삭제합니다. 법정대리인은 pawintstudio@gmail.com 로 연락해 주세요.</p>
+
+<h2>9. 안전성 확보 조치</h2>
+<ul>
+  <li>서버와의 통신은 암호화(HTTPS/TLS)되어 전송됩니다.</li>
+  <li>서버 데이터는 Unity Gaming Services의 접근 통제 환경에 저장되며, 회사 내 접근 권한을 최소한으로 관리합니다.</li>
+  <li>구매한 계정을 구분하는 데 쓰는 계정 토큰은 플레이어 ID를 되돌릴 수 없는 방식(해시)으로 만든 값입니다.</li>
+  <li>회사는 이용자의 실명·연락처 등 직접 식별 정보를 게임 데이터와 함께 저장하지 않습니다.</li>
+</ul>
+
+<h2>10. 개인정보 보호책임자</h2>
+<div class="table-wrap"><table>
+  <tr><th>구분</th><th>내용</th></tr>
+  <tr><td>개인정보 보호책임자</td><td>개인정보 보호 담당 (Pawint Studio)</td></tr>
+  <tr><td>연락처</td><td>pawintstudio@gmail.com</td></tr>
+</table></div>
+
+<h2>11. 권익침해 구제 방법</h2>
+<p>개인정보 침해에 대한 신고나 상담이 필요하면 아래 기관에 문의할 수 있습니다.</p>
+<ul>
+  <li>개인정보분쟁조정위원회: 1833-6972 (www.kopico.go.kr)</li>
+  <li>개인정보침해신고센터: 118 (privacy.kisa.or.kr)</li>
+  <li>대검찰청: 1301 (www.spo.go.kr)</li>
+  <li>경찰청: 182 (ecrm.police.go.kr)</li>
+</ul>
+
+<h2>12. 방침의 변경</h2>
+<p>이 방침이 바뀌면 시행 7일 전(이용자 권리에 중요한 변경은 30일 전)부터 이 페이지에 공지하고, 중요한 변경은 게임을 켤 때 다시 알리고 동의를 받습니다. 변경 이력은 이 페이지 하단에 남깁니다.</p>
+
+<h2>13. 문의</h2>
+<p>Pawint Studio · 이메일 pawintstudio@gmail.com · 웹사이트 https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">2026년 12월 28일 게시 · 게임 공개일부터 시행</p>
+</section>
+
+<footer>© 2026 Pawint Studio · Line Arcana</footer>
+</main>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var tabs = [].slice.call(document.querySelectorAll("nav.lang a"));
+    var titles = { en: "Line Arcana Privacy Policy", ko: "Line Arcana 개인정보처리방침" };
+    function show(lang) {
+      root.lang = lang;
+      document.title = titles[lang];
+      tabs.forEach(function (tab) {
+        var on = tab.hash === "#" + lang;
+        tab.setAttribute("aria-selected", on);
+        tab.tabIndex = on ? 0 : -1;
+      });
+    }
+    function pick(tab) {
+      history.replaceState(null, "", tab.hash);
+      show(tab.hash.slice(1));
+    }
+    document.querySelector("nav.lang").setAttribute("role", "tablist");
+    tabs.forEach(function (tab, i) {
+      var panel = document.querySelector(tab.hash);
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      tab.addEventListener("click", function (e) { e.preventDefault(); pick(tab); });
+      tab.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (e.key === " ") { e.preventDefault(); pick(tab); }
+        if (!step) return;
+        e.preventDefault();
+        var next = tabs[(i + step + tabs.length) % tabs.length];
+        pick(next);
+        next.focus();
+      });
+    });
+    window.addEventListener("hashchange", function () {
+      var lang = location.hash.slice(1);
+      if (titles[lang]) show(lang);
+    });
+    show(root.lang);
+  })();
+</script>
+</body>
+</html>
