@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RuneBound Terms of Service / 이용약관</title>
-<meta name="description" content="RuneBound (Pawint Studio) Terms of Service / 이용약관">
+<title>RuneBound Terms of Service</title>
+<meta name="description" content="RuneBound Terms of Service (Pawint Studio) — 12 languages">
 <!--
   작성 메모 (공개 페이지에 보이지 않음)
   - 2026-11-29 게시: 사업자 정보 줄은 HoneyBits 게시본처럼 빼고 올림. 사업자 등록 후에는 11절 문의 아래에 상호·대표자·주소·사업자등록번호·통신판매업 신고번호를 추가할 것.
@@ -32,24 +32,42 @@
   .note { background:var(--note); border-left:4px solid var(--accent); padding:10px 14px; border-radius:4px; }
   ul, ol { padding-left:1.3em; }
   footer { margin-top:48px; color:var(--muted); font-size:.85rem; text-align:center; }
-  /* 언어 탭 (허니비츠 문서와 같은 모양). 스크립트가 꺼져 있으면 영어, 한국어 순서로 모두 보인다. */
-  nav.lang { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 2px solid var(--line); overflow-x: auto; }
-  nav.lang a { flex: none; padding: 10px 18px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 600; text-decoration: none; }
+  /* 언어 탭: 게임이 지원하는 12개 언어. 스크립트가 꺼져 있으면 모든 언어가 차례로 보인다. */
+  nav.lang { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  nav.lang a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: .92rem; font-weight: 600; line-height: 1.5; text-decoration: none; }
   nav.lang a:hover { color: var(--fg); }
-  nav.lang a[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  nav.lang a[aria-selected="true"] { border-color: var(--accent); background: var(--note); color: var(--fg); }
+  h1 { overflow-wrap: break-word; }
   h1 span[data-lang], .meta span[data-lang] { display: block; }
-  h1 { word-break: keep-all; }
-  html.tabs:lang(en) [data-lang="ko"], html.tabs:lang(ko) [data-lang="en"] { display: none; }
-  /* scroll-margin-top: 주소에 #ko · #en이 있어도 제목과 탭부터 보인다. */
+  h1 span[lang="ko"] { word-break: keep-all; }
+  /* scroll-margin-top: 주소에 #ja 같은 언어가 있어도 제목과 탭부터 보인다. */
   html.tabs .lang-section { margin-top: 0; padding-top: 0; border-top: 0; scroll-margin-top: 100vh; }
 </style>
 <script>
-  // 보여 줄 언어: 주소 끝의 #ko · #en, 없으면 한국어 기기는 한국어, 나머지는 모두 영어.
-  (function () {
-    var hash = location.hash.slice(1);
-    var korean = /^ko\b/i.test(navigator.language || "");
-    document.documentElement.lang = hash === "ko" || hash === "en" ? hash : korean ? "ko" : "en";
+  // 보여 줄 언어: 주소 끝의 #ja 등, 없으면 기기 언어 가운데 글이 있는 첫 언어, 그것도 없으면 영어.
+  var LEGAL = (function () {
+    var langs = {"en": "en", "ko": "ko", "ja": "ja", "zh": "zh-Hant", "es": "es", "pt": "pt-BR", "de": "de", "fr": "fr", "ru": "ru", "id": "id", "tr": "tr", "th": "th"};
+    var only = document.head.appendChild(document.createElement("style"));
+    function has(id) { return Object.prototype.hasOwnProperty.call(langs, id); }
+    function show(id) {
+      only.textContent = 'html.tabs [data-lang]:not([data-lang="' + id + '"]) { display: none; }';
+      document.documentElement.lang = langs[id];
+    }
+    function first() {
+      var hash = location.hash.slice(1);
+      if (has(hash)) return hash;
+      var device = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < device.length; i++) {
+        var id = device[i].toLowerCase().split("-")[0];
+        if (id === "in") id = "id"; // 옛 Android의 인도네시아어 코드
+        if (has(id)) return id;
+      }
+      return "en";
+    }
+    var start = first();
     document.documentElement.className = "tabs";
+    show(start);
+    return { has: has, show: show, start: start };
   })();
 </script>
 </head>
@@ -57,13 +75,49 @@
 <main>
 
 <header class="top">
-  <h1><span data-lang="en" lang="en">RuneBound Terms of Service</span><span data-lang="ko" lang="ko">RuneBound 이용약관</span></h1>
-  <div class="meta"><span data-lang="en" lang="en">Pawint Studio · Effective date: December 25, 2026</span><span data-lang="ko" lang="ko">Pawint Studio · 시행일: 2026년 12월 25일</span></div>
+  <h1>
+    <span data-lang="en" lang="en">RuneBound Terms of Service</span>
+    <span data-lang="ko" lang="ko">RuneBound 이용약관</span>
+    <span data-lang="ja" lang="ja">RuneBound 利用規約</span>
+    <span data-lang="zh" lang="zh-Hant">RuneBound 服務條款</span>
+    <span data-lang="es" lang="es">Términos de servicio de RuneBound</span>
+    <span data-lang="pt" lang="pt-BR">Termos de Serviço do RuneBound</span>
+    <span data-lang="de" lang="de">Nutzungsbedingungen für RuneBound</span>
+    <span data-lang="fr" lang="fr">Conditions d’utilisation de RuneBound</span>
+    <span data-lang="ru" lang="ru">Условия использования RuneBound</span>
+    <span data-lang="id" lang="id">Ketentuan Layanan RuneBound</span>
+    <span data-lang="tr" lang="tr">RuneBound Hizmet Şartları</span>
+    <span data-lang="th" lang="th">ข้อกำหนดการใช้งาน RuneBound</span>
+  </h1>
+  <div class="meta">
+    <span data-lang="en" lang="en">Pawint Studio · Effective date: December 25, 2026</span>
+    <span data-lang="ko" lang="ko">Pawint Studio · 시행일: 2026년 12월 25일</span>
+    <span data-lang="ja" lang="ja">Pawint Studio · 施行日：2026年12月25日</span>
+    <span data-lang="zh" lang="zh-Hant">Pawint Studio · 生效日期：2026 年 12 月 25 日</span>
+    <span data-lang="es" lang="es">Pawint Studio · Fecha de entrada en vigor: 25 de diciembre de 2026</span>
+    <span data-lang="pt" lang="pt-BR">Pawint Studio · Data de vigência: 25 de dezembro de 2026</span>
+    <span data-lang="de" lang="de">Pawint Studio · Gültig ab: 25. Dezember 2026</span>
+    <span data-lang="fr" lang="fr">Pawint Studio · Date d’entrée en vigueur : 25 décembre 2026</span>
+    <span data-lang="ru" lang="ru">Pawint Studio · Дата вступления в силу: 25 декабря 2026 г.</span>
+    <span data-lang="id" lang="id">Pawint Studio · Tanggal berlaku: 25 Desember 2026</span>
+    <span data-lang="tr" lang="tr">Pawint Studio · Yürürlük tarihi: 25 Aralık 2026</span>
+    <span data-lang="th" lang="th">Pawint Studio · วันที่มีผลบังคับใช้: 25 ธันวาคม 2026</span>
+  </div>
 </header>
 
 <nav class="lang" aria-label="Language">
   <a id="tab-en" href="#en" lang="en">English</a>
   <a id="tab-ko" href="#ko" lang="ko">한국어</a>
+  <a id="tab-ja" href="#ja" lang="ja">日本語</a>
+  <a id="tab-zh" href="#zh" lang="zh-Hant">繁體中文</a>
+  <a id="tab-es" href="#es" lang="es">Español</a>
+  <a id="tab-pt" href="#pt" lang="pt-BR">Português</a>
+  <a id="tab-de" href="#de" lang="de">Deutsch</a>
+  <a id="tab-fr" href="#fr" lang="fr">Français</a>
+  <a id="tab-ru" href="#ru" lang="ru">Русский</a>
+  <a id="tab-id" href="#id" lang="id">Indonesia</a>
+  <a id="tab-tr" href="#tr" lang="tr">Türkçe</a>
+  <a id="tab-th" href="#th" lang="th">ไทย</a>
 </nav>
 
 <!-- ===================== English ===================== -->
@@ -93,13 +147,13 @@
 
 <h2>5. Purchases and refunds</h2>
 <ul>
-  <li>Paid items (gem packs, the Beginner Pack, monthly pass and progression passes) are sold through Google Play or App Store billing at the price shown in the store, including applicable taxes. Items are delivered to your game account for orders whose payment is confirmed.</li>
-  <li>The <strong>Beginner Pack</strong> gives gems, gear, gold chests and enhancement stones all at once and can be bought once per game account. Its contents and amounts are shown in the in-game shop before you buy. (Applies from January 3, 2027)</li>
-  <li>The <strong>monthly pass</strong> is not an auto-renewing subscription. You receive gems immediately, then can claim gems once a day in the camp for 30 days; gems for days not claimed are lost. While it is active, rewarded-ad rewards can be claimed without watching an ad, under the same conditions and limits. It can be bought again when 30 days or fewer remain, adding 30 days (up to 60).</li>
+  <li>Paid items (gem packs, the Beginner Pack, Monthly Card and progression passes) are sold through Google Play or App Store billing at the price shown in the store, including applicable taxes. Items are delivered to your game account for orders whose payment is confirmed.</li>
+  <li>The <strong>Beginner Pack</strong> gives gems, gear, gold chests and upgrade stones all at once and can be bought once per game account. Its contents and amounts are shown in the in-game shop before you buy. (Applies from January 3, 2027)</li>
+  <li>The <strong>Monthly Card</strong> is not an auto-renewing subscription. You receive gems immediately, then can claim gems once a day in the camp for 30 days; gems for days not claimed are lost. While it is active, rewarded-ad rewards can be claimed without watching an ad, under the same conditions and limits. It can be bought again when 30 days or fewer remain, adding 30 days (up to 60).</li>
   <li><strong>Progression passes</strong> unlock reward slots as you progress: the Currency Pass each time you first clear a stage in its regions, and the Growth Pass each time you reach a set account level. Buying a pass unlocks the paid rewards. They do not expire.</li>
   <li>Refunds are handled by the store under the <a href="https://support.google.com/googleplay/answer/2479637">Google Play refund policy</a> or Apple's App Store policies.</li>
-  <li>Consumers in Korea may withdraw a purchase within 7 days under the Act on Consumer Protection in Electronic Commerce, except where withdrawal is restricted by law (for example, gems already used in whole or in part, or monthly pass and pass rewards already claimed).</li>
-  <li>Deleting your game account also deletes the currencies and monthly pass or pass benefits you purchased, and they are not restored.</li>
+  <li>Consumers in Korea may withdraw a purchase within 7 days under the Act on Consumer Protection in Electronic Commerce, except where withdrawal is restricted by law (for example, gems already used in whole or in part, or Monthly Card and pass rewards already claimed).</li>
+  <li>Deleting your game account also deletes the currencies and Monthly Card or pass benefits you purchased, and they are not restored.</li>
   <li>For payment errors or missing items, email pawintstudio@gmail.com with your order ID and Player ID.</li>
 </ul>
 
@@ -183,18 +237,617 @@
 <p class="meta">시행일: 2026년 12월 25일 (2026년 11월 29일 제정 · 2026년 12월 24일 공지: 골드로 사는 확률형 상자, 성장 패스 조건, Google Play 게임즈 연결 설명 수정 · 2026년 12월 27일: 시행일을 게임 공개일인 12월 25일로 정정 · 2026년 12월 27일 공지, 2027년 1월 3일 시행: 초심자 패키지 추가)</p>
 </section>
 
+<!-- ===================== 日本語 ===================== -->
+<section class="lang-section" id="ja" data-lang="ja" lang="ja">
+
+<p class="meta">この翻訳は、お客様の便宜のために提供するものです。英語版と内容が異なる場合は、お客様の国の法律で認められる範囲で、英語版が適用されます。</p>
+
+<h2>1. 本規約への同意</h2>
+<p>本規約は、Pawint Studio（以下「当社」）が提供するモバイルゲームRuneBound（以下「本ゲーム」）をお客様が利用する際に適用されます。本ゲームは、初回起動時に、本規約と当社の<a href="privacy.html#ja">プライバシーポリシー</a>への同意をお願いします。</p>
+
+<h2>2. 利用許諾</h2>
+<p>当社は、お客様に対し、本ゲームを利用するための個人的、非商業的、譲渡不能かつ非独占的なライセンスを付与します。アートワーク、キャラクター、音楽、ソフトウェアを含む本ゲームに関するすべての権利は、当社または当社に権利を許諾した者に帰属します。</p>
+
+<h2>3. 禁止行為</h2>
+<ul>
+  <li>本ゲームのリバースエンジニアリングや改変を行うこと、またはハッキング、ボット、不具合の悪用によって通貨やアイテムを得ること</li>
+  <li>決済システムや広告報酬を悪用すること</li>
+  <li>本ゲームまたはそのサーバーの正常な運営を妨げること</li>
+</ul>
+<p>当社は、該当するデータの利用を制限し、または不正に得られた通貨やアイテムを削除することができます。</p>
+
+<h2>4. アカウントと仮想アイテム（ゴールド、ジェムなど）</h2>
+<ul>
+  <li>ゴールド、ジェム、成長素材、その他のゲーム内通貨およびアイテムは、ゲーム内の機能を利用するためだけの限定的なライセンスです。これらに<strong>現金としての価値はなく</strong>、換金、返金（法律で義務付けられている場合を除く）、譲渡、売却はできません。</li>
+  <li>ジェムは有料商品またはゲーム内の報酬で入手でき、一定の比率でゴールドに交換できます。</li>
+  <li>現金またはジェムで直接購入する商品に、ランダムな報酬が含まれることは一切ありません。ただし、ショップでゴールドを使って購入する宝箱は中身がランダムで、ジェムを交換して得たゴールドでも購入できます。確率はゲーム内のショップに表示されます。</li>
+  <li>本ゲームは、初回起動時に匿名のゲストアカウントを作成し、お客様の通貨と進行状況をそのゲームプレイヤーIDで保存します。ゲストアカウントを継続して使えるのは、そのインストール環境に限られます。そのため、アプリのアンインストール、アプリのデータの消去、または端末の変更を行うと、進行状況が失われることがあります。Androidでは、Google Play ゲームのアカウントを連携すると、再インストールや端末の変更の後も、サーバーに保存された進行状況の続きからプレイできます。オフラインの間、進行状況は端末に保存され、オンラインに戻るとアップロードされます。</li>
+</ul>
+
+<h2>5. 購入と返金</h2>
+<ul>
+  <li>有料商品（ジェムパック、初心者パッケージ、マンスリーカード、進行型パス）は、Google PlayまたはApp Storeの課金システムを通じて、ストアに表示される価格（適用される税金を含む）で販売されます。商品は、決済が確認された注文について、お客様のゲームアカウントに付与されます。</li>
+  <li><strong>初心者パッケージ</strong>は、ジェム、装備、ゴールド箱、強化石を一度にまとめて受け取れる商品で、ゲームアカウントごとに1回だけ購入できます。内容と数量は、購入前にゲーム内のショップに表示されます。（2027年1月3日から適用）</li>
+  <li><strong>マンスリーカード</strong>は、自動更新されるサブスクリプションではありません。購入するとすぐにジェムを受け取り、その後30日間、拠点で1日1回ジェムを受け取れます。受け取らなかった日のジェムは失われます。有効期間中は、リワード広告の報酬を、同じ条件と回数制限のもとで、広告を視聴せずに受け取れます。残り期間が30日以下になると再度購入でき、期間が30日追加されます（最大60日）。</li>
+  <li><strong>進行型パス</strong>は、ゲームの進行に応じて報酬枠が解放される商品です。通貨パスは対象エリアのステージを初めてクリアするたびに、成長パスは所定のアカウントレベルに到達するたびに、報酬枠が解放されます。パスを購入すると、有料報酬が解放されます。有効期限はありません。</li>
+  <li>返金は、<a href="https://support.google.com/googleplay/answer/2479637">Google Playの返金ポリシー</a>またはAppleのApp Storeのポリシーに基づき、ストアが対応します。</li>
+  <li>韓国の消費者は、「電子商取引等における消費者保護に関する法律」に基づき、7日以内に購入を撤回できます。ただし、法律により撤回が制限される場合（例：全部または一部をすでに使用したジェム、すでに受け取ったマンスリーカードやパスの報酬）を除きます。</li>
+  <li>ゲームアカウントを削除すると、購入した通貨と、マンスリーカードやパスの特典も削除され、復元されません。</li>
+  <li>決済エラーや商品の未着については、注文番号とプレイヤーIDを記載のうえ、pawintstudio@gmail.comまでメールでご連絡ください。</li>
+</ul>
+
+<h2>6. 広告</h2>
+<p>本ゲームでは、お客様が自分で選んで視聴する第三者のリワード広告を提供しています。バナー広告やインタースティシャル広告はありません。報酬は、広告を最後まで視聴した場合に付与されます。1日の回数制限は、サーバーの時刻を基準に数え、サーバーに接続できない場合は端末の日付を基準に数えます。広告の内容、および広告主が提供する商品やサービスについては、広告主が責任を負います。</p>
+
+<h2>7. サービスの変更と終了</h2>
+<p>当社は、本ゲームの内容、ステージ、価格、報酬を変更すること、メンテナンスやアップデートのためにサービスを一時的に停止すること、および最低バージョンに満たないアプリにアップデートを求めることができます。本ゲームを終了する場合は、少なくとも30日前までに本ゲーム内またはストアページでお知らせし、未使用の有料商品は法律の定めに従って取り扱います。</p>
+
+<h2>8. 免責事項と責任の制限</h2>
+<p>本ゲームは「現状のまま」提供されます。法律で認められる範囲で、当社は、ネットワーク障害やお客様の端末の問題など、当社の合理的な管理が及ばない事象によって生じた損害について責任を負いません。本規約のいかなる規定も、強行法規である消費者法に基づくお客様の権利を制限するものではありません。</p>
+
+<h2>9. 本規約の変更</h2>
+<p>当社は、変更の内容を、効力が生じる少なくとも7日前まで（お客様に不利な変更の場合は30日前まで）に、このページに掲載します。重要な変更については、お客様が本ゲームを開いたときに本ゲーム内でもお知らせし、改めて同意をお願いします。</p>
+
+<h2>10. 準拠法</h2>
+<p>本規約には、大韓民国の法律が適用されます。お客様が他の国の消費者である場合は、お客様の国の強行的な消費者保護法も引き続き適用されます。</p>
+
+<h2>11. お問い合わせ</h2>
+<p>Pawint Studio · pawintstudio@gmail.com · https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">施行日：2026年12月25日（2026年11月29日に初回公開。2026年12月24日に変更のお知らせを掲載：ゴールドで購入する中身がランダムな宝箱、成長パスの条件、Google Play ゲームの連携。2026年12月27日：施行日を、本ゲームの公開日である12月25日に訂正。2026年12月27日にお知らせを掲載、2027年1月3日に施行：初心者パッケージを追加）</p>
+</section>
+
+<!-- ===================== 繁體中文 ===================== -->
+<section class="lang-section" id="zh" data-lang="zh" lang="zh-Hant">
+
+<p class="meta">本譯文是為方便你閱讀而提供。若與英文版內容不同，在你所在國家／地區法律允許的範圍內，以英文版為準。</p>
+
+<h2>1. 同意條款</h2>
+<p>本條款適用於你使用 Pawint Studio（以下稱「我們」）所提供的行動遊戲 RuneBound（以下稱「本遊戲」）。首次啟動時，本遊戲會請你同意本條款和我們的<a href="privacy.html#zh">隱私權政策</a>。</p>
+
+<h2>2. 授權</h2>
+<p>我們授予你個人、非商業、不可轉讓且非專屬的授權，供你使用本遊戲。本遊戲的一切權利，包括美術圖像、角色、音樂和軟體，均屬於我們或我們的授權人。</p>
+
+<h2>3. 禁止行為</h2>
+<ul>
+  <li>對本遊戲進行逆向工程或加以修改，或透過駭客手段、機器人程式或利用程式錯誤取得貨幣或道具</li>
+  <li>濫用付款系統或廣告獎勵</li>
+  <li>干擾本遊戲或其伺服器的正常運作</li>
+</ul>
+<p>我們可以限制受影響資料的使用，或移除以不當方式取得的貨幣或道具。</p>
+
+<h2>4. 帳號與虛擬物品（金幣、寶石等）</h2>
+<ul>
+  <li>金幣、寶石、成長材料及其他遊戲內貨幣和道具，僅是使用遊戲內功能的有限授權。這些貨幣和道具<strong>不具現金價值</strong>，且不得兌換為金錢、退款（法律要求者除外）、轉讓或出售。</li>
+  <li>寶石可透過付費商品或遊戲內獎勵取得，並可依固定比率兌換為金幣。</li>
+  <li>直接以金錢或寶石購買的商品，絕不包含隨機獎勵。不過，商店中以金幣販售的寶箱，其內容物為隨機決定，而以寶石兌換取得的金幣也可用來購買這些寶箱。機率會顯示在遊戲內的商店中。</li>
+  <li>首次啟動時，本遊戲會建立匿名的訪客帳號，並將你的貨幣和進度儲存在該帳號的遊戲玩家 ID 之下。訪客帳號僅能在該次安裝中延續，因此如果你解除安裝應用程式、清除應用程式資料或更換裝置，可能會失去進度。在 Android 上，如果你綁定 Google Play 遊戲帳號，重新安裝或更換裝置後，仍可繼續使用儲存在伺服器上的進度。離線期間，進度會儲存在你的裝置上，並在恢復連線後上傳。</li>
+</ul>
+
+<h2>5. 購買與退款</h2>
+<ul>
+  <li>付費商品（寶石包、新手禮包、月卡和進度型通行證）透過 Google Play 或 App Store 的付款系統販售，價格為應用程式商店所顯示的金額，並包含適用的稅金。對於付款已確認的訂單，商品會發放到你的遊戲帳號。</li>
+  <li><strong>新手禮包</strong>會一次提供寶石、裝備、金幣箱和強化石，每個遊戲帳號限購一次。購買前，遊戲內的商店會顯示內容物和數量。（自 2027 年 1 月 3 日起適用）</li>
+  <li><strong>月卡</strong>不是自動續訂的訂閱。購買後，你會立即獲得寶石，之後 30 天內每天可在大本營領取一次寶石；未領取之日的寶石會失效。月卡有效期間，你不必觀看廣告，即可依相同的條件和次數限制領取獎勵廣告的獎勵。剩餘天數為 30 天以下時可再次購買，並增加 30 天（最多 60 天）。</li>
+  <li><strong>進度型通行證</strong>會隨著你的進度解鎖獎勵欄位：貨幣通行證的欄位，會在你首次通關其區域內的每個關卡時解鎖；成長通行證的欄位，則會在你達到每個指定的帳號等級時解鎖。購買通行證後，即可解鎖付費獎勵。通行證沒有期限。</li>
+  <li>退款由應用程式商店依照 <a href="https://support.google.com/googleplay/answer/2479637">Google Play 退款政策</a>或 Apple 的 App Store 政策處理。</li>
+  <li>韓國消費者可依《電子商務等消費者保護法》，於 7 天內撤回購買，但法律限制撤回的情況除外（例如已全部或部分使用的寶石，或已領取的月卡和通行證獎勵）。</li>
+  <li>刪除遊戲帳號時，你購買的貨幣以及月卡或通行證權益也會一併刪除，且不會恢復。</li>
+  <li>如遇付款錯誤或未收到商品，請將訂單編號和玩家 ID 以電子郵件寄至 pawintstudio@gmail.com。</li>
+</ul>
+
+<h2>6. 廣告</h2>
+<p>本遊戲提供由你自行選擇觀看的第三方獎勵廣告，沒有橫幅廣告或插頁式廣告。看完整則廣告後，才會發放獎勵。每日次數限制依伺服器時間計算；無法連線到伺服器時，則依你裝置的日期計算。廣告主應對其廣告以及所提供的商品或服務負責。</p>
+
+<h2>7. 服務的變更與終止</h2>
+<p>我們可以變更本遊戲的內容、關卡、價格和獎勵，因維護或更新而暫時停止服務，以及要求低於最低版本的應用程式進行更新。如果我們結束本遊戲的營運，會至少提前 30 天在本遊戲內或其應用程式商店頁面通知，並依法律規定處理未使用的付費商品。</p>
+
+<h2>8. 免責聲明與責任限制</h2>
+<p>本遊戲依「現狀」提供。在法律允許的範圍內，對於超出我們合理控制範圍的事件（例如網路故障或你的裝置問題）所造成的損害，我們不負賠償責任。本條款的任何內容，均不限制你依強制性消費者法律所享有的權利。</p>
+
+<h2>9. 本條款的變更</h2>
+<p>我們會在變更生效前至少 7 天（對你不利的變更則為 30 天），將變更內容公布在本頁面。如有重大變更，本遊戲也會在你開啟時告知，並再次請你同意。</p>
+
+<h2>10. 準據法</h2>
+<p>本條款受大韓民國法律管轄。如果你是其他國家／地區的消費者，你所在國家／地區的強制性消費者保護法律仍然適用。</p>
+
+<h2>11. 聯絡我們</h2>
+<p>Pawint Studio · pawintstudio@gmail.com · https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">生效日期：2026 年 12 月 25 日（2026 年 11 月 29 日首次公布；2026 年 12 月 24 日公告變更：以金幣購買且內容物隨機的寶箱、成長通行證條件、Google Play 遊戲綁定；2026 年 12 月 27 日：將生效日期更正為本遊戲推出日 12 月 25 日；2026 年 12 月 27 日公告，2027 年 1 月 3 日生效：新增新手禮包）</p>
+</section>
+
+<!-- ===================== Español ===================== -->
+<section class="lang-section" id="es" data-lang="es" lang="es">
+
+<p class="meta">Esta es una traducción que se ofrece para tu comodidad. Si difiere de la versión en inglés, se aplica la versión en inglés, en la medida en que lo permita la ley de tu país.</p>
+
+<h2>1. Acuerdo</h2>
+<p>Estos Términos regulan el uso que haces del juego para móviles RuneBound (el "Juego"), proporcionado por Pawint Studio ("nosotros"). El Juego te pide que aceptes estos Términos y nuestra <a href="privacy.html#es">Política de privacidad</a> cuando lo inicias por primera vez.</p>
+
+<h2>2. Licencia</h2>
+<p>Te otorgamos una licencia personal, no comercial, intransferible y no exclusiva para usar el Juego. Todos los derechos sobre el Juego, incluidos el material gráfico, los personajes, la música y el software, nos pertenecen a nosotros o a nuestros licenciantes.</p>
+
+<h2>3. Conductas prohibidas</h2>
+<ul>
+  <li>Aplicar ingeniería inversa al Juego o modificarlo, u obtener monedas u objetos mediante hackeos, bots o el aprovechamiento de errores</li>
+  <li>Hacer un uso abusivo del sistema de pago o de las recompensas por anuncios</li>
+  <li>Interferir en el funcionamiento normal del Juego o de sus servidores</li>
+</ul>
+<p>Podemos restringir los datos afectados o retirar las monedas u objetos obtenidos de forma indebida.</p>
+
+<h2>4. Cuenta y objetos virtuales (oro, gemas, etc.)</h2>
+<ul>
+  <li>El oro, las gemas, los materiales de crecimiento y las demás monedas y objetos del juego son una licencia limitada para usar únicamente funciones dentro del juego. <strong>No tienen valor en efectivo</strong> y no se pueden cambiar por dinero, reembolsar (salvo cuando la ley lo exija), transferir ni vender.</li>
+  <li>Las gemas se obtienen con artículos de pago o como recompensas del juego y se pueden canjear por oro a una tasa fija.</li>
+  <li>Los artículos que se compran directamente con dinero o gemas nunca contienen recompensas aleatorias. Los cofres que se venden por oro en la tienda del juego sí tienen contenido aleatorio, y el oro obtenido al canjear gemas se puede usar para comprarlos. Las probabilidades se muestran en la tienda del juego.</li>
+  <li>El Juego crea una cuenta de invitado anónima cuando lo inicias por primera vez, y tus monedas y tu progreso se guardan asociados al ID de jugador del juego de esa cuenta. Una cuenta de invitado solo continúa en esa instalación, por lo que puedes perder el progreso si desinstalas la app, borras sus datos o cambias de dispositivo. En Android, si vinculas tu cuenta de Google Play Juegos, puedes continuar con el progreso guardado en el servidor después de reinstalar la app o cambiar de dispositivo. Mientras no tienes conexión, el progreso se guarda en tu dispositivo y se sube cuando vuelves a conectarte.</li>
+</ul>
+
+<h2>5. Compras y reembolsos</h2>
+<ul>
+  <li>Los artículos de pago (paquetes de gemas, el Paquete de principiante, la Tarjeta mensual y los pases de progreso) se venden mediante el sistema de pago de Google Play o del App Store al precio que se muestra en la tienda de apps, con los impuestos aplicables incluidos. Los artículos se entregan en tu cuenta del juego para los pedidos cuyo pago se haya confirmado.</li>
+  <li>El <strong>Paquete de principiante</strong> entrega gemas, equipo, cofres de oro y piedras de mejora de una sola vez y se puede comprar una vez por cuenta del juego. Su contenido y sus cantidades se muestran en la tienda del juego antes de la compra. (Se aplica a partir del 3 de enero de 2027)</li>
+  <li>La <strong>Tarjeta mensual</strong> no es una suscripción con renovación automática. Recibes gemas de inmediato y luego puedes reclamar gemas una vez al día en la Base durante 30 días; las gemas de los días que no reclames se pierden. Mientras está activa, puedes reclamar las recompensas de los anuncios con recompensa sin ver ningún anuncio, con las mismas condiciones y los mismos límites. Se puede volver a comprar cuando quedan 30 días o menos, lo que añade 30 días (hasta un máximo de 60).</li>
+  <li>Los <strong>pases de progreso</strong> desbloquean casillas de recompensa a medida que avanzas: el Pase de recursos, cada vez que superas por primera vez una fase de sus regiones; y el Pase de crecimiento, cada vez que alcanzas un nivel de cuenta determinado. Al comprar un pase se desbloquean las recompensas de pago. Los pases no caducan.</li>
+  <li>Los reembolsos los gestiona la tienda de apps conforme a la <a href="https://support.google.com/googleplay/answer/2479637">política de reembolsos de Google Play</a> o a las políticas del App Store de Apple.</li>
+  <li>Los consumidores en Corea pueden desistir de una compra en un plazo de 7 días conforme a la Ley de Protección al Consumidor en el Comercio Electrónico, salvo cuando la ley restrinja el desistimiento (por ejemplo, en el caso de gemas ya usadas total o parcialmente, o de recompensas de la Tarjeta mensual y de los pases ya reclamadas).</li>
+  <li>Al eliminar tu cuenta del juego también se eliminan las monedas y los beneficios de la Tarjeta mensual o de los pases que hayas comprado, y no se restauran.</li>
+  <li>Si hay errores de pago o no has recibido algún artículo, escribe a pawintstudio@gmail.com e indica tu número de pedido y tu ID de jugador.</li>
+</ul>
+
+<h2>6. Anuncios</h2>
+<p>El Juego ofrece anuncios con recompensa de terceros que tú eliges ver; no hay anuncios de banner ni intersticiales. Las recompensas se otorgan cuando ves un anuncio hasta el final. Los límites diarios se cuentan según la hora del servidor, o según la fecha de tu dispositivo cuando no se puede conectar con el servidor. Los anunciantes son responsables de sus anuncios y de los productos o servicios que ofrecen.</p>
+
+<h2>7. Cambios y cierre del servicio</h2>
+<p>Podemos cambiar el contenido, las fases, los precios y las recompensas del Juego, suspender temporalmente el servicio por mantenimiento o actualizaciones, y exigir una actualización para las versiones de la app inferiores a una versión mínima. Si cerramos el Juego, avisaremos con al menos 30 días de anticipación en el Juego o en su página de la tienda de apps y gestionaremos los artículos de pago no utilizados según lo exija la ley.</p>
+
+<h2>8. Exclusión de garantías y limitación de responsabilidad</h2>
+<p>El Juego se ofrece "tal cual". En la medida en que lo permita la ley, no somos responsables de los daños causados por hechos que estén fuera de nuestro control razonable, como fallos de red o problemas de tu dispositivo. Nada de lo dispuesto en estos Términos limita los derechos que te otorgan las normas imperativas de protección al consumidor.</p>
+
+<h2>9. Cambios en estos Términos</h2>
+<p>Publicaremos los cambios en esta página al menos 7 días antes de que entren en vigor (30 días si se trata de cambios desfavorables para ti). Si los cambios son importantes, el Juego también te informará y volverá a pedirte que los aceptes cuando lo abras.</p>
+
+<h2>10. Ley aplicable</h2>
+<p>Estos Términos se rigen por las leyes de la República de Corea. Si eres consumidor en otro país, siguen aplicándose las leyes imperativas de protección al consumidor de tu país.</p>
+
+<h2>11. Contacto</h2>
+<p>Pawint Studio · pawintstudio@gmail.com · https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Fecha de entrada en vigor: 25 de diciembre de 2026 (primera publicación: 29 de noviembre de 2026; aviso de cambios publicado el 24 de diciembre de 2026: cofres de contenido aleatorio que se venden por oro, condiciones del Pase de crecimiento, vinculación con Google Play Juegos; 27 de diciembre de 2026: fecha de entrada en vigor corregida al 25 de diciembre, día en que se lanzó el Juego; aviso publicado el 27 de diciembre de 2026, con entrada en vigor el 3 de enero de 2027: se añadió el Paquete de principiante)</p>
+</section>
+
+<!-- ===================== Português ===================== -->
+<section class="lang-section" id="pt" data-lang="pt" lang="pt-BR">
+
+<p class="meta">Esta é uma tradução oferecida para sua conveniência. Se houver diferença em relação à versão em inglês, vale a versão em inglês, na medida permitida pela lei do seu país.</p>
+
+<h2>1. Acordo</h2>
+<p>Estes Termos regem o seu uso do jogo para celular RuneBound (o "Jogo"), fornecido pelo Pawint Studio ("nós"). O Jogo pede que você aceite estes Termos e a nossa <a href="privacy.html#pt">Política de Privacidade</a> quando você o inicia pela primeira vez.</p>
+
+<h2>2. Licença</h2>
+<p>Concedemos a você uma licença pessoal, não comercial, intransferível e não exclusiva para usar o Jogo. Todos os direitos sobre o Jogo, incluindo arte, personagens, música e software, pertencem a nós ou aos nossos licenciadores.</p>
+
+<h2>3. Condutas proibidas</h2>
+<ul>
+  <li>Fazer engenharia reversa do Jogo ou modificá-lo, ou obter moedas ou itens por meio de hacks, bots ou exploração de bugs</li>
+  <li>Fazer uso abusivo do sistema de pagamento ou das recompensas de anúncios</li>
+  <li>Interferir no funcionamento normal do Jogo ou dos seus servidores</li>
+</ul>
+<p>Podemos restringir os dados afetados ou remover moedas ou itens obtidos de forma indevida.</p>
+
+<h2>4. Conta e itens virtuais (ouro, gemas etc.)</h2>
+<ul>
+  <li>O ouro, as gemas, os materiais de crescimento e as demais moedas e itens do jogo são uma licença limitada para usar apenas funcionalidades dentro do jogo. Eles <strong>não têm valor em dinheiro</strong> e não podem ser trocados por dinheiro, reembolsados (exceto quando exigido por lei), transferidos nem vendidos.</li>
+  <li>As gemas são obtidas por meio de itens pagos ou de recompensas do jogo e podem ser trocadas por ouro a uma taxa fixa.</li>
+  <li>Os itens comprados diretamente com dinheiro ou gemas nunca contêm recompensas aleatórias. Já os baús vendidos por ouro na loja do jogo têm conteúdo aleatório, e o ouro obtido com a troca de gemas pode ser usado para comprá-los. As chances são mostradas na loja do jogo.</li>
+  <li>O Jogo cria uma conta de convidado anônima quando você o inicia pela primeira vez, e suas moedas e seu progresso são armazenados sob o ID do jogador dessa conta no jogo. Uma conta de convidado continua apenas naquela instalação, por isso o progresso pode ser perdido se você desinstalar o app, limpar os dados dele ou trocar de aparelho. No Android, se você vincular sua conta do Google Play Games, poderá continuar o progresso salvo no servidor depois de reinstalar o app ou trocar de aparelho. Enquanto você está offline, o progresso é salvo no seu aparelho e enviado quando você volta a ficar online.</li>
+</ul>
+
+<h2>5. Compras e reembolsos</h2>
+<ul>
+  <li>Os itens pagos (pacotes de gemas, o Pacote de iniciante, o Cartão mensal e os passes de progresso) são vendidos pelo sistema de pagamento do Google Play ou da App Store, pelo preço mostrado na loja de apps, com os impostos aplicáveis incluídos. Os itens são entregues na sua conta do jogo para os pedidos com pagamento confirmado.</li>
+  <li>O <strong>Pacote de iniciante</strong> entrega gemas, equipamento, baús de ouro e pedras de melhoria de uma só vez e pode ser comprado uma vez por conta do jogo. O conteúdo e as quantidades são mostrados na loja do jogo antes da compra. (Aplica-se a partir de 3 de janeiro de 2027)</li>
+  <li>O <strong>Cartão mensal</strong> não é uma assinatura com renovação automática. Você recebe gemas imediatamente e depois pode resgatar gemas uma vez por dia na Base durante 30 dias; as gemas dos dias não resgatados são perdidas. Enquanto ele está ativo, as recompensas dos anúncios com recompensa podem ser resgatadas sem assistir a um anúncio, nas mesmas condições e com os mesmos limites. Ele pode ser comprado de novo quando restam 30 dias ou menos, o que acrescenta 30 dias (até o máximo de 60).</li>
+  <li>Os <strong>passes de progresso</strong> desbloqueiam espaços de recompensa conforme você avança: o Passe de recursos, cada vez que você vence pela primeira vez uma fase das regiões dele; e o Passe de crescimento, cada vez que você alcança um determinado nível de conta. A compra de um passe desbloqueia as recompensas pagas. Os passes não expiram.</li>
+  <li>Os reembolsos são tratados pela loja de apps de acordo com a <a href="https://support.google.com/googleplay/answer/2479637">política de reembolso do Google Play</a> ou com as políticas da App Store da Apple.</li>
+  <li>Consumidores na Coreia podem desistir de uma compra em até 7 dias, nos termos da Lei de Proteção ao Consumidor no Comércio Eletrônico, exceto quando a desistência for restrita por lei (por exemplo, no caso de gemas já usadas no todo ou em parte, ou de recompensas do Cartão mensal e dos passes já resgatadas).</li>
+  <li>Excluir sua conta do jogo também exclui as moedas e os benefícios do Cartão mensal ou dos passes que você comprou, e eles não são restaurados.</li>
+  <li>Em caso de erros de pagamento ou itens não recebidos, envie um e-mail para pawintstudio@gmail.com com o número do pedido e o seu ID do jogador.</li>
+</ul>
+
+<h2>6. Anúncios</h2>
+<p>O Jogo oferece anúncios com recompensa de terceiros que você escolhe assistir; não há anúncios de banner nem intersticiais. As recompensas são concedidas quando você assiste a um anúncio até o fim. Os limites diários são contados pelo horário do servidor, ou pela data do seu aparelho quando não é possível conectar ao servidor. Os anunciantes são responsáveis pelos seus anúncios e pelos produtos ou serviços que oferecem.</p>
+
+<h2>7. Alterações e encerramento do serviço</h2>
+<p>Podemos alterar o conteúdo, as fases, os preços e as recompensas do Jogo, suspender o serviço temporariamente para manutenção ou atualizações e exigir uma atualização para versões do app abaixo de uma versão mínima. Se encerrarmos o Jogo, avisaremos com pelo menos 30 dias de antecedência no Jogo ou na página dele na loja de apps e trataremos os itens pagos não utilizados conforme exigido por lei.</p>
+
+<h2>8. Isenção de garantias e limitação de responsabilidade</h2>
+<p>O Jogo é fornecido "no estado em que se encontra". Na medida permitida por lei, não nos responsabilizamos por danos causados por eventos fora do nosso controle razoável, como falhas de rede ou problemas no seu aparelho. Nada nestes Termos limita os direitos que você tem de acordo com as normas obrigatórias de defesa do consumidor.</p>
+
+<h2>9. Alterações nestes Termos</h2>
+<p>Publicaremos as alterações nesta página pelo menos 7 dias antes de elas entrarem em vigor (30 dias para alterações desfavoráveis a você). Em caso de alterações importantes, o Jogo também informará você e pedirá novamente a sua concordância quando você o abrir.</p>
+
+<h2>10. Lei aplicável</h2>
+<p>Estes Termos são regidos pelas leis da República da Coreia. Se você for consumidor em outro país, as leis obrigatórias de defesa do consumidor do seu país continuam valendo.</p>
+
+<h2>11. Contato</h2>
+<p>Pawint Studio · pawintstudio@gmail.com · https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Data de vigência: 25 de dezembro de 2026 (primeira publicação em 29 de novembro de 2026; aviso de alteração publicado em 24 de dezembro de 2026: baús de conteúdo aleatório vendidos por ouro, condições do Passe de crescimento, vinculação com o Google Play Games; 27 de dezembro de 2026: data de vigência corrigida para 25 de dezembro, dia em que o Jogo foi lançado; aviso publicado em 27 de dezembro de 2026, com vigência a partir de 3 de janeiro de 2027: inclusão do Pacote de iniciante)</p>
+</section>
+
+<!-- ===================== Deutsch ===================== -->
+<section class="lang-section" id="de" data-lang="de" lang="de">
+
+<p class="meta">Dies ist eine Übersetzung, die wir dir als Service bereitstellen. Weicht sie von der englischen Fassung ab, gilt die englische Fassung, soweit das Recht deines Landes dies zulässt.</p>
+
+<h2>1. Zustimmung</h2>
+<p>Diese Nutzungsbedingungen regeln deine Nutzung des Handyspiels RuneBound (das „Spiel“), das von Pawint Studio („wir“, „uns“) bereitgestellt wird. Beim ersten Start bittet dich das Spiel, diesen Nutzungsbedingungen und unserer <a href="privacy.html#de">Datenschutzerklärung</a> zuzustimmen.</p>
+
+<h2>2. Lizenz</h2>
+<p>Wir räumen dir eine persönliche, nicht kommerzielle, nicht übertragbare und nicht ausschließliche Lizenz zur Nutzung des Spiels ein. Alle Rechte am Spiel, einschließlich Grafiken, Figuren, Musik und Software, liegen bei uns oder unseren Lizenzgebern.</p>
+
+<h2>3. Verbotenes Verhalten</h2>
+<ul>
+  <li>Reverse Engineering oder Veränderung des Spiels oder das Erlangen von Währungen oder Gegenständen durch Hacks, Bots oder das Ausnutzen von Programmfehlern</li>
+  <li>Missbrauch des Zahlungssystems oder der Belohnungen für Werbung</li>
+  <li>Störung des normalen Betriebs des Spiels oder seiner Server</li>
+</ul>
+<p>Wir können die Nutzung betroffener Daten einschränken oder unrechtmäßig erlangte Währungen oder Gegenstände entfernen.</p>
+
+<h2>4. Konto und virtuelle Gegenstände (Gold, Juwelen usw.)</h2>
+<ul>
+  <li>Gold, Juwelen, Entwicklungsmaterialien und andere Währungen und Gegenstände im Spiel sind eine beschränkte Lizenz, die ausschließlich zur Nutzung von Funktionen im Spiel berechtigt. Sie haben <strong>keinen Geldwert</strong> und können nicht gegen Geld eingetauscht, erstattet (außer soweit gesetzlich vorgeschrieben), übertragen oder verkauft werden.</li>
+  <li>Juwelen erhältst du durch kostenpflichtige Artikel oder Belohnungen im Spiel. Du kannst sie zu einem festen Kurs gegen Gold eintauschen.</li>
+  <li>Artikel, die du direkt mit Geld oder Juwelen kaufst, enthalten niemals zufällige Belohnungen. Truhen, die im Shop für Gold verkauft werden, haben dagegen einen zufälligen Inhalt, und du kannst sie auch mit Gold kaufen, das du durch den Eintausch von Juwelen erhalten hast. Die Wahrscheinlichkeiten werden im Shop des Spiels angezeigt.</li>
+  <li>Beim ersten Start legt das Spiel ein anonymes Gastkonto an. Deine Währungen und dein Fortschritt werden unter dessen Spieler-ID gespeichert. Ein Gastkonto besteht nur in dieser Installation fort. Dein Fortschritt kann daher verloren gehen, wenn du die App deinstallierst, ihre Daten löschst oder das Gerät wechselst. Wenn du unter Android dein Konto bei Google Play Spiele verknüpfst, kannst du den auf dem Server gespeicherten Fortschritt nach einer Neuinstallation oder einem Gerätewechsel fortsetzen. Solange du offline bist, wird der Fortschritt auf deinem Gerät gespeichert und hochgeladen, sobald du wieder online bist.</li>
+</ul>
+
+<h2>5. Käufe und Erstattungen</h2>
+<ul>
+  <li>Kostenpflichtige Artikel (Juwelenpakete, das Anfängerpaket, die Monatskarte und Fortschrittspässe) werden über das Zahlungssystem von Google Play oder des App Store zu dem im Store angezeigten Preis einschließlich der anfallenden Steuern verkauft. Die Artikel werden deinem Spielkonto für Bestellungen gutgeschrieben, deren Zahlung bestätigt ist.</li>
+  <li>Das <strong>Anfängerpaket</strong> enthält Juwelen, Ausrüstung, Goldtruhen und Aufwertungssteine, die du alle auf einmal erhältst, und kann pro Spielkonto einmal gekauft werden. Inhalt und Mengen werden dir vor dem Kauf im Shop des Spiels angezeigt. (Gilt ab dem 3. Januar 2027)</li>
+  <li>Die <strong>Monatskarte</strong> ist kein Abonnement mit automatischer Verlängerung. Du erhältst sofort Juwelen und kannst danach 30 Tage lang einmal täglich in der Basis Juwelen abholen. Juwelen für Tage, an denen du sie nicht abholst, verfallen. Solange die Monatskarte aktiv ist, kannst du die Belohnungen aus Werbung mit Belohnung abholen, ohne Werbung anzusehen. Dabei gelten dieselben Bedingungen und Limits. Du kannst die Monatskarte erneut kaufen, wenn noch höchstens 30 Tage übrig sind. Die Laufzeit verlängert sich dann um 30 Tage (auf bis zu 60).</li>
+  <li><strong>Fortschrittspässe</strong> schalten mit deinem Fortschritt Belohnungsfelder frei: der Währungspass jedes Mal, wenn du eine Stufe in seinen Gebieten zum ersten Mal schaffst, und der Wachstumspass jedes Mal, wenn du ein festgelegtes Konto-Level erreichst. Mit dem Kauf eines Passes werden die kostenpflichtigen Belohnungen freigeschaltet. Pässe laufen nicht ab.</li>
+  <li>Erstattungen werden vom jeweiligen Store nach den <a href="https://support.google.com/googleplay/answer/2479637">Google Play-Erstattungsrichtlinien</a> oder den Richtlinien des App Store von Apple bearbeitet.</li>
+  <li>Verbraucher in Korea können einen Kauf nach dem koreanischen Gesetz über den Verbraucherschutz im elektronischen Geschäftsverkehr innerhalb von 7 Tagen widerrufen, es sei denn, der Widerruf ist gesetzlich eingeschränkt (zum Beispiel bei ganz oder teilweise verbrauchten Juwelen oder bei bereits abgeholten Belohnungen der Monatskarte und der Pässe).</li>
+  <li>Wenn du dein Spielkonto löschst, werden auch die gekauften Währungen und die Vorteile der gekauften Monatskarte oder Pässe gelöscht und nicht wiederhergestellt.</li>
+  <li>Bei Zahlungsfehlern oder fehlenden Artikeln schreibe eine E-Mail mit deiner Bestellnummer und deiner Spieler-ID an pawintstudio@gmail.com.</li>
+</ul>
+
+<h2>6. Werbung</h2>
+<p>Das Spiel bietet Werbung mit Belohnung von Drittanbietern, bei der du selbst entscheidest, ob du sie ansiehst. Banner- oder Interstitial-Werbung gibt es nicht. Belohnungen werden gutgeschrieben, wenn du eine Werbung bis zum Ende ansiehst. Tageslimits werden nach der Serverzeit gezählt oder, wenn der Server nicht erreichbar ist, nach dem Datum deines Geräts. Für ihre Werbung und für die von ihnen angebotenen Produkte oder Dienstleistungen sind die Werbetreibenden verantwortlich.</p>
+
+<h2>7. Änderungen und Einstellung des Dienstes</h2>
+<p>Wir können Inhalte, Stufen, Preise und Belohnungen des Spiels ändern, den Dienst für Wartungsarbeiten oder Updates vorübergehend unterbrechen und für App-Versionen unterhalb einer Mindestversion ein Update verlangen. Wenn wir das Spiel einstellen, kündigen wir dies mindestens 30 Tage vorher im Spiel oder auf seiner Store-Seite an und behandeln nicht genutzte kostenpflichtige Artikel so, wie es das Gesetz verlangt.</p>
+
+<h2>8. Gewährleistungsausschluss und Haftungsbeschränkung</h2>
+<p>Das Spiel wird „so, wie es ist“ bereitgestellt. Soweit gesetzlich zulässig, haften wir nicht für Schäden, die durch Ereignisse außerhalb unserer zumutbaren Kontrolle entstehen, etwa durch Netzausfälle oder Probleme mit deinem Gerät. Keine Bestimmung dieser Nutzungsbedingungen schränkt Rechte ein, die dir nach zwingendem Verbraucherrecht zustehen.</p>
+
+<h2>9. Änderungen dieser Nutzungsbedingungen</h2>
+<p>Wir veröffentlichen Änderungen auf dieser Seite mindestens 7 Tage, bevor sie in Kraft treten (30 Tage bei Änderungen, die für dich nachteilig sind). Bei wesentlichen Änderungen informiert dich außerdem das Spiel beim Öffnen und bittet dich erneut um deine Zustimmung.</p>
+
+<h2>10. Anwendbares Recht</h2>
+<p>Diese Nutzungsbedingungen unterliegen dem Recht der Republik Korea. Wenn du Verbraucher in einem anderen Land bist, gelten die zwingenden Verbraucherschutzgesetze deines Landes weiterhin.</p>
+
+<h2>11. Kontakt</h2>
+<p>Pawint Studio · pawintstudio@gmail.com · https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Gültig ab: 25. Dezember 2026 (erstmals veröffentlicht am 29. November 2026; Änderungshinweis vom 24. Dezember 2026: Goldtruhen mit zufälligem Inhalt, Bedingungen des Wachstumspasses, Verknüpfung mit Google Play Spiele; 27. Dezember 2026: Datum des Inkrafttretens auf den 25. Dezember berichtigt, den Tag, an dem das Spiel veröffentlicht wurde; Hinweis vom 27. Dezember 2026, gültig ab 3. Januar 2027: Anfängerpaket hinzugefügt)</p>
+</section>
+
+<!-- ===================== Français ===================== -->
+<section class="lang-section" id="fr" data-lang="fr" lang="fr">
+
+<p class="meta">Ceci est une traduction fournie pour ta commodité. Si elle diffère de la version anglaise, la version anglaise s’applique, dans la mesure permise par la loi de ton pays.</p>
+
+<h2>1. Acceptation</h2>
+<p>Les présentes Conditions régissent ton utilisation du jeu mobile RuneBound (le « Jeu ») fourni par Pawint Studio (« nous »). Au premier démarrage, le Jeu te demande d’accepter ces Conditions et notre <a href="privacy.html#fr">Politique de confidentialité</a>.</p>
+
+<h2>2. Licence</h2>
+<p>Nous t’accordons une licence personnelle, non commerciale, non transférable et non exclusive pour utiliser le Jeu. Tous les droits sur le Jeu, y compris les illustrations, les personnages, la musique et les logiciels, nous appartiennent ou appartiennent à nos concédants de licence.</p>
+
+<h2>3. Comportements interdits</h2>
+<ul>
+  <li>Pratiquer l’ingénierie inverse sur le Jeu ou le modifier, ou obtenir des monnaies ou des objets au moyen de piratages, de bots ou de l’exploitation de bugs</li>
+  <li>Abuser du système de paiement ou des récompenses publicitaires</li>
+  <li>Perturber le fonctionnement normal du Jeu ou de ses serveurs</li>
+</ul>
+<p>Nous pouvons restreindre l’utilisation des données concernées ou retirer les monnaies ou objets obtenus de manière irrégulière.</p>
+
+<h2>4. Compte et objets virtuels (or, gemmes, etc.)</h2>
+<ul>
+  <li>L’or, les gemmes, les matériaux d’amélioration et les autres monnaies et objets du Jeu constituent une licence limitée permettant uniquement d’utiliser des fonctionnalités du Jeu. Ils n’ont <strong>aucune valeur monétaire</strong> et ne peuvent être ni échangés contre de l’argent, ni remboursés (sauf si la loi l’exige), ni transférés, ni vendus.</li>
+  <li>Les gemmes s’obtiennent grâce aux articles payants ou aux récompenses du Jeu et peuvent être échangées contre de l’or à un taux fixe.</li>
+  <li>Les articles achetés directement avec de l’argent ou des gemmes ne contiennent jamais de récompenses aléatoires. En revanche, les coffres vendus contre de l’or dans la boutique ont un contenu aléatoire, et l’or obtenu en échangeant des gemmes peut servir à les acheter. Les probabilités sont affichées dans la boutique du Jeu.</li>
+  <li>Le Jeu crée un compte invité anonyme au premier démarrage, et tes monnaies et ta progression sont enregistrées sous l’ID joueur de ce compte. Un compte invité n’est conservé que sur cette installation : tu peux donc perdre ta progression si tu désinstalles l’application, si tu effaces ses données ou si tu changes d’appareil. Sur Android, si tu lies ton compte Google Play Jeux, tu peux reprendre la progression enregistrée sur le serveur après une réinstallation ou un changement d’appareil. Quand tu es hors ligne, la progression est enregistrée sur ton appareil, puis envoyée une fois que tu es de nouveau en ligne.</li>
+</ul>
+
+<h2>5. Achats et remboursements</h2>
+<ul>
+  <li>Les articles payants (packs de gemmes, Pack débutant, Carte mensuelle et passes d’avancement) sont vendus via le système de paiement de Google Play ou de l’App Store, au prix affiché dans la boutique d’applications, taxes applicables comprises. Les articles sont livrés sur ton compte de jeu pour les commandes dont le paiement est confirmé.</li>
+  <li>Le <strong>Pack débutant</strong> donne en une seule fois des gemmes, de l’équipement, des coffres d’or et des pierres d’amélioration. Il ne peut être acheté qu’une fois par compte de jeu. Son contenu et ses quantités sont affichés dans la boutique du Jeu avant l’achat. (Applicable à partir du 3 janvier 2027)</li>
+  <li>La <strong>Carte mensuelle</strong> n’est pas un abonnement à renouvellement automatique. Tu reçois des gemmes immédiatement, puis tu peux en récupérer une fois par jour à la Base pendant 30 jours ; les gemmes des jours où tu ne les récupères pas sont perdues. Tant qu’elle est active, tu peux récupérer les récompenses des publicités avec récompense sans regarder de publicité, aux mêmes conditions et dans les mêmes limites. Tu peux l’acheter à nouveau quand il reste 30 jours ou moins, ce qui ajoute 30 jours (jusqu’à 60).</li>
+  <li>Les <strong>passes d’avancement</strong> débloquent des emplacements de récompense à mesure que tu avances : le Passe de ressources, chaque fois que tu termines pour la première fois une étape de ses régions, et le Passe de progression, chaque fois que tu atteins un niveau de compte défini. L’achat d’un passe débloque les récompenses payantes. Les passes n’expirent pas.</li>
+  <li>Les remboursements sont traités par la boutique d’applications selon la <a href="https://support.google.com/googleplay/answer/2479637">politique de remboursement de Google Play</a> ou les règles de l’App Store d’Apple.</li>
+  <li>Les consommateurs en Corée peuvent se rétracter d’un achat dans un délai de 7 jours en vertu de la loi coréenne sur la protection des consommateurs dans le commerce électronique, sauf lorsque la rétractation est restreinte par la loi (par exemple, pour les gemmes déjà utilisées en tout ou en partie, ou les récompenses de la Carte mensuelle et des passes déjà récupérées).</li>
+  <li>La suppression de ton compte de jeu supprime aussi les monnaies et les avantages de la Carte mensuelle ou des passes que tu as achetés, et ils ne sont pas rétablis.</li>
+  <li>En cas d’erreur de paiement ou d’article manquant, écris à pawintstudio@gmail.com en indiquant ton numéro de commande et ton ID joueur.</li>
+</ul>
+
+<h2>6. Publicités</h2>
+<p>Le Jeu propose des publicités avec récompense de tiers que tu choisis de regarder ; il n’y a ni bannières ni publicités interstitielles. Les récompenses sont accordées quand tu regardes une publicité jusqu’au bout. Les limites quotidiennes sont comptées selon l’heure du serveur, ou selon la date de ton appareil quand le serveur est injoignable. Les annonceurs sont responsables de leurs publicités et des produits ou services qu’ils proposent.</p>
+
+<h2>7. Modifications et arrêt du service</h2>
+<p>Nous pouvons modifier le contenu, les étapes, les prix et les récompenses du Jeu, suspendre temporairement le service pour une maintenance ou une mise à jour, et exiger une mise à jour pour les versions de l’application inférieures à une version minimale. Si nous arrêtons le Jeu, nous l’annoncerons au moins 30 jours à l’avance dans le Jeu ou sur sa page dans la boutique d’applications, et nous traiterons les articles payants non utilisés conformément à la loi.</p>
+
+<h2>8. Exclusion de garantie et limitation de responsabilité</h2>
+<p>Le Jeu est fourni « en l’état ». Dans la mesure permise par la loi, nous ne sommes pas responsables des dommages causés par des événements échappant à notre contrôle raisonnable, tels que des pannes de réseau ou des problèmes liés à ton appareil. Rien dans ces Conditions ne limite les droits que t’accordent les règles impératives du droit de la consommation.</p>
+
+<h2>9. Modifications de ces Conditions</h2>
+<p>Nous publierons les modifications sur cette page au moins 7 jours avant leur entrée en vigueur (30 jours pour les modifications qui te sont défavorables). En cas de modification importante, le Jeu t’en informera aussi et te demandera de nouveau ton accord à l’ouverture.</p>
+
+<h2>10. Droit applicable</h2>
+<p>Ces Conditions sont régies par les lois de la République de Corée. Si tu es un consommateur dans un autre pays, les lois impératives de protection des consommateurs de ton pays restent applicables.</p>
+
+<h2>11. Contact</h2>
+<p>Pawint Studio · pawintstudio@gmail.com · https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Date d’entrée en vigueur : 25 décembre 2026 (première publication le 29 novembre 2026 ; avis de modification publié le 24 décembre 2026 : coffres d’or au contenu aléatoire, conditions du Passe de progression, liaison avec Google Play Jeux ; 27 décembre 2026 : date d’entrée en vigueur corrigée au 25 décembre, jour de la sortie du Jeu ; avis publié le 27 décembre 2026, applicable le 3 janvier 2027 : ajout du Pack débutant)</p>
+</section>
+
+<!-- ===================== Русский ===================== -->
+<section class="lang-section" id="ru" data-lang="ru" lang="ru">
+
+<p class="meta">Это перевод, предоставленный для твоего удобства. Если он расходится с английской версией, применяется английская версия — в той мере, в какой это допускает законодательство твоей страны.</p>
+
+<h2>1. Соглашение</h2>
+<p>Эти Условия регулируют использование мобильной игры RuneBound («Игра»), которую предоставляет Pawint Studio («мы», «нас»). При первом запуске Игра просит тебя принять эти Условия и нашу <a href="privacy.html#ru">Политику конфиденциальности</a>.</p>
+
+<h2>2. Лицензия</h2>
+<p>Мы предоставляем тебе личную, некоммерческую, непередаваемую и неисключительную лицензию на использование Игры. Все права на Игру, включая графику, персонажей, музыку и программное обеспечение, принадлежат нам или нашим лицензиарам.</p>
+
+<h2>3. Запрещённые действия</h2>
+<ul>
+  <li>Обратный инжиниринг или изменение Игры, а также получение валюты или предметов с помощью взлома, ботов или использования ошибок</li>
+  <li>Злоупотребление платёжной системой или наградами за рекламу</li>
+  <li>Вмешательство в нормальную работу Игры или её серверов</li>
+</ul>
+<p>Мы можем ограничить использование затронутых данных или изъять валюту либо предметы, полученные ненадлежащим образом.</p>
+
+<h2>4. Аккаунт и виртуальные предметы (золото, самоцветы и т. д.)</h2>
+<ul>
+  <li>Золото, самоцветы, материалы для развития и другие внутриигровые валюты и предметы — это только ограниченная лицензия на использование внутриигровых функций. Они <strong>не имеют денежной стоимости</strong>: их нельзя обменять на деньги, передать или продать, и деньги за них не возвращаются (кроме случаев, когда этого требует закон).</li>
+  <li>Самоцветы можно получить с платными товарами или в качестве внутриигровых наград и обменять на золото по фиксированному курсу.</li>
+  <li>Товары, которые покупаются напрямую за деньги или самоцветы, никогда не содержат случайных наград. У сундуков, которые продаются в магазине за золото, содержимое случайное, и купить их можно в том числе за золото, полученное в обмен на самоцветы. Шансы указаны во внутриигровом магазине.</li>
+  <li>При первом запуске Игра создаёт анонимный гостевой аккаунт, а твоя валюта и прогресс хранятся под ID игрока этого аккаунта. Гостевой аккаунт действует только в пределах этой установки, поэтому прогресс может быть потерян, если удалить приложение, стереть его данные или сменить устройство. На Android, если привязать аккаунт Google Play Игры, можно продолжить прогресс, сохранённый на сервере, после переустановки или смены устройства. Без подключения к интернету прогресс сохраняется на твоём устройстве и загружается на сервер, когда связь восстановится.</li>
+</ul>
+
+<h2>5. Покупки и возврат средств</h2>
+<ul>
+  <li>Платные товары (наборы самоцветов, Набор новичка, Месячная карта и пропуски прогресса) продаются через платёжную систему Google Play или App Store по цене, указанной в магазине приложений, включая применимые налоги. Товары зачисляются на твой игровой аккаунт по заказам, оплата которых подтверждена.</li>
+  <li><strong>Набор новичка</strong> сразу даёт самоцветы, снаряжение, сундуки золота и камни улучшения; его можно купить один раз на каждый игровой аккаунт. Состав и количество показаны во внутриигровом магазине до покупки. (Действует с 3 января 2027 г.)</li>
+  <li><strong>Месячная карта</strong> — это не подписка с автоматическим продлением. Ты сразу получаешь самоцветы, а затем в течение 30 дней можешь раз в день забирать самоцветы на экране «Штаб»; самоцветы за дни, когда их не забрали, пропадают. Пока карта действует, награды за рекламу с вознаграждением можно забирать без просмотра рекламы, на тех же условиях и с теми же лимитами. Карту можно купить снова, когда остаётся 30 дней или меньше: срок увеличится на 30 дней (максимум до 60 дней).</li>
+  <li><strong>Пропуски прогресса</strong> открывают ступени с наградами по мере твоего продвижения: Пропуск валюты — каждый раз, когда ты впервые проходишь этап в его регионах, а Пропуск роста — каждый раз, когда ты достигаешь заданного уровня аккаунта. Покупка пропуска открывает платные награды. Срок действия пропусков не ограничен.</li>
+  <li>Возвратом средств занимается магазин приложений согласно <a href="https://support.google.com/googleplay/answer/2479637">правилам возврата средств Google Play</a> или правилам App Store компании Apple.</li>
+  <li>Потребители в Корее могут отказаться от покупки в течение 7 дней согласно корейскому Закону о защите прав потребителей в электронной торговле, кроме случаев, когда отказ ограничен законом (например, если самоцветы уже использованы полностью или частично либо награды Месячной карты и пропусков уже получены).</li>
+  <li>При удалении игрового аккаунта удаляются и купленные тобой валюта и преимущества Месячной карты или пропусков; они не восстанавливаются.</li>
+  <li>Если произошла ошибка оплаты или товар не получен, напиши на pawintstudio@gmail.com и укажи номер заказа и ID игрока.</li>
+</ul>
+
+<h2>6. Реклама</h2>
+<p>В Игре есть сторонняя реклама с вознаграждением, которую ты смотришь по собственному выбору; баннеров и межстраничной рекламы нет. Награда выдаётся, когда реклама просмотрена до конца. Дневные лимиты считаются по времени сервера, а если связи с сервером нет — по дате на твоём устройстве. За свою рекламу и за предлагаемые ими товары или услуги отвечают рекламодатели.</p>
+
+<h2>7. Изменение и прекращение работы сервиса</h2>
+<p>Мы можем изменять содержание Игры, этапы, цены и награды, временно приостанавливать работу сервиса для технического обслуживания или обновлений и требовать обновления, если версия приложения ниже минимальной. Если мы закроем Игру, мы сообщим об этом не менее чем за 30 дней в Игре или на её странице в магазине приложений и поступим с неиспользованными платными товарами так, как требует закон.</p>
+
+<h2>8. Отказ от гарантий и ограничение ответственности</h2>
+<p>Игра предоставляется «как есть». В той мере, в какой это допускает закон, мы не несём ответственности за ущерб, вызванный событиями вне нашего разумного контроля, например сбоями сети или неполадками твоего устройства. Ничто в этих Условиях не ограничивает права, которые даёт тебе императивное законодательство о защите прав потребителей.</p>
+
+<h2>9. Изменение этих Условий</h2>
+<p>Мы публикуем изменения на этой странице не менее чем за 7 дней до их вступления в силу (за 30 дней, если изменения для тебя неблагоприятны). О существенных изменениях Игра также сообщит тебе при запуске и снова попросит твоего согласия.</p>
+
+<h2>10. Применимое право</h2>
+<p>Эти Условия регулируются законодательством Республики Корея. Если ты являешься потребителем в другой стране, императивные нормы твоей страны о защите прав потребителей продолжают действовать.</p>
+
+<h2>11. Контакты</h2>
+<p>Pawint Studio · pawintstudio@gmail.com · https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Дата вступления в силу: 25 декабря 2026 г. (впервые опубликовано 29 ноября 2026 г.; уведомление об изменениях опубликовано 24 декабря 2026 г.: продаваемые за золото сундуки со случайным содержимым, условия Пропуска роста, привязка Google Play Игры; 27 декабря 2026 г.: дата вступления в силу исправлена на 25 декабря — день выпуска Игры; уведомление опубликовано 27 декабря 2026 г., вступает в силу 3 января 2027 г.: добавлен Набор новичка)</p>
+</section>
+
+<!-- ===================== Indonesia ===================== -->
+<section class="lang-section" id="id" data-lang="id" lang="id">
+
+<p class="meta">Ini adalah terjemahan yang disediakan untuk memudahkanmu. Jika isinya berbeda dengan versi bahasa Inggris, versi bahasa Inggris yang berlaku, sejauh diizinkan oleh hukum di negaramu.</p>
+
+<h2>1. Persetujuan</h2>
+<p>Ketentuan ini mengatur penggunaanmu atas game seluler RuneBound ("Game") yang disediakan oleh Pawint Studio ("kami"). Game memintamu menyetujui Ketentuan ini dan <a href="privacy.html#id">Kebijakan Privasi</a> kami saat kamu pertama kali membukanya.</p>
+
+<h2>2. Lisensi</h2>
+<p>Kami memberimu lisensi yang bersifat pribadi, nonkomersial, tidak dapat dialihkan, dan noneksklusif untuk menggunakan Game. Semua hak atas Game, termasuk karya seni, karakter, musik, dan perangkat lunak, adalah milik kami atau pemberi lisensi kami.</p>
+
+<h2>3. Tindakan yang dilarang</h2>
+<ul>
+  <li>Merekayasa balik atau memodifikasi Game, atau memperoleh mata uang atau item melalui hack, bot, atau pemanfaatan bug</li>
+  <li>Menyalahgunakan sistem pembayaran atau hadiah iklan</li>
+  <li>Mengganggu operasional normal Game atau servernya</li>
+</ul>
+<p>Kami dapat membatasi penggunaan data yang terkait atau menghapus mata uang atau item yang diperoleh dengan cara yang tidak semestinya.</p>
+
+<h2>4. Akun dan item virtual (emas, permata, dll.)</h2>
+<ul>
+  <li>Emas, permata, bahan pertumbuhan, serta mata uang dan item lain dalam game hanyalah lisensi terbatas untuk menggunakan fitur di dalam game. Semuanya <strong>tidak memiliki nilai tunai</strong> dan tidak dapat ditukar dengan uang, dikembalikan dananya (kecuali jika diwajibkan oleh hukum), dialihkan, atau dijual.</li>
+  <li>Permata diperoleh melalui item berbayar atau hadiah dalam game dan dapat ditukar dengan emas dengan nilai tukar tetap.</li>
+  <li>Item yang dibeli langsung dengan uang atau permata tidak pernah berisi hadiah acak. Peti yang dijual dengan emas di toko dalam game memang memiliki isi acak, dan emas yang diperoleh dari penukaran permata dapat digunakan untuk membelinya. Peluangnya ditampilkan di toko dalam game.</li>
+  <li>Game membuat akun tamu anonim saat kamu pertama kali membukanya, dan mata uang serta progresmu disimpan dengan ID pemain game dari akun tersebut. Akun tamu hanya berlanjut pada instalasi itu, sehingga progres bisa hilang jika kamu menghapus instalasi aplikasi, menghapus datanya, atau berganti perangkat. Di Android, jika kamu menautkan akun Google Play Games, kamu dapat melanjutkan progres yang tersimpan di server setelah menginstal ulang atau berganti perangkat. Saat offline, progres disimpan di perangkatmu dan diunggah setelah kamu kembali online.</li>
+</ul>
+
+<h2>5. Pembelian dan pengembalian dana</h2>
+<ul>
+  <li>Item berbayar (paket permata, Paket Pemula, Kartu Bulanan, dan pass progres) dijual melalui sistem penagihan Google Play atau App Store dengan harga yang tertera di toko aplikasi, termasuk pajak yang berlaku. Item dikirimkan ke akun game-mu untuk pesanan yang pembayarannya telah dikonfirmasi.</li>
+  <li><strong>Paket Pemula</strong> memberikan permata, perlengkapan, peti emas, dan batu peningkat sekaligus, dan dapat dibeli satu kali per akun game. Isi dan jumlahnya ditampilkan di toko dalam game sebelum kamu membeli. (Berlaku mulai 3 Januari 2027)</li>
+  <li><strong>Kartu Bulanan</strong> bukan langganan yang diperpanjang otomatis. Kamu langsung menerima permata, lalu dapat mengambil permata sekali sehari di Markas selama 30 hari; permata untuk hari yang tidak diambil akan hangus. Selama kartu aktif, hadiah dari iklan berhadiah dapat diambil tanpa menonton iklan, dengan syarat dan batas yang sama. Kartu ini dapat dibeli lagi saat masa aktifnya tersisa 30 hari atau kurang, dan masa aktifnya bertambah 30 hari (hingga 60 hari).</li>
+  <li><strong>Pass progres</strong> membuka slot hadiah seiring progresmu: Pass Mata Uang setiap kali kamu menyelesaikan suatu tahap di wilayah yang dicakupnya untuk pertama kali, dan Pass Pertumbuhan setiap kali kamu mencapai level akun yang ditentukan. Membeli pass akan membuka hadiah berbayar. Pass tidak memiliki masa kedaluwarsa.</li>
+  <li>Pengembalian dana ditangani oleh toko aplikasi sesuai dengan <a href="https://support.google.com/googleplay/answer/2479637">kebijakan pengembalian dana Google Play</a> atau kebijakan App Store dari Apple.</li>
+  <li>Konsumen di Korea Selatan dapat membatalkan pembelian dalam waktu 7 hari berdasarkan Undang-Undang tentang Perlindungan Konsumen dalam Perdagangan Elektronik, kecuali jika pembatalan dibatasi oleh hukum (misalnya, permata yang sudah digunakan seluruhnya atau sebagian, atau hadiah Kartu Bulanan dan pass yang sudah diambil).</li>
+  <li>Menghapus akun game-mu juga akan menghapus mata uang serta manfaat Kartu Bulanan atau pass yang kamu beli, dan semuanya tidak akan dipulihkan.</li>
+  <li>Jika terjadi kesalahan pembayaran atau ada item yang tidak diterima, kirim email ke pawintstudio@gmail.com dengan mencantumkan ID pesanan dan ID pemain milikmu.</li>
+</ul>
+
+<h2>6. Iklan</h2>
+<p>Game menawarkan iklan berhadiah dari pihak ketiga yang kamu pilih sendiri untuk ditonton; tidak ada iklan banner atau iklan interstisial. Hadiah diberikan jika kamu menonton iklan sampai selesai. Batas harian dihitung berdasarkan waktu server, atau berdasarkan tanggal di perangkatmu saat server tidak dapat dijangkau. Pengiklan bertanggung jawab atas iklan mereka serta atas produk atau layanan yang mereka tawarkan.</p>
+
+<h2>7. Perubahan dan penghentian layanan</h2>
+<p>Kami dapat mengubah konten, tahap, harga, dan hadiah Game, menghentikan layanan untuk sementara karena pemeliharaan atau pembaruan, serta mewajibkan pembaruan untuk versi aplikasi di bawah versi minimum. Jika kami menutup Game, kami akan memberikan pemberitahuan setidaknya 30 hari sebelumnya di dalam Game atau di halaman toko aplikasinya, dan menangani item berbayar yang belum digunakan sesuai dengan yang diwajibkan oleh hukum.</p>
+
+<h2>8. Penafian dan batasan tanggung jawab</h2>
+<p>Game disediakan "sebagaimana adanya". Sejauh diizinkan oleh hukum, kami tidak bertanggung jawab atas kerugian yang disebabkan oleh peristiwa di luar kendali wajar kami, seperti gangguan jaringan atau masalah pada perangkatmu. Tidak ada satu pun bagian dari Ketentuan ini yang membatasi hak yang kamu miliki berdasarkan hukum perlindungan konsumen yang bersifat wajib.</p>
+
+<h2>9. Perubahan pada Ketentuan ini</h2>
+<p>Kami akan mengumumkan perubahan di halaman ini setidaknya 7 hari sebelum perubahan itu berlaku (30 hari untuk perubahan yang merugikanmu). Untuk perubahan penting, Game juga akan memberitahumu dan meminta persetujuanmu lagi saat kamu membukanya.</p>
+
+<h2>10. Hukum yang mengatur</h2>
+<p>Ketentuan ini diatur oleh hukum Republik Korea. Jika kamu adalah konsumen di negara lain, hukum perlindungan konsumen yang bersifat wajib di negaramu tetap berlaku.</p>
+
+<h2>11. Kontak</h2>
+<p>Pawint Studio · pawintstudio@gmail.com · https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Tanggal berlaku: 25 Desember 2026 (pertama kali diterbitkan 29 November 2026; pemberitahuan perubahan diumumkan 24 Desember 2026: peti emas dengan isi acak, syarat Pass Pertumbuhan, penautan Google Play Games; 27 Desember 2026: tanggal berlaku dikoreksi menjadi 25 Desember, hari Game dirilis; pemberitahuan diumumkan 27 Desember 2026, berlaku 3 Januari 2027: penambahan Paket Pemula)</p>
+</section>
+
+<!-- ===================== Türkçe ===================== -->
+<section class="lang-section" id="tr" data-lang="tr" lang="tr">
+
+<p class="meta">Bu metin, sana kolaylık sağlamak için sunulan bir çeviridir. İngilizce sürümden farklı olduğu durumlarda, ülkendeki yasaların izin verdiği ölçüde İngilizce sürüm geçerlidir.</p>
+
+<h2>1. Sözleşme</h2>
+<p>Bu Şartlar, Pawint Studio ("biz", "bize") tarafından sunulan RuneBound adlı mobil oyunu ("Oyun") kullanımını düzenler. Oyun, ilk kez başlattığında senden bu Şartları ve <a href="privacy.html#tr">Gizlilik Politikamızı</a> kabul etmeni ister.</p>
+
+<h2>2. Lisans</h2>
+<p>Sana Oyun'u kullanman için kişisel, ticari olmayan, devredilemez ve münhasır olmayan bir lisans veriyoruz. Çizimler, karakterler, müzik ve yazılım dâhil olmak üzere Oyun üzerindeki tüm haklar bize veya lisans verenlerimize aittir.</p>
+
+<h2>3. Yasak davranışlar</h2>
+<ul>
+  <li>Oyun üzerinde tersine mühendislik yapmak veya Oyun'u değiştirmek ya da hile yazılımları, botlar veya hatalardan yararlanma yoluyla oyun parası veya eşya elde etmek</li>
+  <li>Ödeme sistemini veya reklam ödüllerini kötüye kullanmak</li>
+  <li>Oyun'un veya sunucularının normal çalışmasını engellemek</li>
+</ul>
+<p>İlgili verileri kısıtlayabilir veya usulsüz elde edilen oyun paralarını ya da eşyaları kaldırabiliriz.</p>
+
+<h2>4. Hesap ve sanal eşyalar (altın, elmas vb.)</h2>
+<ul>
+  <li>Altın, elmas, gelişim malzemeleri ve diğer oyun içi paralar ile eşyalar, yalnızca oyun içi özellikleri kullanmaya yönelik sınırlı bir lisanstır. <strong>Nakit değerleri yoktur</strong>; paraya çevrilemez, bedelleri iade edilemez (yasaların gerektirdiği durumlar hariç), devredilemez ve satılamaz.</li>
+  <li>Elmas, ücretli ürünlerden veya oyun içi ödüllerden elde edilir ve sabit bir oranla altına çevrilebilir.</li>
+  <li>Doğrudan parayla veya elmasla satın alınan ürünler hiçbir zaman rastgele ödül içermez. Mağazada altınla satılan sandıkların içeriği ise rastgeledir ve bu sandıklar, elmas çevrilerek elde edilen altınla da satın alınabilir. Çıkma şansları oyun içi mağazada gösterilir.</li>
+  <li>Oyun, ilk kez başlattığında anonim bir misafir hesabı oluşturur; oyun paraların ve ilerlemen bu hesabın oyuncu kimliği altında saklanır. Misafir hesabı yalnızca o kurulumda devam eder; bu nedenle uygulamayı kaldırırsan, verilerini temizlersen veya cihaz değiştirirsen ilerlemen kaybolabilir. Android'de Google Play Games hesabını bağlarsan, uygulamayı yeniden yükledikten veya cihaz değiştirdikten sonra sunucuda kayıtlı ilerlemene devam edebilirsin. Çevrimdışıyken ilerlemen cihazına kaydedilir ve yeniden çevrimiçi olduğunda sunucuya yüklenir.</li>
+</ul>
+
+<h2>5. Satın alımlar ve iadeler</h2>
+<ul>
+  <li>Ücretli ürünler (elmas paketleri, Başlangıç Paketi, Aylık Kart ve ilerleme Pass'leri), Google Play veya App Store ödeme sistemi üzerinden, geçerli vergiler dâhil olmak üzere mağazada gösterilen fiyatla satılır. Ürünler, ödemesi onaylanan siparişler için oyun hesabına teslim edilir.</li>
+  <li><strong>Başlangıç Paketi</strong> elmas, ekipman, altın sandığı ve geliştirme taşlarını tek seferde verir ve oyun hesabı başına bir kez satın alınabilir. İçeriği ve miktarları, sen satın almadan önce oyun içi mağazada gösterilir. (3 Ocak 2027'den itibaren geçerlidir)</li>
+  <li><strong>Aylık Kart</strong>, otomatik yenilenen bir abonelik değildir. Elmasları hemen alırsın, ardından 30 gün boyunca Karargâh ekranında günde bir kez elmas alabilirsin; elmas almadığın günlerin elmasları kaybolur. Kart etkinken ödüllü reklamların ödülleri, aynı koşullar ve sınırlarla, reklam izlemeden alınabilir. Kalan süre 30 gün veya daha az olduğunda yeniden satın alınabilir ve süreye 30 gün eklenir (en fazla 60 gün).</li>
+  <li><strong>İlerleme Pass'leri</strong>, sen ilerledikçe ödül kademelerini açar: Para Pass'i, kapsadığı bölgelerdeki bir aşamayı ilk kez her geçişinde; Gelişim Pass'i ise belirlenmiş bir hesap seviyesine her ulaştığında kademe açar. Bir Pass satın aldığında ücretli ödüller açılır. Pass'lerin süresi dolmaz.</li>
+  <li>İadeler, <a href="https://support.google.com/googleplay/answer/2479637">Google Play para iadesi politikası</a> veya Apple'ın App Store politikaları kapsamında mağaza tarafından yürütülür.</li>
+  <li>Kore'deki tüketiciler, Kore'nin Elektronik Ticarette Tüketicinin Korunması Kanunu uyarınca 7 gün içinde satın alma işleminden cayabilir; caymanın yasayla kısıtlandığı durumlar (örneğin tamamen veya kısmen kullanılmış elmaslar ya da daha önce alınmış Aylık Kart ve Pass ödülleri) bunun dışındadır.</li>
+  <li>Oyun hesabını sildiğinde, satın aldığın oyun paraları ile Aylık Kart veya Pass avantajların da silinir ve geri yüklenmez.</li>
+  <li>Ödeme hataları veya teslim edilmeyen ürünler için sipariş numaranı ve oyuncu kimliğini yazarak pawintstudio@gmail.com adresine e-posta gönder.</li>
+</ul>
+
+<h2>6. Reklamlar</h2>
+<p>Oyun'da, izlemeyi kendin seçtiğin üçüncü taraf ödüllü reklamlar bulunur; banner veya geçiş reklamı yoktur. Ödüller, bir reklamı sonuna kadar izlediğinde verilir. Günlük sınırlar sunucu saatine göre, sunucuya ulaşılamadığında ise cihazının tarihine göre hesaplanır. Reklamverenler, kendi reklamlarından ve sundukları ürün veya hizmetlerden sorumludur.</p>
+
+<h2>7. Hizmette değişiklik ve hizmetin sonlandırılması</h2>
+<p>Oyun'un içeriğini, aşamalarını, fiyatlarını ve ödüllerini değiştirebilir, bakım veya güncelleme için hizmeti geçici olarak durdurabilir ve minimum sürümün altındaki uygulama sürümleri için güncelleme zorunluluğu getirebiliriz. Oyun'u kapatırsak bunu en az 30 gün önceden Oyun'da veya mağaza sayfasında duyurur ve kullanılmamış ücretli ürünler konusunda yasaların gerektirdiği şekilde hareket ederiz.</p>
+
+<h2>8. Sorumluluk reddi ve sorumluluğun sınırlandırılması</h2>
+<p>Oyun "olduğu gibi" sunulur. Yasaların izin verdiği ölçüde, ağ arızaları veya cihazındaki sorunlar gibi makul kontrolümüz dışındaki olayların yol açtığı zararlardan sorumlu değiliz. Bu Şartlardaki hiçbir hüküm, emredici tüketici mevzuatından doğan haklarını sınırlamaz.</p>
+
+<h2>9. Bu Şartlarda yapılan değişiklikler</h2>
+<p>Değişiklikleri, yürürlüğe girmelerinden en az 7 gün önce (senin aleyhine olan değişikliklerde 30 gün önce) bu sayfada yayınlarız. Önemli değişikliklerde Oyun, açtığında seni ayrıca bilgilendirir ve onayını yeniden ister.</p>
+
+<h2>10. Geçerli hukuk</h2>
+<p>Bu Şartlar, Kore Cumhuriyeti yasalarına tabidir. Başka bir ülkede tüketiciysen, ülkendeki emredici tüketici koruma yasaları yine de geçerlidir.</p>
+
+<h2>11. İletişim</h2>
+<p>Pawint Studio · pawintstudio@gmail.com · https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Yürürlük tarihi: 25 Aralık 2026 (ilk yayın tarihi 29 Kasım 2026; değişiklik duyurusu 24 Aralık 2026'da yayınlandı: altınla satılan, içeriği rastgele sandıklar, Gelişim Pass'i koşulları, Google Play Games hesabı bağlama; 27 Aralık 2026: yürürlük tarihi, Oyun'un yayınlandığı gün olan 25 Aralık olarak düzeltildi; duyuru 27 Aralık 2026'da yayınlandı, 3 Ocak 2027'de yürürlüğe girer: Başlangıç Paketi eklendi)</p>
+</section>
+
+<!-- ===================== ไทย ===================== -->
+<section class="lang-section" id="th" data-lang="th" lang="th">
+
+<p class="meta">เอกสารนี้เป็นคำแปลที่จัดทำขึ้นเพื่ออำนวยความสะดวกแก่คุณ หากเนื้อหาแตกต่างจากฉบับภาษาอังกฤษ ให้ใช้ฉบับภาษาอังกฤษเป็นหลัก เท่าที่กฎหมายในประเทศของคุณอนุญาต</p>
+
+<h2>1. การยอมรับข้อกำหนด</h2>
+<p>ข้อกำหนดนี้ใช้บังคับกับการใช้งานเกมมือถือ RuneBound ("เกม") ของคุณ ซึ่งให้บริการโดย Pawint Studio ("เรา") เกมจะขอให้คุณยอมรับข้อกำหนดนี้และ<a href="privacy.html#th">นโยบายความเป็นส่วนตัว</a>ของเราเมื่อคุณเปิดเกมครั้งแรก</p>
+
+<h2>2. สิทธิ์การใช้งาน</h2>
+<p>เราให้สิทธิ์แก่คุณในการใช้งานเกมเป็นการส่วนตัว โดยไม่ใช่เพื่อการค้า โอนให้ผู้อื่นไม่ได้ และไม่ใช่สิทธิ์แต่เพียงผู้เดียว สิทธิ์ทั้งหมดในเกม รวมถึงงานภาพ ตัวละคร ดนตรี และซอฟต์แวร์ เป็นของเราหรือผู้ที่ให้สิทธิ์แก่เรา</p>
+
+<h2>3. การกระทำที่ต้องห้าม</h2>
+<ul>
+  <li>ทำวิศวกรรมย้อนกลับหรือดัดแปลงเกม หรือได้เงินในเกมหรือไอเทมมาด้วยการแฮ็ก การใช้บอต หรือการใช้ประโยชน์จากบั๊ก</li>
+  <li>ใช้ระบบการชำระเงินหรือรางวัลจากโฆษณาในทางที่ผิด</li>
+  <li>รบกวนการทำงานตามปกติของเกมหรือเซิร์ฟเวอร์ของเกม</li>
+</ul>
+<p>เราอาจจำกัดการใช้งานข้อมูลที่เกี่ยวข้อง หรือนำเงินในเกมหรือไอเทมที่ได้มาโดยมิชอบออก</p>
+
+<h2>4. บัญชีและไอเทมเสมือน (ทอง เจม ฯลฯ)</h2>
+<ul>
+  <li>ทอง เจม วัตถุดิบสำหรับพัฒนา ตลอดจนเงินในเกมและไอเทมอื่นๆ ในเกม เป็นสิทธิ์แบบจำกัดสำหรับใช้ฟีเจอร์ภายในเกมเท่านั้น สิ่งเหล่านี้<strong>ไม่มีมูลค่าเป็นเงินสด</strong> และไม่สามารถแลกเป็นเงิน ขอคืนเงิน (ยกเว้นกรณีที่กฎหมายกำหนด) โอน หรือขายได้</li>
+  <li>เจมได้มาจากไอเทมแบบชำระเงินหรือรางวัลในเกม และแลกเป็นทองได้ในอัตราคงที่</li>
+  <li>ไอเทมที่ซื้อโดยตรงด้วยเงินจริงหรือเจมจะไม่มีรางวัลแบบสุ่มอย่างเด็ดขาด ส่วนกล่องที่ขายด้วยทองในร้านค้ามีของข้างในแบบสุ่ม และใช้ทองที่ได้จากการแลกเจมซื้อกล่องเหล่านี้ได้ อัตราการสุ่มแสดงไว้ในร้านค้าในเกม</li>
+  <li>เกมจะสร้างบัญชีผู้เยี่ยมชมแบบไม่ระบุตัวตนเมื่อคุณเปิดเกมครั้งแรก และเก็บเงินในเกมกับความคืบหน้าของคุณไว้ภายใต้ไอดีผู้เล่นของเกมในบัญชีนั้น บัญชีผู้เยี่ยมชมใช้ต่อได้เฉพาะในการติดตั้งครั้งนั้นเท่านั้น ความคืบหน้าจึงอาจสูญหายหากคุณถอนการติดตั้งแอป ล้างข้อมูลของแอป หรือเปลี่ยนอุปกรณ์ สำหรับ Android หากคุณผูกบัญชี Google Play Games ไว้ คุณจะเล่นต่อจากความคืบหน้าที่บันทึกไว้บนเซิร์ฟเวอร์ได้หลังจากติดตั้งใหม่หรือเปลี่ยนอุปกรณ์ ขณะออฟไลน์ ความคืบหน้าจะบันทึกไว้ในอุปกรณ์ของคุณ และจะอัปโหลดเมื่อคุณกลับมาออนไลน์</li>
+</ul>
+
+<h2>5. การซื้อและการคืนเงิน</h2>
+<ul>
+  <li>ไอเทมแบบชำระเงิน (แพ็กเจม แพ็กผู้เริ่มต้น บัตรรายเดือน และพาสความคืบหน้า) จำหน่ายผ่านระบบเรียกเก็บเงินของ Google Play หรือ App Store ตามราคาที่แสดงในสโตร์ ซึ่งรวมภาษีที่เกี่ยวข้องแล้ว เราจะส่งไอเทมไปยังบัญชีเกมของคุณสำหรับคำสั่งซื้อที่ยืนยันการชำระเงินแล้ว</li>
+  <li><strong>แพ็กผู้เริ่มต้น</strong> ให้เจม อุปกรณ์ในเกม กล่องทอง และหินอัปเกรดพร้อมกันทั้งหมดในครั้งเดียว และซื้อได้หนึ่งครั้งต่อบัญชีเกม รายการและจำนวนสิ่งที่จะได้รับแสดงไว้ในร้านค้าในเกมก่อนที่คุณจะซื้อ (มีผลตั้งแต่วันที่ 3 มกราคม 2027)</li>
+  <li><strong>บัตรรายเดือน</strong> ไม่ใช่การสมัครสมาชิกแบบต่ออายุอัตโนมัติ คุณจะได้รับเจมทันที จากนั้นรับเจมได้วันละครั้งที่ฐานเป็นเวลา 30 วัน ส่วนเจมของวันที่ไม่ได้กดรับจะหายไป ขณะที่บัตรใช้งานอยู่ คุณรับรางวัลจากโฆษณาแบบมีรางวัลได้โดยไม่ต้องดูโฆษณา ภายใต้เงื่อนไขและขีดจำกัดเดียวกัน คุณซื้อบัตรได้อีกครั้งเมื่อเหลือเวลาไม่เกิน 30 วัน โดยจะเพิ่มให้อีก 30 วัน (สูงสุด 60 วัน)</li>
+  <li><strong>พาสความคืบหน้า</strong> จะปลดล็อกช่องรางวัลตามความคืบหน้าของคุณ โดย "พาสทองและเจม" จะปลดล็อกทุกครั้งที่คุณผ่านด่านในพื้นที่ของพาสนั้นเป็นครั้งแรก และ "พาสเติบโต" จะปลดล็อกทุกครั้งที่บัญชีของคุณถึงเลเวลที่กำหนด การซื้อพาสจะปลดล็อกรางวัลแบบชำระเงิน พาสไม่มีวันหมดอายุ</li>
+  <li>สโตร์เป็นผู้ดำเนินการคืนเงินตาม<a href="https://support.google.com/googleplay/answer/2479637">นโยบายการคืนเงินของ Google Play</a> หรือนโยบายของ App Store ของ Apple</li>
+  <li>ผู้บริโภคในเกาหลีใต้สามารถยกเลิกการซื้อได้ภายใน 7 วันตามกฎหมายว่าด้วยการคุ้มครองผู้บริโภคในการพาณิชย์อิเล็กทรอนิกส์ ยกเว้นกรณีที่กฎหมายจำกัดการยกเลิก (เช่น เจมที่ใช้ไปแล้วทั้งหมดหรือบางส่วน หรือรางวัลของบัตรรายเดือนและพาสที่รับไปแล้ว)</li>
+  <li>การลบบัญชีเกมของคุณจะลบเงินในเกมและสิทธิประโยชน์ของบัตรรายเดือนหรือพาสที่คุณซื้อไว้ด้วย และจะไม่มีการกู้คืนให้</li>
+  <li>หากเกิดข้อผิดพลาดในการชำระเงินหรือไม่ได้รับไอเทม โปรดส่งอีเมลไปที่ pawintstudio@gmail.com พร้อมระบุหมายเลขคำสั่งซื้อและไอดีผู้เล่นของคุณ</li>
+</ul>
+
+<h2>6. โฆษณา</h2>
+<p>เกมมีโฆษณาแบบมีรางวัลของบุคคลที่สามซึ่งคุณเลือกดูเองได้ โดยไม่มีโฆษณาแบนเนอร์หรือโฆษณาคั่นระหว่างหน้า คุณจะได้รับรางวัลเมื่อดูโฆษณาจนจบ จำนวนจำกัดต่อวันนับตามเวลาของเซิร์ฟเวอร์ หรือตามวันที่ในอุปกรณ์ของคุณเมื่อติดต่อเซิร์ฟเวอร์ไม่ได้ ผู้ลงโฆษณาเป็นผู้รับผิดชอบโฆษณาของตน รวมถึงสินค้าหรือบริการที่ตนนำเสนอ</p>
+
+<h2>7. การเปลี่ยนแปลงและการยุติบริการ</h2>
+<p>เราอาจเปลี่ยนแปลงเนื้อหา ด่าน ราคา และรางวัลของเกม ระงับบริการชั่วคราวเพื่อบำรุงรักษาหรืออัปเดต และกำหนดให้ต้องอัปเดตสำหรับแอปเวอร์ชันที่ต่ำกว่าเวอร์ชันขั้นต่ำ หากเราปิดให้บริการเกม เราจะแจ้งให้ทราบล่วงหน้าอย่างน้อย 30 วันในเกมหรือในหน้าสโตร์ของเกม และจะดำเนินการกับไอเทมแบบชำระเงินที่ยังไม่ได้ใช้ตามที่กฎหมายกำหนด</p>
+
+<h2>8. การปฏิเสธการรับประกันและการจำกัดความรับผิด</h2>
+<p>เกมให้บริการ "ตามสภาพที่เป็นอยู่" โดยเราไม่รับผิดต่อความเสียหายที่เกิดจากเหตุการณ์ที่อยู่นอกเหนือการควบคุมตามสมควรของเรา เช่น เครือข่ายขัดข้องหรือปัญหาของอุปกรณ์ของคุณ ทั้งนี้เท่าที่กฎหมายอนุญาต และไม่มีข้อความใดในข้อกำหนดนี้ที่จำกัดสิทธิ์ที่คุณมีตามกฎหมายคุ้มครองผู้บริโภคที่เป็นบทบังคับ</p>
+
+<h2>9. การเปลี่ยนแปลงข้อกำหนดนี้</h2>
+<p>เราจะประกาศการเปลี่ยนแปลงในหน้านี้อย่างน้อย 7 วันก่อนมีผลบังคับใช้ (30 วันสำหรับการเปลี่ยนแปลงที่ทำให้คุณเสียประโยชน์) สำหรับการเปลี่ยนแปลงที่สำคัญ เกมจะแจ้งให้คุณทราบและขอให้คุณยอมรับอีกครั้งเมื่อคุณเปิดเกมด้วย</p>
+
+<h2>10. กฎหมายที่ใช้บังคับ</h2>
+<p>ข้อกำหนดนี้อยู่ภายใต้กฎหมายของสาธารณรัฐเกาหลี หากคุณเป็นผู้บริโภคในประเทศอื่น กฎหมายคุ้มครองผู้บริโภคที่เป็นบทบังคับในประเทศของคุณยังคงมีผลใช้บังคับ</p>
+
+<h2>11. ติดต่อเรา</h2>
+<p>Pawint Studio · pawintstudio@gmail.com · https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">วันที่มีผลบังคับใช้: 25 ธันวาคม 2026 (เผยแพร่ครั้งแรก 29 พฤศจิกายน 2026; ประกาศแจ้งการเปลี่ยนแปลงเมื่อ 24 ธันวาคม 2026: กล่องทองที่มีของข้างในแบบสุ่ม เงื่อนไขของพาสเติบโต การผูกบัญชี Google Play Games; 27 ธันวาคม 2026: แก้ไขวันที่มีผลบังคับใช้ให้ถูกต้องเป็น 25 ธันวาคม ซึ่งเป็นวันที่เปิดให้บริการเกม; ประกาศแจ้งเมื่อ 27 ธันวาคม 2026 มีผลบังคับใช้ 3 มกราคม 2027: เพิ่มแพ็กผู้เริ่มต้น)</p>
+</section>
+
 <footer>© 2026 Pawint Studio · RuneBound</footer>
 </main>
 <script>
   (function () {
-    var root = document.documentElement;
     var tabs = [].slice.call(document.querySelectorAll("nav.lang a"));
-    var titles = { en: "RuneBound Terms of Service", ko: "RuneBound 이용약관" };
-    function show(lang) {
-      root.lang = lang;
-      document.title = titles[lang];
+    var titles = {"en": "RuneBound Terms of Service", "ko": "RuneBound 이용약관", "ja": "RuneBound 利用規約", "zh": "RuneBound 服務條款", "es": "Términos de servicio de RuneBound", "pt": "Termos de Serviço do RuneBound", "de": "Nutzungsbedingungen für RuneBound", "fr": "Conditions d’utilisation de RuneBound", "ru": "Условия использования RuneBound", "id": "Ketentuan Layanan RuneBound", "tr": "RuneBound Hizmet Şartları", "th": "ข้อกำหนดการใช้งาน RuneBound"};
+    function show(id) {
+      LEGAL.show(id);
+      document.title = titles[id];
       tabs.forEach(function (tab) {
-        var on = tab.hash === "#" + lang;
+        var on = tab.hash === "#" + id;
         tab.setAttribute("aria-selected", on);
         tab.tabIndex = on ? 0 : -1;
       });
@@ -205,7 +858,7 @@
     }
     document.querySelector("nav.lang").setAttribute("role", "tablist");
     tabs.forEach(function (tab, i) {
-      var panel = document.querySelector(tab.hash);
+      var panel = document.getElementById(tab.hash.slice(1));
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", panel.id);
       panel.setAttribute("role", "tabpanel");
@@ -222,10 +875,10 @@
       });
     });
     window.addEventListener("hashchange", function () {
-      var lang = location.hash.slice(1);
-      if (titles[lang]) show(lang);
+      var id = location.hash.slice(1);
+      if (LEGAL.has(id)) show(id);
     });
-    show(root.lang);
+    show(LEGAL.start);
   })();
 </script>
 </body>

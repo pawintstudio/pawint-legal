@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RuneBound Privacy Policy / 개인정보처리방침</title>
-<meta name="description" content="RuneBound (Pawint Studio) Privacy Policy / 개인정보처리방침">
+<title>RuneBound Privacy Policy</title>
+<meta name="description" content="RuneBound Privacy Policy (Pawint Studio) — 12 languages">
 <!--
   작성 메모 (공개 페이지에 보이지 않음)
   - 2026-11-29 게시. 근거는 RuneBound 저장소 Assets/RuneBound/Scripts/Services/ (2026-11-29 기준)와 Design/약관-개인정보-초안.md의 근거 표.
@@ -45,24 +45,42 @@
   .lang-section + .lang-section { margin-top: 64px; padding-top: 24px; border-top: 3px solid var(--accent); }
   ul { padding-left: 1.3em; }
   footer { margin-top: 48px; color: var(--muted); font-size: .85rem; text-align: center; }
-  /* 언어 탭 (허니비츠 문서와 같은 모양). 스크립트가 꺼져 있으면 영어, 한국어 순서로 모두 보인다. */
-  nav.lang { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 2px solid var(--line); overflow-x: auto; }
-  nav.lang a { flex: none; padding: 10px 18px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 600; text-decoration: none; }
+  /* 언어 탭: 게임이 지원하는 12개 언어. 스크립트가 꺼져 있으면 모든 언어가 차례로 보인다. */
+  nav.lang { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  nav.lang a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: .92rem; font-weight: 600; line-height: 1.5; text-decoration: none; }
   nav.lang a:hover { color: var(--fg); }
-  nav.lang a[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  nav.lang a[aria-selected="true"] { border-color: var(--accent); background: var(--note); color: var(--fg); }
+  h1 { overflow-wrap: break-word; }
   h1 span[data-lang], .meta span[data-lang] { display: block; }
-  h1 { word-break: keep-all; }
-  html.tabs:lang(en) [data-lang="ko"], html.tabs:lang(ko) [data-lang="en"] { display: none; }
-  /* scroll-margin-top: 주소에 #ko · #en이 있어도 제목과 탭부터 보인다. */
+  h1 span[lang="ko"] { word-break: keep-all; }
+  /* scroll-margin-top: 주소에 #ja 같은 언어가 있어도 제목과 탭부터 보인다. */
   html.tabs .lang-section { margin-top: 0; padding-top: 0; border-top: 0; scroll-margin-top: 100vh; }
 </style>
 <script>
-  // 보여 줄 언어: 주소 끝의 #ko · #en, 없으면 한국어 기기는 한국어, 나머지는 모두 영어.
-  (function () {
-    var hash = location.hash.slice(1);
-    var korean = /^ko\b/i.test(navigator.language || "");
-    document.documentElement.lang = hash === "ko" || hash === "en" ? hash : korean ? "ko" : "en";
+  // 보여 줄 언어: 주소 끝의 #ja 등, 없으면 기기 언어 가운데 글이 있는 첫 언어, 그것도 없으면 영어.
+  var LEGAL = (function () {
+    var langs = {"en": "en", "ko": "ko", "ja": "ja", "zh": "zh-Hant", "es": "es", "pt": "pt-BR", "de": "de", "fr": "fr", "ru": "ru", "id": "id", "tr": "tr", "th": "th"};
+    var only = document.head.appendChild(document.createElement("style"));
+    function has(id) { return Object.prototype.hasOwnProperty.call(langs, id); }
+    function show(id) {
+      only.textContent = 'html.tabs [data-lang]:not([data-lang="' + id + '"]) { display: none; }';
+      document.documentElement.lang = langs[id];
+    }
+    function first() {
+      var hash = location.hash.slice(1);
+      if (has(hash)) return hash;
+      var device = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < device.length; i++) {
+        var id = device[i].toLowerCase().split("-")[0];
+        if (id === "in") id = "id"; // 옛 Android의 인도네시아어 코드
+        if (has(id)) return id;
+      }
+      return "en";
+    }
+    var start = first();
     document.documentElement.className = "tabs";
+    show(start);
+    return { has: has, show: show, start: start };
   })();
 </script>
 </head>
@@ -70,13 +88,49 @@
 <main>
 
 <header class="top">
-  <h1><span data-lang="en" lang="en">RuneBound Privacy Policy</span><span data-lang="ko" lang="ko">RuneBound 개인정보처리방침</span></h1>
-  <div class="meta"><span data-lang="en" lang="en">Pawint Studio · Effective date: December 25, 2026</span><span data-lang="ko" lang="ko">Pawint Studio · 시행일: 2026년 12월 25일</span></div>
+  <h1>
+    <span data-lang="en" lang="en">RuneBound Privacy Policy</span>
+    <span data-lang="ko" lang="ko">RuneBound 개인정보처리방침</span>
+    <span data-lang="ja" lang="ja">RuneBound プライバシーポリシー</span>
+    <span data-lang="zh" lang="zh-Hant">RuneBound 隱私權政策</span>
+    <span data-lang="es" lang="es">Política de privacidad de RuneBound</span>
+    <span data-lang="pt" lang="pt-BR">Política de Privacidade do RuneBound</span>
+    <span data-lang="de" lang="de">Datenschutzerklärung für RuneBound</span>
+    <span data-lang="fr" lang="fr">Politique de confidentialité de RuneBound</span>
+    <span data-lang="ru" lang="ru">Политика конфиденциальности RuneBound</span>
+    <span data-lang="id" lang="id">Kebijakan Privasi RuneBound</span>
+    <span data-lang="tr" lang="tr">RuneBound Gizlilik Politikası</span>
+    <span data-lang="th" lang="th">นโยบายความเป็นส่วนตัวของ RuneBound</span>
+  </h1>
+  <div class="meta">
+    <span data-lang="en" lang="en">Pawint Studio · Effective date: December 25, 2026</span>
+    <span data-lang="ko" lang="ko">Pawint Studio · 시행일: 2026년 12월 25일</span>
+    <span data-lang="ja" lang="ja">Pawint Studio · 施行日：2026年12月25日</span>
+    <span data-lang="zh" lang="zh-Hant">Pawint Studio · 生效日期：2026 年 12 月 25 日</span>
+    <span data-lang="es" lang="es">Pawint Studio · Fecha de entrada en vigor: 25 de diciembre de 2026</span>
+    <span data-lang="pt" lang="pt-BR">Pawint Studio · Data de vigência: 25 de dezembro de 2026</span>
+    <span data-lang="de" lang="de">Pawint Studio · Gültig ab: 25. Dezember 2026</span>
+    <span data-lang="fr" lang="fr">Pawint Studio · Date d’entrée en vigueur : 25 décembre 2026</span>
+    <span data-lang="ru" lang="ru">Pawint Studio · Дата вступления в силу: 25 декабря 2026 г.</span>
+    <span data-lang="id" lang="id">Pawint Studio · Tanggal berlaku: 25 Desember 2026</span>
+    <span data-lang="tr" lang="tr">Pawint Studio · Yürürlük tarihi: 25 Aralık 2026</span>
+    <span data-lang="th" lang="th">Pawint Studio · วันที่มีผลบังคับใช้: 25 ธันวาคม 2026</span>
+  </div>
 </header>
 
 <nav class="lang" aria-label="Language">
   <a id="tab-en" href="#en" lang="en">English</a>
   <a id="tab-ko" href="#ko" lang="ko">한국어</a>
+  <a id="tab-ja" href="#ja" lang="ja">日本語</a>
+  <a id="tab-zh" href="#zh" lang="zh-Hant">繁體中文</a>
+  <a id="tab-es" href="#es" lang="es">Español</a>
+  <a id="tab-pt" href="#pt" lang="pt-BR">Português</a>
+  <a id="tab-de" href="#de" lang="de">Deutsch</a>
+  <a id="tab-fr" href="#fr" lang="fr">Français</a>
+  <a id="tab-ru" href="#ru" lang="ru">Русский</a>
+  <a id="tab-id" href="#id" lang="id">Indonesia</a>
+  <a id="tab-tr" href="#tr" lang="tr">Türkçe</a>
+  <a id="tab-th" href="#th" lang="th">ไทย</a>
 </nav>
 
 <!-- ===================== English ===================== -->
@@ -90,7 +144,7 @@
 <p>The Game asks you to accept the Terms of Service and this Privacy Policy when you first start it. Until you do, it does not connect to the game servers, send usage statistics or start the ad SDK.</p>
 <div class="table-wrap"><table>
   <tr><th>Category</th><th>Data</th><th>How it is collected</th></tr>
-  <tr><td>Game account &amp; progress</td><td>Game player ID (anonymous), sign-in session; game progress (gold, gems and materials held, heroes and their growth, stage records, formations, monthly pass and pass state, purchase delivery records)</td><td>Guest account created after you accept the Terms; cloud save after each run, after a purchase and when the app goes to the background (Unity Gaming Services)</td></tr>
+  <tr><td>Game account &amp; progress</td><td>Game player ID (anonymous), sign-in session; game progress (gold, gems and materials held, heroes and their growth, stage records, formations, Monthly Card and pass state, purchase delivery records)</td><td>Guest account created after you accept the Terms; cloud save after each run, after a purchase and when the app goes to the background (Unity Gaming Services)</td></tr>
   <tr><td>Google Play Games link (Android)</td><td>Google Play Games player ID, display name, one-time authorization code</td><td>Received when the Game starts if this device is already signed in to Google Play Games, or when you choose to link it in Settings; sent to Unity Authentication to verify and link your game account. The display name is shown on the screen where you confirm the account to link. We do not receive your Google password or email address</td></tr>
   <tr><td>Server check</td><td>Platform (Android/iOS), app version</td><td>When the Game starts, to check server time, maintenance and minimum version (Unity Cloud Code)</td></tr>
   <tr><td>Purchases</td><td>Product purchased, price and currency, time of purchase, store transaction ID, receipt, account token (an irreversible hash made from your game player ID)</td><td>Processed through Google Play or App Store billing; the account token is sent to the store with the purchase to tell which game account made it. The product, time and transaction ID are kept in your game progress to prevent duplicate delivery. Unity In-App Purchasing, which provides the purchase feature, sends the receipt and purchase details to Unity for purchase statistics, together with your game player ID, installation ID and device information (we never receive your card or payment details)</td></tr>
@@ -104,7 +158,7 @@
 <h2>2. Why we use it</h2>
 <ul>
   <li>To run the Game: create and sign in to your guest account, link your Google Play Games account, save and load progress, count daily rewards and ad limits by server time, announce maintenance and updates</li>
-  <li>To process in-app purchases: confirm purchases, deliver items, prevent duplicate or fraudulent delivery, keep monthly pass and pass state, handle refunds and disputes</li>
+  <li>To process in-app purchases: confirm purchases, deliver items, prevent duplicate or fraudulent delivery, keep Monthly Card and pass state, handle refunds and disputes</li>
   <li>To show ads: serve the rewarded ads you choose and grant their rewards, measure ad performance, and personalize ads where permitted</li>
   <li>Fraud prevention and security: detect ad fraud and purchase abuse</li>
   <li>To improve the Game: game balance and quality, usage statistics (active players, retention) and purchase statistics</li>
@@ -142,10 +196,10 @@
 <ul>
   <li>The Game has <strong>only rewarded ads</strong> that you choose to watch; there are no banner or interstitial ads.</li>
   <li>You can delete or reset your advertising ID in Android <strong>Settings → Google → Ads</strong>. You will still see ads, but they will not be personalized.</li>
-  <li>In the EEA, the UK and Switzerland, the Game shows a consent form provided by Google's User Messaging Platform (a Google-certified consent management platform) before any ad is requested. You can consent, decline, or choose per purpose; if you decline, ads are not personalized. You can change your answer at any time in <strong>Settings → Account &amp; Save → Ad privacy options</strong>, which reopens the form.</li>
+  <li>In the EEA, the UK and Switzerland, the Game shows a consent form provided by Google's User Messaging Platform (a Google-certified consent management platform) before any ad is requested. You can consent, decline, or choose per purpose; if you decline, ads are not personalized. You can change your answer at any time in <strong>Settings → Account → Ad Privacy Options</strong>, which reopens the form.</li>
   <li>On iOS, after applicable consent, Apple's App Tracking Transparency (ATT) permission may be requested. Declining does not prevent gameplay or rewarded ads; you can change it in iOS <strong>Settings → Privacy &amp; Security → Tracking</strong>.</li>
   <li>Ad requests wait if consent cannot be established. You can play without watching ads.</li>
-  <li>While a monthly pass is active, rewarded-ad rewards can be claimed without watching an ad.</li>
+  <li>While a Monthly Card is active, rewarded-ad rewards can be claimed without watching an ad.</li>
   <li>The Game does not use web cookies.</li>
 </ul>
 
@@ -153,13 +207,13 @@
 <p>You may ask to access, correct, delete or stop the processing of your information at any time. Depending on where you live (e.g., EEA/UK GDPR, California CCPA/CPRA, Korea PIPA), you may have additional rights, including the right to lodge a complaint with a supervisory authority. There are two ways to delete your data; see <a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html#en">Delete your account and data</a> for details.</p>
 <h3>Delete it yourself, in the Game</h3>
 <ol>
-  <li>Open <strong>Settings → Account &amp; Save</strong> in the Game and tap <strong>Request account deletion</strong>.</li>
-  <li>Tap <strong>Delete account and progress</strong> to confirm. Your cloud save and game account are deleted from our servers right away, we ask Unity to delete your usage statistics, and the progress and consent records stored on your device are erased.</li>
+  <li>Open <strong>Settings</strong> in the Game and tap <strong>Delete Account</strong> at the very bottom.</li>
+  <li>Tap <strong>Delete Account and Progress</strong> to confirm. Your cloud save and game account are deleted from our servers right away, we ask Unity to delete your usage statistics, and the progress and consent records stored on your device are erased.</li>
 </ol>
 <p>You need an internet connection. If you start the Game again afterwards, you will be asked to accept the Terms again and start over with a new guest account.</p>
 <h3>Or ask us by email</h3>
 <ol>
-  <li>Open <strong>Settings → Account &amp; Save</strong> in the Game and find your <strong>Player ID</strong> on the "Account" line.</li>
+  <li>Open <strong>Settings</strong> in the Game and find your <strong>Player ID</strong> near the bottom, on the line that starts with "UID". Tap it to copy.</li>
   <li>Email <strong>pawintstudio@gmail.com</strong> with the subject "Data deletion request" and include your Player ID.</li>
   <li>We will delete the server data linked to that Player ID (progress, currencies, usage statistics) within 30 days and reply to confirm. Purchase records we must keep by law are stored separately and deleted when that period ends.</li>
 </ol>
@@ -258,7 +312,7 @@
 <p>게임에는 이용자가 직접 골라 보는 <strong>보상형 광고만</strong> 있으며, 배너·전면 광고는 없습니다. 게임은 광고 ID와 앱 사용 기록을 광고 사업자가 수집하도록 허용하며, 이 정보는 맞춤형 광고와 광고 성과 측정에 쓰일 수 있습니다. 게임은 웹 쿠키를 사용하지 않습니다.</p>
 <ul>
   <li>광고 ID 삭제·재설정: Android <strong>설정 → Google → 광고</strong>에서 "광고 ID 삭제" 또는 "광고 ID 재설정". 광고 ID를 삭제해도 광고는 표시되지만, 맞춤형이 아닌 광고가 표시됩니다.</li>
-  <li>유럽경제지역(EEA)·영국·스위스에서는 광고를 요청하기 전에 Google User Messaging Platform(Google 인증 동의 관리 플랫폼)이 제공하는 동의 양식을 보여 줍니다. 모두 동의·거부하거나 목적별로 고를 수 있으며, 거부하면 맞춤형이 아닌 광고가 표시됩니다. 고른 뒤에도 게임의 <strong>설정 → 계정 · 저장 → 광고 개인정보 옵션</strong>에서 양식을 다시 열어 바꿀 수 있습니다.</li>
+  <li>유럽경제지역(EEA)·영국·스위스에서는 광고를 요청하기 전에 Google User Messaging Platform(Google 인증 동의 관리 플랫폼)이 제공하는 동의 양식을 보여 줍니다. 모두 동의·거부하거나 목적별로 고를 수 있으며, 거부하면 맞춤형이 아닌 광고가 표시됩니다. 고른 뒤에도 게임의 <strong>설정 → 계정 → 광고 개인정보 옵션</strong>에서 양식을 다시 열어 바꿀 수 있습니다.</li>
   <li>iOS에서는 필요한 동의 절차가 끝난 뒤 Apple 앱 추적 투명성(ATT) 허용을 요청할 수 있습니다. 거부해도 게임과 보상형 광고를 그대로 이용할 수 있으며, 허용 여부는 iOS <strong>설정 → 개인정보 보호 및 보안 → 추적</strong>에서 바꿀 수 있습니다.</li>
   <li>광고 동의를 확인하지 못하면 광고 요청을 보류합니다. 광고를 보지 않아도 게임을 이용할 수 있습니다.</li>
   <li>월정액 이용 중에는 보상형 광고 자리의 보상을 광고 시청 없이 받을 수 있습니다.</li>
@@ -268,13 +322,13 @@
 <p>이용자는 언제든지 자신의 정보에 대한 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다. 삭제 방법은 두 가지이며, 자세한 안내는 <a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html">계정 및 데이터 삭제</a> 페이지에 있습니다.</p>
 <h3>게임 안에서 바로 삭제</h3>
 <ol>
-  <li>게임의 <strong>설정 → 계정 · 저장</strong>에서 <strong>계정 삭제 요청</strong>을 누릅니다.</li>
+  <li>게임의 <strong>설정</strong> 맨 아래에서 <strong>계정 삭제</strong>를 누릅니다.</li>
   <li>확인 창에서 <strong>계정과 진행 지우기</strong>를 누르면 서버의 클라우드 저장과 게임 계정이 즉시 삭제되고, Unity에 이용 통계 데이터 삭제를 요청하며, 기기에 저장된 게임 진행과 동의 기록도 함께 지워집니다.</li>
 </ol>
 <p>인터넷에 연결되어 있어야 합니다. 삭제 뒤 게임을 다시 시작하면 약관 동의를 다시 받고 새 게스트 계정으로 처음부터 시작합니다.</p>
 <h3>이메일로 요청</h3>
 <ol>
-  <li>게임의 <strong>설정 → 계정 · 저장</strong> 화면 "계정" 줄에 보이는 <strong>플레이어 ID</strong>를 확인합니다.</li>
+  <li>게임의 <strong>설정</strong> 아래쪽 "UID"로 시작하는 줄에서 <strong>플레이어 ID</strong>를 확인합니다. 누르면 복사됩니다.</li>
   <li><strong>pawintstudio@gmail.com</strong> 로 제목 "데이터 삭제 요청", 본문에 플레이어 ID를 적어 보냅니다.</li>
   <li>회사는 확인 후 30일 이내에 해당 플레이어 ID의 서버 데이터(게임 진행, 재화, 이용 통계)를 삭제하고 결과를 회신합니다. 법령상 보관 의무가 있는 결제 기록은 해당 기간 동안 분리 보관 후 파기합니다.</li>
 </ol>
@@ -317,18 +371,1077 @@
 <p class="meta">시행일: 2026년 12월 25일 (2026년 11월 29일 제정 · 2026년 12월 22일 공지: Android의 Google Play 게임즈 로그인 항목 추가 · 2026년 12월 24일 공지: 영수증과 구매 통계 처리 설명 수정 · 2026년 12월 27일: 시행일을 게임 공개일인 12월 25일로 정정)</p>
 </section>
 
+<!-- ===================== 日本語 ===================== -->
+<section class="lang-section" id="ja" data-lang="ja" lang="ja">
+
+<p class="meta">この翻訳は、お客様の便宜のために提供するものです。英語版と内容が異なる場合は、お客様の国の法律で認められる範囲で、英語版が適用されます。</p>
+
+<p>Pawint Studio（以下「当社」）は、モバイルゲーム<strong>RuneBound</strong>（以下「本ゲーム」）のプレイヤーのプライバシーを尊重します。本ポリシーでは、本ゲームがどのような情報を取り扱うか、その理由、情報の共有先、およびお客様が選択できることについて説明します。韓国語版と英語版の内容が異なる場合、韓国のユーザーには韓国語版が優先して適用されます。</p>
+
+<div class="note">本ゲームが、氏名、メールアドレス、電話番号、正確な位置情報、連絡先の入力をお客様に求めることはありません。利用規約と本ポリシーに同意すると、匿名の<strong>ゲストアカウント</strong>が作成され、その<strong>ゲームプレイヤーID</strong>が進行状況の保存に使用されます。Androidでは、<strong>Google Play ゲーム</strong>のアカウントを連携して、進行状況を維持できます。<strong>広告IDと端末情報</strong>は、リワード広告の表示に使用されます。オフラインでもプレイでき、その場合、進行状況は端末に保存されます。</div>
+
+<h2>1. 当社が取り扱う情報</h2>
+<p>本ゲームは、初回起動時に、利用規約と本プライバシーポリシーへの同意をお願いします。同意いただくまで、本ゲームがゲームサーバーに接続すること、利用統計を送信すること、広告SDKを起動することはありません。</p>
+<div class="table-wrap"><table>
+  <tr><th>区分</th><th>データ</th><th>収集方法</th></tr>
+  <tr><td>ゲームアカウントと進行状況</td><td>ゲームプレイヤーID（匿名）、ログインセッション、ゲームの進行状況（所持しているゴールド・ジェム・素材、英雄とその成長、ステージの記録、編成、マンスリーカードとパスの状態、購入商品の付与記録）</td><td>利用規約への同意後にゲストアカウントを作成。各プレイの終了後、購入後、およびアプリがバックグラウンドに移行したときにクラウドへ保存（Unity Gaming Services）</td></tr>
+  <tr><td>Google Play ゲームの連携（Android）</td><td>Google Play ゲームのプレイヤーID、表示名、1回限りの認可コード</td><td>この端末ですでにGoogle Play ゲームにログインしている場合は本ゲームの起動時に、または「設定」で連携を選択したときに受け取ります。検証とゲームアカウントの連携のため、Unity Authenticationに送信されます。表示名は、連携するアカウントを確認する画面に表示されます。当社がお客様のGoogleのパスワードやメールアドレスを受け取ることはありません</td></tr>
+  <tr><td>サーバー確認</td><td>プラットフォーム（Android/iOS）、アプリのバージョン</td><td>本ゲームの起動時に、サーバー時刻、メンテナンス、最低バージョンを確認するため（Unity Cloud Code）</td></tr>
+  <tr><td>購入</td><td>購入した商品、価格と通貨、購入日時、ストアの取引ID、レシート、アカウントトークン（ゲームプレイヤーIDから作成した、元に戻せないハッシュ値）</td><td>Google PlayまたはApp Storeの課金システムを通じて処理されます。アカウントトークンは、どのゲームアカウントが購入したかを識別するため、購入とともにストアへ送信されます。商品、日時、取引IDは、重複付与を防ぐため、ゲームの進行状況に保存されます。購入機能を提供するUnity In-App Purchasingは、購入統計のため、レシートと購入の詳細を、ゲームプレイヤーID、インストールID、端末情報とともにUnityに送信します（当社がお客様のカード情報や決済情報を受け取ることは一切ありません）</td></tr>
+  <tr><td>広告</td><td>広告ID（Google広告ID。iOSでは、お客様がトラッキングを許可した場合に限りIDFA）、IPアドレス、端末情報（モデル、OSバージョン、言語、通信事業者、画面サイズなど）、広告に対する操作（表示、視聴）、IPから推定したおおよその位置情報（国・都市レベル）、ゲームプレイヤーID</td><td>リワード広告の準備または表示の際に、広告SDKが自動的に収集（Unity LevelPlayと、LevelPlayが仲介する広告ネットワーク）</td></tr>
+  <tr><td>広告に関する同意の記録</td><td>欧州経済領域（EEA）・英国・スイス：Googleの同意フォームでの選択内容（TCF同意文字列）／iOS：トラッキングの許可／ゲーム内でのパーソナライズ広告の選択</td><td>お客様の端末に保存</td></tr>
+  <tr><td>利用統計</td><td>ゲームプレイヤーID、インストールID、セッションの開始・終了時刻とプレイ時間、端末情報（モデル、OSバージョン、言語）、アプリのバージョン、IPから推定した国、ゲームプレイの記録（プレイの開始・結果・ターン数、英雄の成長、通貨残高の概要、ショップの閲覧と購入の結果、リワード広告の提示・視聴完了・失敗・報酬付与、英雄の雇用・デイリー課題・ウィークリー目標の報酬、セーブデータの競合時の選択、広告に関する同意の結果 &mdash; 数値とIDのみ）</td><td>利用規約への同意後にUnity Analyticsが収集（地域またはタイムゾーンがEEA、英国、スイスを示す端末では収集しません）</td></tr>
+  <tr><td>端末の設定</td><td>サウンドとエフェクトの設定、同意した利用規約のバージョン、広告に関する選択</td><td>お客様の端末にのみ保存（サーバーには送信されません）</td></tr>
+</table></div>
+<p>当社は、お客様の氏名、メールアドレス、電話番号、正確な位置情報、連絡先、写真を収集しません。お客様が当社にメールを送信した場合は、返信する目的に限り、メールアドレスとメッセージを受け取ります。本ゲームは、クラッシュレポート用のSDKを使用していません。</p>
+
+<h2>2. 利用目的</h2>
+<ul>
+  <li>本ゲームの運営：ゲストアカウントの作成とログイン、Google Play ゲームのアカウントの連携、進行状況の保存と読み込み、サーバー時刻を基準としたデイリー報酬と広告の回数制限の集計、メンテナンスとアップデートのお知らせ</li>
+  <li>アプリ内購入の処理：購入の確認、商品の付与、重複または不正な付与の防止、マンスリーカードとパスの状態の維持、返金や異議申し立てへの対応</li>
+  <li>広告の表示：お客様が選択したリワード広告の配信と報酬の付与、広告効果の測定、および認められる場合における広告のパーソナライズ</li>
+  <li>不正防止とセキュリティ：広告の不正行為と購入の悪用の検出</li>
+  <li>本ゲームの改善：ゲームバランスと品質、利用統計（アクティブプレイヤー数、継続率）、購入統計</li>
+  <li>お客様のメールへの返信と削除請求への対応</li>
+</ul>
+
+<h2>3. 保存期間</h2>
+<div class="table-wrap"><table>
+  <tr><th>データ</th><th>保存期間</th></tr>
+  <tr><td>ゲームプレイヤーIDとゲームの進行状況</td><td>本ゲームの利用中。ゲーム内でアカウントを削除した場合は直ちに、メールで請求した場合は確認が取れた請求から30日以内に削除</td></tr>
+  <tr><td>利用統計</td><td>Unity Analyticsの保存ポリシーに従います。お客様がアカウントを削除すると、当社はUnityに対し、そのプレイヤーの分析データの削除を依頼します</td></tr>
+  <tr><td>お客様の端末に保存されたゲームデータ</td><td>アプリをアンインストールすると削除</td></tr>
+  <tr><td>広告データ</td><td>各広告プロバイダーのプライバシーポリシーの定めに従います</td></tr>
+  <tr><td>購入記録</td><td>法律の定めに従います（例：韓国の「電子商取引等における消費者保護に関する法律」に基づき、決済および供給の記録は5年、苦情・紛争の記録は3年）</td></tr>
+  <tr><td>お問い合わせメール</td><td>お問い合わせの解決後1年</td></tr>
+</table></div>
+
+<h2>4. 第三者</h2>
+<p>当社は、お客様の個人情報を販売しません。当社は以下のサービスプロバイダーを利用しており、広告プロバイダーは自社のSDKを通じて直接データを収集します。</p>
+<div class="table-wrap"><table>
+  <tr><th>提供先</th><th>役割・目的</th><th>データ</th><th>プライバシーポリシー</th></tr>
+  <tr><td>Unity Technologies（Unity Gaming Services：Authentication、Cloud Save、Cloud Code、Analytics、In-App Purchasing）</td><td>ゲストアカウントとGoogle Play ゲームの認証、クラウドへの保存、サーバー時刻とバージョンの確認、利用統計、購入統計（サービスプロバイダー）</td><td>ゲームプレイヤーID、Google Play ゲームのプレイヤーIDと認可コード、ゲームの進行状況、購入データ（レシートを含む）、端末情報、利用統計データ</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay（ironSource Mobile / Unity Technologies）</td><td>広告メディエーション：複数のネットワークからのリワード広告の選択と配信、測定、不正防止</td><td>広告ID、IP、端末情報、広告に対する操作、おおよその位置情報、ゲームプレイヤーID</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">ironSource Mobileのプライバシーポリシー</a></td></tr>
+  <tr><td>LevelPlayが仲介する広告ネットワーク：Unity Ads（Unity Technologies）、Google AdMob（Google LLC）、Meta Audience Network（Meta Platforms, Inc.）</td><td>広告の配信、測定、パーソナライズ広告、不正防止</td><td>同上</td><td>各ネットワークのプライバシーポリシーをご覧ください</td></tr>
+  <tr><td>Google LLC（User Messaging Platform）</td><td>EEA、英国、スイスにおけるパーソナライズ広告の同意フォーム（Google認定の同意管理プラットフォーム）</td><td>同意に関するお客様の選択内容（TCF同意文字列）、端末情報、IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC（Google Play ゲーム）</td><td>Androidのプラットフォームログイン</td><td>Google Play ゲームのプレイヤーID、表示名、認証情報</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC（Google Playの課金システム）</td><td>Androidの決済処理</td><td>商品、注文番号、購入トークン（決済情報はGoogleが取り扱います）</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc.（App Store）</td><td>iOSの決済処理</td><td>商品、取引ID、レシート（決済情報はAppleが取り扱います）</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. 情報の国外移転</h2>
+<p>当社は大韓民国に拠点を置いています。本ゲームの提供と広告の表示のため、お客様の情報は、プレイ中にネットワークを通じて、上記のプロバイダーが運営するサーバーに移転されます。これらのサーバーは、米国、イスラエル、EU、その他の国にある場合があります。これらのプロバイダーは、該当する場合は標準契約条項を用いるなど、独自の保護措置によりデータを保護します。情報の移転を望まない場合は、本ゲームの利用を中止し、アンインストールすることができます。</p>
+
+<h2>6. 広告IDとパーソナライズ広告</h2>
+<ul>
+  <li>本ゲームの広告は、お客様が自分で選んで視聴する<strong>リワード広告のみ</strong>です。バナー広告やインタースティシャル広告はありません。</li>
+  <li>広告IDは、Androidの<strong>設定 → Google → 広告</strong>で削除またはリセットできます。その後も広告は表示されますが、パーソナライズはされません。</li>
+  <li>EEA、英国、スイスでは、広告をリクエストする前に、GoogleのUser Messaging Platform（Google認定の同意管理プラットフォーム）が提供する同意フォームを表示します。お客様は、同意する、拒否する、または目的ごとに選択することができます。拒否した場合、広告はパーソナライズされません。回答は、<strong>設定 → アカウント → 広告のプライバシー設定</strong>でフォームを再度開いて、いつでも変更できます。</li>
+  <li>iOSでは、必要な同意の手続きの後に、AppleのApp Tracking Transparency（ATT）の許可を求めることがあります。許可しなくても、ゲームのプレイやリワード広告の利用に支障はありません。この設定は、iOSの<strong>設定 → プライバシーとセキュリティ → トラッキング</strong>で変更できます。</li>
+  <li>同意の状況を確認できない場合、広告のリクエストは保留されます。広告を視聴しなくてもプレイできます。</li>
+  <li>マンスリーカードの有効期間中は、リワード広告の報酬を、広告を視聴せずに受け取れます。</li>
+  <li>本ゲームは、ウェブのCookieを使用しません。</li>
+</ul>
+
+<h2>7. お客様の権利と削除の請求方法</h2>
+<p>お客様は、いつでも、ご自身の情報の開示、訂正、削除、または取り扱いの停止を請求できます。お住まいの地域によっては（例：EEA・英国のGDPR、カリフォルニア州のCCPA/CPRA、韓国のPIPA）、監督機関に苦情を申し立てる権利など、追加の権利が認められる場合があります。データを削除する方法は2つあります。詳しくは、<a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html#ja">アカウントとデータの削除</a>をご覧ください。</p>
+<h3>ゲーム内で自分で削除する</h3>
+<ol>
+  <li>本ゲームの<strong>設定</strong>を開き、一番下にある<strong>アカウント削除</strong>をタップします。</li>
+  <li><strong>アカウントと進行を削除</strong>をタップして確定します。クラウドのセーブデータとゲームアカウントは当社のサーバーから直ちに削除されます。また、当社はUnityにお客様の利用統計の削除を依頼し、お客様の端末に保存された進行状況と同意の記録は消去されます。</li>
+</ol>
+<p>インターネット接続が必要です。その後に本ゲームを再び起動すると、利用規約への同意を改めてお願いし、新しいゲストアカウントで最初から始まります。</p>
+<h3>または、メールで依頼する</h3>
+<ol>
+  <li>本ゲームの<strong>設定</strong>を開き、下のほうにある「UID」で始まる行で<strong>プレイヤーID</strong>を確認します。タップするとコピーできます。</li>
+  <li>件名を「データ削除の依頼」とし、プレイヤーIDを記載して、<strong>pawintstudio@gmail.com</strong>にメールを送信してください。</li>
+  <li>当社は、30日以内にそのプレイヤーIDに紐づくサーバーのデータ（進行状況、通貨、利用統計）を削除し、確認の返信をします。法律により保存が義務付けられている購入記録は、分けて保管し、その期間が終了した時点で削除します。</li>
+</ol>
+<p>削除された進行状況と通貨は、購入したジェムを含め、復元できません。お客様の端末にあるデータは、アプリをアンインストールすると削除されます。広告プロバイダーが保有するデータとの紐づけを解除するには、広告IDを削除またはリセットするか、プロバイダーに直接お問い合わせください。</p>
+
+<h2>8. お子様について</h2>
+<p>本ゲームは13歳以上の一般の方を対象としており、子ども向けではありません。広告SDKに対して、子ども向けアプリであるという通知は行っていません。当社は、13歳未満（韓国では14歳未満、またはお客様の国で適用される年齢未満）のお子様の個人情報を、それと知りながら収集することはありません。収集していたことが判明した場合は、速やかに削除します。保護者の方は、pawintstudio@gmail.comまでお問い合わせいただけます。</p>
+
+<h2>9. セキュリティ</h2>
+<p>本ゲームとサーバーの間で送受信されるデータは、通信中に暗号化されます（HTTPS/TLS）。サーバーのデータは、アクセス制御を備えたUnity Gaming Servicesに保存され、当社は社内からのアクセスを最小限に抑えています。どのアカウントが購入したかを識別するためのアカウントトークンは、プレイヤーIDから作成した、元に戻せないハッシュ値です。100%安全な送信方法や保存方法はありませんが、当社は、お客様の情報を保護するために合理的な措置を講じます。</p>
+
+<h2>10. 個人情報保護責任者</h2>
+<p>Pawint Studio プライバシー担当チーム · pawintstudio@gmail.com</p>
+
+<h2>11. 本ポリシーの変更</h2>
+<p>当社は、変更の内容を、効力が生じる少なくとも7日前まで（重要な変更の場合は30日前まで）にこのページに掲載し、下記の施行日を更新します。重要な変更については、お客様が本ゲームを開いたときに本ゲーム内でもお知らせし、改めて同意をお願いします。</p>
+
+<h2>12. お問い合わせ</h2>
+<p>Pawint Studio · メール pawintstudio@gmail.com · ウェブサイト https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">施行日：2026年12月25日（2026年11月29日に初回公開。2026年12月22日にお知らせを掲載：AndroidでのGoogle Play ゲームへのログインを追加。2026年12月24日にお知らせを掲載：レシートと購入統計の取り扱いに関する記載を訂正。2026年12月27日：施行日を、本ゲームの公開日である12月25日に訂正）</p>
+</section>
+
+<!-- ===================== 繁體中文 ===================== -->
+<section class="lang-section" id="zh" data-lang="zh" lang="zh-Hant">
+
+<p class="meta">本譯文是為方便你閱讀而提供。若與英文版內容不同，在你所在國家／地區法律允許的範圍內，以英文版為準。</p>
+
+<p>Pawint Studio（以下稱「我們」）尊重行動遊戲 <strong>RuneBound</strong>（以下稱「本遊戲」）玩家的隱私。本政策說明本遊戲會處理哪些資訊、處理的原因、與誰分享，以及你有哪些選擇。若韓文版與英文版內容不同，對韓國的使用者以韓文版為準。</p>
+
+<div class="note">本遊戲不會要求你輸入姓名、電子郵件地址、電話號碼、精確位置或聯絡人。當你同意服務條款和本政策後，本遊戲會建立匿名的<strong>訪客帳號</strong>，並使用其<strong>遊戲玩家 ID</strong> 儲存你的進度。在 Android 上，你可以綁定 <strong>Google Play 遊戲</strong>帳號來保留進度。<strong>廣告 ID 和裝置資訊</strong>會用於顯示獎勵廣告。你可以離線遊玩，此時進度會儲存在你的裝置上。</div>
+
+<h2>1. 我們處理的資訊</h2>
+<p>首次啟動時，本遊戲會請你同意服務條款和本隱私權政策。在你同意之前，本遊戲不會連線到遊戲伺服器、傳送使用統計資料或啟動廣告 SDK。</p>
+<div class="table-wrap"><table>
+  <tr><th>類別</th><th>資料</th><th>收集方式</th></tr>
+  <tr><td>遊戲帳號和進度</td><td>遊戲玩家 ID（匿名）、登入工作階段；遊戲進度（持有的金幣、寶石和材料、英雄及其成長、關卡紀錄、編隊、月卡和通行證狀態、購買商品發放紀錄）</td><td>在你同意服務條款後建立訪客帳號；每局結束後、購買後，以及應用程式轉到背景時儲存到雲端（Unity Gaming Services）</td></tr>
+  <tr><td>Google Play 遊戲綁定（Android）</td><td>Google Play 遊戲玩家 ID、顯示名稱、一次性授權碼</td><td>如果此裝置已登入 Google Play 遊戲，會在本遊戲啟動時收到；或在你於「設定」中選擇綁定時收到。這些資料會傳送到 Unity Authentication，以驗證並綁定你的遊戲帳號。顯示名稱會顯示在你確認要綁定之帳號的畫面上。我們不會收到你的 Google 密碼或電子郵件地址</td></tr>
+  <tr><td>伺服器檢查</td><td>平台（Android/iOS）、應用程式版本</td><td>本遊戲啟動時，用於檢查伺服器時間、維護狀態和最低版本（Unity Cloud Code）</td></tr>
+  <tr><td>購買</td><td>購買的商品、價格和幣別、購買時間、應用程式商店交易 ID、收據、帳號權杖（由你的遊戲玩家 ID 產生的不可逆雜湊值）</td><td>透過 Google Play 或 App Store 的付款系統處理；帳號權杖會隨購買傳送到應用程式商店，用於辨識是哪個遊戲帳號進行購買。商品、時間和交易 ID 會保留在你的遊戲進度中，以防止重複發放。提供購買功能的 Unity In-App Purchasing 會將收據和購買詳細資料，連同你的遊戲玩家 ID、安裝 ID 和裝置資訊傳送給 Unity，用於購買統計（我們絕不會收到你的卡片或付款詳細資料）</td></tr>
+  <tr><td>廣告</td><td>廣告 ID（Google 廣告 ID；在 iOS 上，僅在你允許追蹤時才包含 IDFA）、IP 位址、裝置資訊（型號、作業系統版本、語言、電信業者、螢幕大小等）、廣告互動（曝光、觀看）、由 IP 推算的大略位置（國家／城市層級）、遊戲玩家 ID</td><td>準備或顯示獎勵廣告時，由廣告 SDK 自動收集（Unity LevelPlay 及其中介的廣告聯播網）</td></tr>
+  <tr><td>廣告同意紀錄</td><td>歐洲經濟區（EEA）／英國／瑞士：你在 Google 同意聲明表單中的選擇（TCF 同意字串）；iOS：追蹤權限；你在遊戲內對個人化廣告的選擇</td><td>儲存在你的裝置上</td></tr>
+  <tr><td>使用統計資料</td><td>遊戲玩家 ID、安裝 ID、工作階段開始和結束時間及遊玩時間、裝置資訊（型號、作業系統版本、語言）、應用程式版本、由 IP 推算的國家／地區；遊玩紀錄（每局的開始、結果和回合數、英雄成長、貨幣餘額摘要、商店瀏覽和購買結果、獎勵廣告的提供、看完、失敗和獎勵發放、招募、每日任務和每週目標獎勵、存檔衝突時的選擇、廣告同意結果 &mdash; 僅限數字和 ID）</td><td>在你同意服務條款後，由 Unity Analytics 收集（若裝置的地區或時區顯示為 EEA、英國或瑞士，則不收集）</td></tr>
+  <tr><td>裝置設定</td><td>聲音和特效設定、已同意的條款版本、廣告選擇</td><td>僅儲存在你的裝置上（不會傳送到伺服器）</td></tr>
+</table></div>
+<p>我們不會收集你的姓名、電子郵件地址、電話號碼、精確位置、聯絡人或相片。如果你寄電子郵件給我們，我們會收到你的電子郵件地址和訊息，且僅用於回覆你。本遊戲不使用當機回報 SDK。</p>
+
+<h2>2. 使用目的</h2>
+<ul>
+  <li>營運本遊戲：建立並登入你的訪客帳號、綁定你的 Google Play 遊戲帳號、儲存和載入進度、依伺服器時間計算每日獎勵和廣告次數限制、公告維護和更新</li>
+  <li>處理應用程式內購買：確認購買、發放商品、防止重複或詐欺性發放、保留月卡和通行證狀態、處理退款和爭議</li>
+  <li>顯示廣告：提供你選擇的獎勵廣告並發放其獎勵、衡量廣告成效，以及在允許的情況下提供個人化廣告</li>
+  <li>防範詐欺與維護安全：偵測廣告詐欺和購買濫用行為</li>
+  <li>改善本遊戲：遊戲平衡和品質、使用統計資料（活躍玩家、留存率）和購買統計資料</li>
+  <li>回覆你的電子郵件並處理刪除要求</li>
+</ul>
+
+<h2>3. 保留期限</h2>
+<div class="table-wrap"><table>
+  <tr><th>資料</th><th>保留期限</th></tr>
+  <tr><td>遊戲玩家 ID 和遊戲進度</td><td>你使用本遊戲的期間；你在遊戲內刪除帳號時會立即刪除，若以電子郵件提出要求，則在要求經驗證後 30 天內刪除</td></tr>
+  <tr><td>使用統計資料</td><td>依 Unity Analytics 的保留政策；你刪除帳號時，我們會要求 Unity 刪除該玩家的分析資料</td></tr>
+  <tr><td>儲存在你裝置上的遊戲資料</td><td>解除安裝應用程式時移除</td></tr>
+  <tr><td>廣告資料</td><td>依各廣告供應商的隱私權政策規定</td></tr>
+  <tr><td>購買紀錄</td><td>依法律規定（例如依韓國《電子商務等消費者保護法》，付款和供應紀錄保留 5 年，申訴／爭議紀錄保留 3 年）</td></tr>
+  <tr><td>客服電子郵件</td><td>詢問事項解決後 1 年</td></tr>
+</table></div>
+
+<h2>4. 第三方</h2>
+<p>我們不會販售你的個人資料。我們使用下列服務供應商，而廣告供應商會透過其 SDK 直接收集資料。</p>
+<div class="table-wrap"><table>
+  <tr><th>接收方</th><th>角色／目的</th><th>資料</th><th>隱私權政策</th></tr>
+  <tr><td>Unity Technologies（Unity Gaming Services：Authentication、Cloud Save、Cloud Code、Analytics、In-App Purchasing）</td><td>訪客帳號和 Google Play 遊戲驗證、雲端儲存、伺服器時間和版本檢查、使用統計、購買統計（服務供應商）</td><td>遊戲玩家 ID、Google Play 遊戲玩家 ID 和授權碼、遊戲進度、購買資料（包括收據）、裝置資訊、使用統計資料</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay（ironSource Mobile / Unity Technologies）</td><td>廣告中介服務：從多個聯播網選擇並提供獎勵廣告、成效衡量、防範詐欺</td><td>廣告 ID、IP、裝置資訊、廣告互動、大略位置、遊戲玩家 ID</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">ironSource Mobile 隱私權政策</a></td></tr>
+  <tr><td>由 LevelPlay 中介的廣告聯播網：Unity Ads（Unity Technologies）、Google AdMob（Google LLC）、Meta Audience Network（Meta Platforms, Inc.）</td><td>廣告放送、成效衡量、個人化廣告、防範詐欺</td><td>同上</td><td>請參閱各聯播網的隱私權政策</td></tr>
+  <tr><td>Google LLC（User Messaging Platform）</td><td>EEA、英國和瑞士的個人化廣告同意聲明表單（經 Google 認證的同意聲明管理平台）</td><td>你的同意選擇（TCF 同意字串）、裝置資訊、IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC（Google Play 遊戲）</td><td>Android 平台登入</td><td>Google Play 遊戲玩家 ID、顯示名稱、驗證資訊</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC（Google Play 付款系統）</td><td>Android 付款處理</td><td>商品、訂單編號、購買權杖（付款詳細資料由 Google 處理）</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc.（App Store）</td><td>iOS 付款處理</td><td>商品、交易 ID、收據（付款詳細資料由 Apple 處理）</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. 跨國傳輸</h2>
+<p>我們位於大韓民國。為了提供本遊戲並顯示廣告，在你遊玩期間，你的資訊會透過網路傳輸到上述供應商營運的伺服器，這些伺服器可能位於美國、以色列、歐盟和其他國家／地區。這些供應商會依其自身的保護措施（例如在適用情況下採用標準契約條款）保護資料。如果你不希望自己的資訊被傳輸，可以停止使用本遊戲並將其解除安裝。</p>
+
+<h2>6. 廣告 ID 和個人化廣告</h2>
+<ul>
+  <li>本遊戲<strong>只有獎勵廣告</strong>，並由你自行選擇觀看；沒有橫幅廣告或插頁式廣告。</li>
+  <li>你可以在 Android 的<strong>設定 → Google → 廣告</strong>中刪除或重設廣告 ID。之後你仍會看到廣告，但不會是個人化廣告。</li>
+  <li>在 EEA、英國和瑞士，本遊戲會在請求任何廣告之前，顯示由 Google 的 User Messaging Platform（經 Google 認證的同意聲明管理平台）提供的同意聲明表單。你可以同意、拒絕，或針對每項用途分別選擇；如果你拒絕，廣告就不會個人化。你可以隨時在<strong>設定 → 帳號 → 廣告隱私選項</strong>中重新開啟表單並變更你的回答。</li>
+  <li>在 iOS 上，完成適用的同意程序後，可能會請求 Apple 的 App Tracking Transparency（ATT）權限。拒絕並不會影響遊玩或獎勵廣告；你可以在 iOS 的<strong>設定 → 隱私權與安全性 → 追蹤</strong>中變更。</li>
+  <li>若無法確認同意狀態，廣告請求會暫緩。不看廣告也可以遊玩。</li>
+  <li>月卡有效期間，你不必觀看廣告，即可領取獎勵廣告的獎勵。</li>
+  <li>本遊戲不使用網頁 Cookie。</li>
+</ul>
+
+<h2>7. 你的權利和要求刪除的方式</h2>
+<p>你可以隨時要求查閱、更正、刪除你的資訊，或要求停止處理你的資訊。依你居住的地點（例如 EEA／英國的 GDPR、加州的 CCPA/CPRA、韓國的 PIPA），你可能享有其他權利，包括向監管機關提出申訴的權利。刪除資料的方式有兩種，詳情請參閱<a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html#zh">刪除你的帳號和資料</a>。</p>
+<h3>在遊戲內自行刪除</h3>
+<ol>
+  <li>開啟本遊戲的<strong>設定</strong>，點選最下方的<strong>刪除帳號</strong>。</li>
+  <li>點選<strong>刪除帳號和進度</strong>以確認。你的雲端存檔和遊戲帳號會立即從我們的伺服器刪除，我們會要求 Unity 刪除你的使用統計資料，而儲存在你裝置上的進度和同意紀錄也會清除。</li>
+</ol>
+<p>你需要連上網際網路。如果之後再次啟動本遊戲，系統會再次請你同意服務條款，並以新的訪客帳號從頭開始。</p>
+<h3>或以電子郵件向我們提出要求</h3>
+<ol>
+  <li>開啟本遊戲的<strong>設定</strong>，在靠近底部、以「UID」開頭的那一行找到你的<strong>玩家 ID</strong>。點一下即可複製。</li>
+  <li>寄送電子郵件至 <strong>pawintstudio@gmail.com</strong>，主旨請填寫「資料刪除要求」，並附上你的玩家 ID。</li>
+  <li>我們會在 30 天內刪除與該玩家 ID 相關聯的伺服器資料（進度、貨幣、使用統計資料），並回信確認。依法必須保留的購買紀錄會另行保存，並於該期限屆滿時刪除。</li>
+</ol>
+<p>已刪除的進度和貨幣（包括購買的寶石）無法恢復。你裝置上的資料會在解除安裝應用程式時移除。若要解除與廣告供應商所持有資料的關聯，請刪除或重設你的廣告 ID，或直接聯絡該供應商。</p>
+
+<h2>8. 兒童</h2>
+<p>本遊戲以 13 歲以上的一般大眾為對象，並非針對兒童設計；本遊戲不會向廣告 SDK 表示自己是兒童導向的應用程式。我們不會在知情的情況下，收集未滿 13 歲（在韓國為未滿 14 歲，或未達你所在國家／地區適用的年齡）兒童的個人資料。如果我們得知有此情況，會儘速刪除。家長或監護人可透過 pawintstudio@gmail.com 與我們聯絡。</p>
+
+<h2>9. 安全性</h2>
+<p>本遊戲與伺服器之間傳送的資料，在傳輸過程中均會加密（HTTPS/TLS）。伺服器資料儲存在設有存取控管的 Unity Gaming Services 中，我們也將內部存取限制在最低程度。用於辨識是哪個帳號進行購買的帳號權杖，是由你的玩家 ID 產生的不可逆雜湊值。沒有任何傳輸或儲存方式是 100% 安全的，但我們會採取合理措施保護你的資訊。</p>
+
+<h2>10. 隱私權負責人</h2>
+<p>Pawint Studio 隱私權團隊 · pawintstudio@gmail.com</p>
+
+<h2>11. 本政策的變更</h2>
+<p>我們會在任何變更生效前至少 7 天（重大變更則為 30 天），將變更內容公布在本頁面，並更新下方的生效日期。如有重大變更，本遊戲也會在你開啟時告知，並再次請你同意。</p>
+
+<h2>12. 聯絡我們</h2>
+<p>Pawint Studio · 電子郵件 pawintstudio@gmail.com · 網站 https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">生效日期：2026 年 12 月 25 日（2026 年 11 月 29 日首次公布；2026 年 12 月 22 日公告：新增 Android 上的 Google Play 遊戲登入；2026 年 12 月 24 日公告：更正收據和購買統計資料處理方式的說明；2026 年 12 月 27 日：將生效日期更正為本遊戲推出日 12 月 25 日）</p>
+</section>
+
+<!-- ===================== Español ===================== -->
+<section class="lang-section" id="es" data-lang="es" lang="es">
+
+<p class="meta">Esta es una traducción que se ofrece para tu comodidad. Si difiere de la versión en inglés, se aplica la versión en inglés, en la medida en que lo permita la ley de tu país.</p>
+
+<p>Pawint Studio ("nosotros") respeta la privacidad de los jugadores del juego para móviles <strong>RuneBound</strong> (el "Juego"). Esta política explica qué información trata el Juego, por qué, con quién se comparte y qué opciones tienes. Si las versiones en coreano y en inglés difieren, para los usuarios en Corea prevalece la versión en coreano.</p>
+
+<div class="note">El Juego no te pide que introduzcas tu nombre, correo electrónico, número de teléfono, ubicación precisa ni contactos. Cuando aceptas los Términos y esta política, se crea una <strong>cuenta de invitado</strong> anónima y su <strong>ID de jugador del juego</strong> se usa para guardar tu progreso. En Android puedes vincular tu cuenta de <strong>Google Play Juegos</strong> para conservar tu progreso. El <strong>ID de publicidad y la información del dispositivo</strong> se usan para mostrar anuncios con recompensa. Puedes jugar sin conexión; en ese caso, el progreso se guarda en tu dispositivo.</div>
+
+<h2>1. Información que tratamos</h2>
+<p>El Juego te pide que aceptes los Términos de servicio y esta Política de privacidad cuando lo inicias por primera vez. Hasta que lo hagas, no se conecta a los servidores del juego, no envía estadísticas de uso ni inicia el SDK de anuncios.</p>
+<div class="table-wrap"><table>
+  <tr><th>Categoría</th><th>Datos</th><th>Cómo se recopilan</th></tr>
+  <tr><td>Cuenta del juego y progreso</td><td>ID de jugador del juego (anónimo), sesión de acceso; progreso del juego (oro, gemas y materiales que tienes, héroes y su crecimiento, registros de fases, equipos de héroes, estado de la Tarjeta mensual y de los pases, registros de entrega de compras)</td><td>Cuenta de invitado creada después de que aceptas los Términos; guardado en la nube después de cada partida, después de una compra y cuando la app pasa a segundo plano (Unity Gaming Services)</td></tr>
+  <tr><td>Vinculación con Google Play Juegos (Android)</td><td>ID de jugador de Google Play Juegos, nombre visible, código de autorización de un solo uso</td><td>Se reciben al iniciar el Juego si en este dispositivo ya hay una sesión iniciada en Google Play Juegos, o cuando eliges vincularlo en Ajustes; se envían a Unity Authentication para verificar y vincular tu cuenta del juego. El nombre visible se muestra en la pantalla en la que confirmas la cuenta que se va a vincular. No recibimos tu contraseña de Google ni tu dirección de correo electrónico</td></tr>
+  <tr><td>Comprobación del servidor</td><td>Plataforma (Android/iOS), versión de la app</td><td>Al iniciar el Juego, para comprobar la hora del servidor, el mantenimiento y la versión mínima (Unity Cloud Code)</td></tr>
+  <tr><td>Compras</td><td>Producto comprado, precio y moneda, hora de la compra, ID de transacción de la tienda de apps, recibo, token de cuenta (un hash irreversible creado a partir de tu ID de jugador del juego)</td><td>Se procesan mediante el sistema de pago de Google Play o del App Store; el token de cuenta se envía a la tienda de apps con la compra para indicar qué cuenta del juego la hizo. El producto, la hora y el ID de transacción se guardan en tu progreso del juego para evitar entregas duplicadas. Unity In-App Purchasing, que proporciona la función de compra, envía a Unity el recibo y los detalles de la compra para estadísticas de compras, junto con tu ID de jugador del juego, el ID de instalación y la información del dispositivo (nunca recibimos los datos de tu tarjeta ni de tu medio de pago)</td></tr>
+  <tr><td>Publicidad</td><td>ID de publicidad (ID de publicidad de Google; en iOS, IDFA solo si permites el rastreo), dirección IP, información del dispositivo (modelo, versión del sistema operativo, idioma, operador de telefonía, tamaño de pantalla, etc.), interacciones con los anuncios (impresiones, visualizaciones), ubicación aproximada obtenida a partir de la IP (a nivel de país o ciudad), ID de jugador del juego</td><td>Los SDK de anuncios los recopilan automáticamente cuando se prepara o se muestra un anuncio con recompensa (Unity LevelPlay y sus redes publicitarias mediadas)</td></tr>
+  <tr><td>Registro del consentimiento de anuncios</td><td>EEE, Reino Unido y Suiza: tus elecciones en el formulario de consentimiento de Google (cadena de consentimiento del TCF); iOS: permiso de rastreo; tu elección sobre anuncios personalizados dentro del juego</td><td>Se guarda en tu dispositivo</td></tr>
+  <tr><td>Estadísticas de uso</td><td>ID de jugador del juego, ID de instalación, hora de inicio y fin de la sesión y tiempo de juego, información del dispositivo (modelo, versión del sistema operativo, idioma), versión de la app, país obtenido a partir de la IP; registros de juego (inicio, resultado y turnos de cada partida, crecimiento de los héroes, resumen del saldo de monedas, visitas a la tienda y resultados de compra, anuncios con recompensa ofrecidos, completados, fallidos y con recompensa otorgada, reclutamiento, recompensas de tareas diarias y de objetivos semanales, elecciones en conflictos de guardado, resultados del consentimiento de anuncios &mdash; solo números e ID)</td><td>Las recopila Unity Analytics después de que aceptas los Términos (no se recopilan en dispositivos cuya región o zona horaria indique el EEE, el Reino Unido o Suiza)</td></tr>
+  <tr><td>Ajustes del dispositivo</td><td>Ajustes de sonido y efectos, versión aceptada de los Términos, elección sobre los anuncios</td><td>Se guardan solo en tu dispositivo (no se envían a los servidores)</td></tr>
+</table></div>
+<p>No recopilamos tu nombre, dirección de correo electrónico, número de teléfono, ubicación precisa, contactos ni fotos. Si nos escribes por correo electrónico, recibimos tu dirección y tu mensaje únicamente para responderte. El Juego no usa ningún SDK de informes de fallos.</p>
+
+<h2>2. Para qué la usamos</h2>
+<ul>
+  <li>Para operar el Juego: crear tu cuenta de invitado e iniciar sesión en ella, vincular tu cuenta de Google Play Juegos, guardar y cargar el progreso, contar las recompensas diarias y los límites de anuncios según la hora del servidor, y anunciar mantenimientos y actualizaciones</li>
+  <li>Para procesar las compras dentro de la app: confirmar compras, entregar artículos, evitar entregas duplicadas o fraudulentas, mantener el estado de la Tarjeta mensual y de los pases, y gestionar reembolsos y disputas</li>
+  <li>Para mostrar anuncios: ofrecer los anuncios con recompensa que elijas y otorgar sus recompensas, medir el rendimiento de los anuncios y personalizarlos cuando esté permitido</li>
+  <li>Prevención del fraude y seguridad: detectar el fraude publicitario y el abuso en las compras</li>
+  <li>Para mejorar el Juego: equilibrio y calidad del juego, estadísticas de uso (jugadores activos, retención) y estadísticas de compras</li>
+  <li>Para responder a tus correos y gestionar las solicitudes de eliminación</li>
+</ul>
+
+<h2>3. Conservación</h2>
+<div class="table-wrap"><table>
+  <tr><th>Datos</th><th>Conservación</th></tr>
+  <tr><td>ID de jugador del juego y progreso del juego</td><td>Mientras uses el Juego; se eliminan de inmediato cuando eliminas tu cuenta en el Juego, o en un plazo de 30 días después de una solicitud verificada por correo electrónico</td></tr>
+  <tr><td>Estadísticas de uso</td><td>Conforme a la política de conservación de Unity Analytics; cuando eliminas tu cuenta, pedimos a Unity que elimine los datos de análisis de ese jugador</td></tr>
+  <tr><td>Datos del juego guardados en tu dispositivo</td><td>Se borran cuando desinstalas la app</td></tr>
+  <tr><td>Datos de publicidad</td><td>Según lo establecido en la política de privacidad de cada proveedor de anuncios</td></tr>
+  <tr><td>Registros de compras</td><td>Según lo exija la ley (p. ej., 5 años para los registros de pago y suministro y 3 años para los registros de quejas o disputas, conforme a la Ley de Protección al Consumidor en el Comercio Electrónico de Corea)</td></tr>
+  <tr><td>Correos de soporte</td><td>1 año después de que se resuelva la consulta</td></tr>
+</table></div>
+
+<h2>4. Terceros</h2>
+<p>No vendemos tu información personal. Usamos los siguientes proveedores de servicios, y los proveedores de anuncios recopilan datos directamente a través de sus SDK.</p>
+<div class="table-wrap"><table>
+  <tr><th>Destinatario</th><th>Función / finalidad</th><th>Datos</th><th>Política de privacidad</th></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics, In-App Purchasing)</td><td>Autenticación de la cuenta de invitado y de Google Play Juegos, guardado en la nube, comprobación de la hora del servidor y de la versión, estadísticas de uso, estadísticas de compras (proveedor de servicios)</td><td>ID de jugador del juego, ID de jugador y código de autorización de Google Play Juegos, progreso del juego, datos de compra (incluidos los recibos), información del dispositivo, datos de estadísticas de uso</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>Mediación de anuncios: selección y publicación de anuncios con recompensa de varias redes, medición, prevención del fraude</td><td>ID de publicidad, IP, información del dispositivo, interacciones con los anuncios, ubicación aproximada, ID de jugador del juego</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">Política de privacidad de ironSource Mobile</a></td></tr>
+  <tr><td>Redes publicitarias mediadas por LevelPlay: Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>Publicación de anuncios, medición, anuncios personalizados, prevención del fraude</td><td>Los mismos datos que arriba</td><td>Consulta la política de privacidad de cada red</td></tr>
+  <tr><td>Google LLC (User Messaging Platform)</td><td>Formulario de consentimiento de anuncios personalizados en el EEE, el Reino Unido y Suiza (plataforma de gestión del consentimiento certificada por Google)</td><td>Tus elecciones de consentimiento (cadena de consentimiento del TCF), información del dispositivo, IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Juegos)</td><td>Inicio de sesión de la plataforma en Android</td><td>ID de jugador de Google Play Juegos, nombre visible, información de autenticación</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Billing)</td><td>Procesamiento de pagos en Android</td><td>Producto, número de pedido, token de compra (Google gestiona los datos de pago)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc. (App Store)</td><td>Procesamiento de pagos en iOS</td><td>Producto, ID de transacción, recibo (Apple gestiona los datos de pago)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. Transferencias internacionales</h2>
+<p>Tenemos nuestra sede en la República de Corea. Para ofrecer el Juego y mostrar anuncios, mientras juegas tu información se transfiere por la red a servidores operados por los proveedores indicados arriba, que pueden estar ubicados en Estados Unidos, Israel, la UE y otros países. Estos proveedores protegen los datos con sus propias garantías, como las cláusulas contractuales tipo cuando corresponda. Si no quieres que se transfiera tu información, puedes dejar de usar el Juego y desinstalarlo.</p>
+
+<h2>6. ID de publicidad y anuncios personalizados</h2>
+<ul>
+  <li>El Juego tiene <strong>solo anuncios con recompensa</strong> que tú eliges ver; no hay anuncios de banner ni intersticiales.</li>
+  <li>Puedes eliminar o restablecer tu ID de publicidad en Android, en <strong>Ajustes (o Configuración) → Google → Anuncios</strong>. Seguirás viendo anuncios, pero no serán personalizados.</li>
+  <li>En el EEE, el Reino Unido y Suiza, el Juego muestra un formulario de consentimiento proporcionado por User Messaging Platform de Google (una plataforma de gestión del consentimiento certificada por Google) antes de solicitar cualquier anuncio. Puedes aceptar, rechazar o elegir según la finalidad; si rechazas, los anuncios no se personalizan. Puedes cambiar tu respuesta en cualquier momento en <strong>Ajustes → Cuenta → Opciones de privacidad de anuncios</strong>, que vuelve a abrir el formulario.</li>
+  <li>En iOS, después del consentimiento que corresponda, se puede solicitar el permiso de App Tracking Transparency (ATT) de Apple. Rechazarlo no impide jugar ni usar los anuncios con recompensa; puedes cambiarlo en iOS, en <strong>Ajustes (o Configuración) → Privacidad y seguridad → Rastreo</strong>.</li>
+  <li>Las solicitudes de anuncios quedan en espera si no se puede determinar el consentimiento. Puedes jugar sin ver anuncios.</li>
+  <li>Mientras una Tarjeta mensual está activa, puedes reclamar las recompensas de los anuncios con recompensa sin ver ningún anuncio.</li>
+  <li>El Juego no usa cookies web.</li>
+</ul>
+
+<h2>7. Tus derechos y cómo solicitar la eliminación</h2>
+<p>Puedes solicitar en cualquier momento el acceso a tu información, su corrección, su eliminación o que se detenga su tratamiento. Según el lugar donde vivas (p. ej., el RGPD en el EEE y el Reino Unido, la CCPA/CPRA en California o la PIPA en Corea), puedes tener derechos adicionales, incluido el derecho a presentar una reclamación ante una autoridad de control. Hay dos formas de eliminar tus datos; consulta los detalles en <a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html#es">Elimina tu cuenta y tus datos</a>.</p>
+<h3>Elimínalos directamente en el Juego</h3>
+<ol>
+  <li>Abre <strong>Ajustes</strong> en el Juego y toca <strong>Eliminar cuenta</strong> en la parte más baja de la pantalla.</li>
+  <li>Toca <strong>Eliminar cuenta y progreso</strong> para confirmar. Tu guardado en la nube y tu cuenta del juego se eliminan de nuestros servidores de inmediato, pedimos a Unity que elimine tus estadísticas de uso, y se borran el progreso y los registros de consentimiento guardados en tu dispositivo.</li>
+</ol>
+<p>Necesitas conexión a internet. Si después vuelves a iniciar el Juego, se te pedirá que aceptes los Términos de nuevo y empezarás de cero con una nueva cuenta de invitado.</p>
+<h3>O pídenoslo por correo electrónico</h3>
+<ol>
+  <li>Abre <strong>Ajustes</strong> en el Juego y busca tu <strong>ID de jugador</strong> cerca de la parte inferior, en la línea que empieza por "UID". Tócalo para copiarlo.</li>
+  <li>Escribe a <strong>pawintstudio@gmail.com</strong> con el asunto "Solicitud de eliminación de datos" e incluye tu ID de jugador.</li>
+  <li>Eliminaremos los datos del servidor vinculados a ese ID de jugador (progreso, monedas, estadísticas de uso) en un plazo de 30 días y te responderemos para confirmarlo. Los registros de compras que debemos conservar por ley se guardan por separado y se eliminan cuando termina ese período.</li>
+</ol>
+<p>El progreso y las monedas eliminados, incluidas las gemas compradas, no se pueden restaurar. Los datos de tu dispositivo se borran cuando desinstalas la app. Para desvincular los datos que tienen los proveedores de anuncios, elimina o restablece tu ID de publicidad, o contacta directamente con el proveedor.</p>
+
+<h2>8. Menores</h2>
+<p>El Juego está destinado a un público general de 13 años o más y no está dirigido a niños; no indica a los SDK de anuncios que sea una app dirigida a niños. No recopilamos a sabiendas información personal de menores de 13 años (o de 14 años en Corea, o de la edad aplicable en tu país). Si descubrimos que lo hemos hecho, la eliminaremos sin demora. Los padres, madres o tutores pueden escribirnos a pawintstudio@gmail.com.</p>
+
+<h2>9. Seguridad</h2>
+<p>Los datos que se envían entre el Juego y los servidores se cifran en tránsito (HTTPS/TLS). Los datos del servidor se almacenan en Unity Gaming Services con controles de acceso, y mantenemos el acceso interno al mínimo. El token de cuenta que se usa para saber qué cuenta hizo una compra es un hash irreversible de tu ID de jugador. Ningún método de transmisión o almacenamiento es 100% seguro, pero tomamos medidas razonables para proteger tu información.</p>
+
+<h2>10. Responsable de privacidad</h2>
+<p>Equipo de privacidad, Pawint Studio · pawintstudio@gmail.com</p>
+
+<h2>11. Cambios en esta política</h2>
+<p>Publicaremos cualquier cambio en esta página al menos 7 días antes de que entre en vigor (30 días si se trata de cambios importantes) y actualizaremos la fecha de entrada en vigor que aparece abajo. Si los cambios son importantes, el Juego también te informará y volverá a pedirte que los aceptes cuando lo abras.</p>
+
+<h2>12. Contacto</h2>
+<p>Pawint Studio · Correo electrónico: pawintstudio@gmail.com · Sitio web: https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Fecha de entrada en vigor: 25 de diciembre de 2026 (primera publicación: 29 de noviembre de 2026; aviso publicado el 22 de diciembre de 2026: se añadió el inicio de sesión con Google Play Juegos en Android; aviso publicado el 24 de diciembre de 2026: se corrigió la descripción de cómo se gestionan los recibos y las estadísticas de compras; 27 de diciembre de 2026: fecha de entrada en vigor corregida al 25 de diciembre, día en que se lanzó el Juego)</p>
+</section>
+
+<!-- ===================== Português ===================== -->
+<section class="lang-section" id="pt" data-lang="pt" lang="pt-BR">
+
+<p class="meta">Esta é uma tradução oferecida para sua conveniência. Se houver diferença em relação à versão em inglês, vale a versão em inglês, na medida permitida pela lei do seu país.</p>
+
+<p>O Pawint Studio ("nós") respeita a privacidade dos jogadores do jogo para celular <strong>RuneBound</strong> (o "Jogo"). Esta política explica quais informações o Jogo trata, por quê, com quem elas são compartilhadas e quais escolhas você tem. Se as versões em coreano e em inglês forem diferentes, a versão em coreano prevalece para usuários na Coreia.</p>
+
+<div class="note">O Jogo não pede que você informe seu nome, e-mail, número de telefone, localização precisa nem contatos. Quando você aceita os Termos e esta política, uma <strong>conta de convidado</strong> anônima é criada, e o <strong>ID do jogador no jogo</strong> dela é usado para salvar seu progresso. No Android, você pode vincular sua conta do <strong>Google Play Games</strong> para manter seu progresso. O <strong>ID de publicidade e as informações do aparelho</strong> são usados para mostrar anúncios com recompensa. Você pode jogar offline; nesse caso, o progresso é salvo no seu aparelho.</div>
+
+<h2>1. Informações que tratamos</h2>
+<p>O Jogo pede que você aceite os Termos de Serviço e esta Política de Privacidade quando você o inicia pela primeira vez. Até que você faça isso, ele não se conecta aos servidores do jogo, não envia estatísticas de uso nem inicia o SDK de anúncios.</p>
+<div class="table-wrap"><table>
+  <tr><th>Categoria</th><th>Dados</th><th>Como são coletados</th></tr>
+  <tr><td>Conta do jogo e progresso</td><td>ID do jogador no jogo (anônimo), sessão de login; progresso do jogo (ouro, gemas e materiais que você tem, heróis e o crescimento deles, registros de fases, equipes de heróis, estado do Cartão mensal e dos passes, registros de entrega de compras)</td><td>Conta de convidado criada depois que você aceita os Termos; salvamento na nuvem depois de cada partida, depois de uma compra e quando o app passa para o segundo plano (Unity Gaming Services)</td></tr>
+  <tr><td>Vinculação com o Google Play Games (Android)</td><td>ID do jogador do Google Play Games, nome de exibição, código de autorização de uso único</td><td>Recebidos quando o Jogo é iniciado, se este aparelho já estiver conectado ao Google Play Games, ou quando você escolhe vincular a conta em Configurações; enviados ao Unity Authentication para verificar e vincular sua conta do jogo. O nome de exibição é mostrado na tela em que você confirma a conta a ser vinculada. Não recebemos sua senha do Google nem seu endereço de e-mail</td></tr>
+  <tr><td>Verificação do servidor</td><td>Plataforma (Android/iOS), versão do app</td><td>Quando o Jogo é iniciado, para verificar o horário do servidor, a manutenção e a versão mínima (Unity Cloud Code)</td></tr>
+  <tr><td>Compras</td><td>Produto comprado, preço e moeda, horário da compra, ID da transação na loja de apps, recibo, token da conta (um hash irreversível criado a partir do seu ID do jogador no jogo)</td><td>Processadas pelo sistema de pagamento do Google Play ou da App Store; o token da conta é enviado à loja de apps com a compra para indicar qual conta do jogo a fez. O produto, o horário e o ID da transação são mantidos no seu progresso do jogo para evitar entregas duplicadas. O Unity In-App Purchasing, que fornece a função de compra, envia o recibo e os detalhes da compra à Unity para estatísticas de compras, junto com o seu ID do jogador no jogo, o ID de instalação e as informações do aparelho (nunca recebemos os dados do seu cartão nem de pagamento)</td></tr>
+  <tr><td>Publicidade</td><td>ID de publicidade (ID de publicidade do Google; no iOS, IDFA somente se você permitir o rastreamento), endereço IP, informações do aparelho (modelo, versão do sistema operacional, idioma, operadora, tamanho da tela etc.), interações com anúncios (impressões, visualizações), localização aproximada obtida a partir do IP (nível de país/cidade), ID do jogador no jogo</td><td>Coletados automaticamente pelos SDKs de anúncios quando um anúncio com recompensa é preparado ou exibido (Unity LevelPlay e suas redes de anúncios mediadas)</td></tr>
+  <tr><td>Registro de consentimento de anúncios</td><td>EEE, Reino Unido e Suíça: suas escolhas no formulário de consentimento do Google (string de consentimento do TCF); iOS: permissão de rastreamento; sua escolha sobre anúncios personalizados no jogo</td><td>Armazenado no seu aparelho</td></tr>
+  <tr><td>Estatísticas de uso</td><td>ID do jogador no jogo, ID de instalação, horários de início e fim da sessão e tempo de jogo, informações do aparelho (modelo, versão do sistema operacional, idioma), versão do app, país obtido a partir do IP; registros de jogo (início, resultado e turnos das partidas, crescimento dos heróis, resumo do saldo de moedas, visualizações da loja e resultados de compras, anúncios com recompensa oferecidos, concluídos, com falha e com recompensa concedida, recrutamento, recompensas de tarefas diárias e de metas semanais, escolhas em conflitos de salvamento, resultados do consentimento de anúncios &mdash; apenas números e IDs)</td><td>Coletadas pelo Unity Analytics depois que você aceita os Termos (não são coletadas em aparelhos cuja região ou fuso horário indique o EEE, o Reino Unido ou a Suíça)</td></tr>
+  <tr><td>Configurações do aparelho</td><td>Configurações de som e efeitos, versão dos Termos aceita, escolha sobre anúncios</td><td>Armazenadas somente no seu aparelho (não são enviadas aos servidores)</td></tr>
+</table></div>
+<p>Não coletamos seu nome, endereço de e-mail, número de telefone, localização precisa, contatos nem fotos. Se você nos enviar um e-mail, receberemos seu endereço de e-mail e sua mensagem somente para responder a você. O Jogo não usa nenhum SDK de relatório de falhas.</p>
+
+<h2>2. Por que usamos essas informações</h2>
+<ul>
+  <li>Para operar o Jogo: criar sua conta de convidado e fazer login nela, vincular sua conta do Google Play Games, salvar e carregar o progresso, contar as recompensas diárias e os limites de anúncios pelo horário do servidor, e anunciar manutenções e atualizações</li>
+  <li>Para processar compras no app: confirmar compras, entregar itens, evitar entregas duplicadas ou fraudulentas, manter o estado do Cartão mensal e dos passes, e tratar reembolsos e disputas</li>
+  <li>Para mostrar anúncios: exibir os anúncios com recompensa que você escolher e conceder as recompensas deles, medir o desempenho dos anúncios e personalizá-los quando permitido</li>
+  <li>Prevenção de fraudes e segurança: detectar fraudes em anúncios e abusos em compras</li>
+  <li>Para melhorar o Jogo: equilíbrio e qualidade do jogo, estatísticas de uso (jogadores ativos, retenção) e estatísticas de compras</li>
+  <li>Para responder aos seus e-mails e tratar solicitações de exclusão</li>
+</ul>
+
+<h2>3. Retenção</h2>
+<div class="table-wrap"><table>
+  <tr><th>Dados</th><th>Retenção</th></tr>
+  <tr><td>ID do jogador no jogo e progresso do jogo</td><td>Enquanto você usa o Jogo; excluídos imediatamente quando você exclui sua conta no Jogo, ou em até 30 dias após uma solicitação verificada por e-mail</td></tr>
+  <tr><td>Estatísticas de uso</td><td>De acordo com a política de retenção do Unity Analytics; quando você exclui sua conta, pedimos à Unity que exclua os dados analíticos desse jogador</td></tr>
+  <tr><td>Dados do jogo armazenados no seu aparelho</td><td>Removidos quando você desinstala o app</td></tr>
+  <tr><td>Dados de publicidade</td><td>Conforme definido na política de privacidade de cada provedor de anúncios</td></tr>
+  <tr><td>Registros de compra</td><td>Conforme exigido por lei (por exemplo, 5 anos para registros de pagamento e fornecimento e 3 anos para registros de reclamações/disputas, nos termos da Lei de Proteção ao Consumidor no Comércio Eletrônico da Coreia)</td></tr>
+  <tr><td>E-mails de suporte</td><td>1 ano após a resolução da consulta</td></tr>
+</table></div>
+
+<h2>4. Terceiros</h2>
+<p>Não vendemos suas informações pessoais. Usamos os seguintes provedores de serviços, e os provedores de anúncios coletam dados diretamente por meio dos SDKs deles.</p>
+<div class="table-wrap"><table>
+  <tr><th>Destinatário</th><th>Função / finalidade</th><th>Dados</th><th>Política de privacidade</th></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics, In-App Purchasing)</td><td>Autenticação da conta de convidado e do Google Play Games, salvamento na nuvem, verificação do horário do servidor e da versão, estatísticas de uso, estatísticas de compras (provedor de serviços)</td><td>ID do jogador no jogo, ID do jogador e código de autorização do Google Play Games, progresso do jogo, dados de compra (incluindo recibos), informações do aparelho, dados de estatísticas de uso</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>Mediação de anúncios: seleção e veiculação de anúncios com recompensa de várias redes, medição, prevenção de fraudes</td><td>ID de publicidade, IP, informações do aparelho, interações com anúncios, localização aproximada, ID do jogador no jogo</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">Política de Privacidade da ironSource Mobile</a></td></tr>
+  <tr><td>Redes de anúncios mediadas pelo LevelPlay: Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>Veiculação de anúncios, medição, anúncios personalizados, prevenção de fraudes</td><td>Os mesmos dados acima</td><td>Consulte a política de privacidade de cada rede</td></tr>
+  <tr><td>Google LLC (User Messaging Platform)</td><td>Formulário de consentimento de anúncios personalizados no EEE, no Reino Unido e na Suíça (plataforma de gestão de consentimento certificada pelo Google)</td><td>Suas escolhas de consentimento (string de consentimento do TCF), informações do aparelho, IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Games)</td><td>Login da plataforma no Android</td><td>ID do jogador do Google Play Games, nome de exibição, informações de autenticação</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Billing)</td><td>Processamento de pagamentos no Android</td><td>Produto, número do pedido, token de compra (os dados de pagamento são tratados pelo Google)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc. (App Store)</td><td>Processamento de pagamentos no iOS</td><td>Produto, ID da transação, recibo (os dados de pagamento são tratados pela Apple)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. Transferências internacionais</h2>
+<p>Estamos sediados na República da Coreia. Para fornecer o Jogo e mostrar anúncios, suas informações são transferidas pela rede, enquanto você joga, para servidores operados pelos provedores acima, que podem estar localizados nos Estados Unidos, em Israel, na UE e em outros países. Esses provedores protegem os dados com as próprias salvaguardas, como cláusulas contratuais padrão, quando aplicável. Se você não quiser que suas informações sejam transferidas, pode parar de usar o Jogo e desinstalá-lo.</p>
+
+<h2>6. ID de publicidade e anúncios personalizados</h2>
+<ul>
+  <li>O Jogo tem <strong>somente anúncios com recompensa</strong> que você escolhe assistir; não há anúncios de banner nem intersticiais.</li>
+  <li>Você pode excluir ou redefinir seu ID de publicidade no Android, em <strong>Configurações → Google → Anúncios</strong>. Você continuará vendo anúncios, mas eles não serão personalizados.</li>
+  <li>No EEE, no Reino Unido e na Suíça, o Jogo mostra um formulário de consentimento fornecido pela User Messaging Platform do Google (uma plataforma de gestão de consentimento certificada pelo Google) antes de solicitar qualquer anúncio. Você pode consentir, recusar ou escolher por finalidade; se recusar, os anúncios não serão personalizados. Você pode mudar sua resposta a qualquer momento em <strong>Configurações → Conta → Opções de privacidade de anúncios</strong>, que abre o formulário novamente.</li>
+  <li>No iOS, após o consentimento aplicável, a permissão do App Tracking Transparency (ATT) da Apple pode ser solicitada. Recusar não impede você de jogar nem de usar os anúncios com recompensa; você pode mudar isso no iOS, em <strong>Ajustes → Privacidade e Segurança → Rastreamento</strong>.</li>
+  <li>As solicitações de anúncios ficam em espera se não for possível determinar o consentimento. Você pode jogar sem assistir a anúncios.</li>
+  <li>Enquanto um Cartão mensal está ativo, as recompensas dos anúncios com recompensa podem ser resgatadas sem assistir a um anúncio.</li>
+  <li>O Jogo não usa cookies da web.</li>
+</ul>
+
+<h2>7. Seus direitos e como solicitar a exclusão</h2>
+<p>Você pode pedir, a qualquer momento, para acessar, corrigir ou excluir suas informações ou para interromper o tratamento delas. Dependendo de onde você mora (por exemplo, GDPR no EEE e no Reino Unido, CCPA/CPRA na Califórnia, PIPA na Coreia), você pode ter direitos adicionais, incluindo o direito de apresentar uma reclamação a uma autoridade supervisora. Há duas formas de excluir seus dados; consulte <a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html#pt">Exclua sua conta e seus dados</a> para ver os detalhes.</p>
+<h3>Exclua diretamente no Jogo</h3>
+<ol>
+  <li>Abra <strong>Configurações</strong> no Jogo e toque em <strong>Excluir conta</strong>, bem no fim da tela.</li>
+  <li>Toque em <strong>Excluir conta e progresso</strong> para confirmar. Seu salvamento na nuvem e sua conta do jogo são excluídos dos nossos servidores imediatamente, pedimos à Unity que exclua suas estatísticas de uso, e o progresso e os registros de consentimento armazenados no seu aparelho são apagados.</li>
+</ol>
+<p>É necessário ter conexão com a internet. Se você iniciar o Jogo novamente depois disso, ele pedirá que você aceite os Termos de novo, e você começará do zero com uma nova conta de convidado.</p>
+<h3>Ou peça para nós por e-mail</h3>
+<ol>
+  <li>Abra <strong>Configurações</strong> no Jogo e encontre o seu <strong>ID do jogador</strong> perto do fim da tela, na linha que começa com "UID". Toque nele para copiar.</li>
+  <li>Envie um e-mail para <strong>pawintstudio@gmail.com</strong> com o assunto "Solicitação de exclusão de dados" e inclua o seu ID do jogador.</li>
+  <li>Excluiremos os dados do servidor vinculados a esse ID do jogador (progresso, moedas, estatísticas de uso) em até 30 dias e responderemos para confirmar. Os registros de compra que precisamos manter por lei são armazenados separadamente e excluídos quando esse período termina.</li>
+</ol>
+<p>O progresso e as moedas excluídos, incluindo as gemas compradas, não podem ser restaurados. Os dados no seu aparelho são removidos quando você desinstala o app. Para desvincular os dados mantidos por provedores de anúncios, exclua ou redefina seu ID de publicidade ou entre em contato diretamente com o provedor.</p>
+
+<h2>8. Crianças</h2>
+<p>O Jogo é destinado ao público geral com 13 anos ou mais e não é direcionado a crianças; ele não informa aos SDKs de anúncios que é um app direcionado a crianças. Não coletamos intencionalmente informações pessoais de crianças menores de 13 anos (ou menores de 14 anos na Coreia, ou da idade aplicável no seu país). Se soubermos que isso aconteceu, excluiremos essas informações prontamente. Pais, mães ou responsáveis podem entrar em contato conosco pelo e-mail pawintstudio@gmail.com.</p>
+
+<h2>9. Segurança</h2>
+<p>Os dados enviados entre o Jogo e os servidores são criptografados em trânsito (HTTPS/TLS). Os dados do servidor são armazenados no Unity Gaming Services com controles de acesso, e mantemos o acesso interno ao mínimo. O token da conta usado para saber qual conta fez uma compra é um hash irreversível do seu ID do jogador. Nenhum método de transmissão ou armazenamento é 100% seguro, mas tomamos medidas razoáveis para proteger suas informações.</p>
+
+<h2>10. Responsável pela privacidade</h2>
+<p>Equipe de privacidade, Pawint Studio · pawintstudio@gmail.com</p>
+
+<h2>11. Alterações nesta política</h2>
+<p>Publicaremos qualquer alteração nesta página pelo menos 7 dias antes de ela entrar em vigor (30 dias para alterações importantes) e atualizaremos a data de vigência abaixo. Em caso de alterações importantes, o Jogo também informará você e pedirá novamente a sua concordância quando você o abrir.</p>
+
+<h2>12. Contato</h2>
+<p>Pawint Studio · E-mail: pawintstudio@gmail.com · Site: https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Data de vigência: 25 de dezembro de 2026 (primeira publicação em 29 de novembro de 2026; aviso publicado em 22 de dezembro de 2026: inclusão do login com o Google Play Games no Android; aviso publicado em 24 de dezembro de 2026: correção da descrição de como os recibos e as estatísticas de compras são tratados; 27 de dezembro de 2026: data de vigência corrigida para 25 de dezembro, dia em que o Jogo foi lançado)</p>
+</section>
+
+<!-- ===================== Deutsch ===================== -->
+<section class="lang-section" id="de" data-lang="de" lang="de">
+
+<p class="meta">Dies ist eine Übersetzung, die wir dir als Service bereitstellen. Weicht sie von der englischen Fassung ab, gilt die englische Fassung, soweit das Recht deines Landes dies zulässt.</p>
+
+<p>Pawint Studio („wir“, „uns“) respektiert die Privatsphäre der Spielerinnen und Spieler des Handyspiels <strong>RuneBound</strong> (das „Spiel“). Diese Datenschutzerklärung erläutert, welche Daten das Spiel verarbeitet, warum dies geschieht, an wen sie weitergegeben werden und welche Wahlmöglichkeiten du hast. Weichen die koreanische und die englische Fassung voneinander ab, ist für Nutzer in Korea die koreanische Fassung maßgeblich.</p>
+
+<div class="note">Das Spiel fordert dich nicht auf, deinen Namen, deine E-Mail-Adresse, deine Telefonnummer, deinen genauen Standort oder deine Kontakte anzugeben. Wenn du den Nutzungsbedingungen und dieser Datenschutzerklärung zustimmst, wird ein anonymes <strong>Gastkonto</strong> angelegt und dessen <strong>Spieler-ID</strong> zum Speichern deines Fortschritts verwendet. Unter Android kannst du dein Konto bei <strong>Google Play Spiele</strong> verknüpfen, um deinen Fortschritt zu behalten. <strong>Werbe-ID und Geräteinformationen</strong> werden verwendet, um Werbung mit Belohnung anzuzeigen. Du kannst offline spielen; dein Fortschritt wird dann auf deinem Gerät gespeichert.</div>
+
+<h2>1. Daten, die wir verarbeiten</h2>
+<p>Beim ersten Start bittet dich das Spiel, den Nutzungsbedingungen und dieser Datenschutzerklärung zuzustimmen. Bis du zustimmst, verbindet es sich nicht mit den Spielservern, sendet keine Nutzungsstatistiken und startet das Werbe-SDK nicht.</p>
+<div class="table-wrap"><table>
+  <tr><th>Kategorie</th><th>Daten</th><th>Wie sie erhoben werden</th></tr>
+  <tr><td>Spielkonto und Fortschritt</td><td>Spieler-ID im Spiel (anonym), Anmeldesitzung; Spielfortschritt (Bestand an Gold, Juwelen und Materialien, Helden und ihre Entwicklung, Stufenergebnisse, Teams, Status der Monatskarte und der Pässe, Aufzeichnungen über gutgeschriebene Käufe)</td><td>Gastkonto wird angelegt, nachdem du den Nutzungsbedingungen zugestimmt hast; Speicherung in der Cloud nach jeder Partie, nach einem Kauf und wenn die App in den Hintergrund wechselt (Unity Gaming Services)</td></tr>
+  <tr><td>Verknüpfung mit Google Play Spiele (Android)</td><td>Spieler-ID bei Google Play Spiele, Anzeigename, einmaliger Autorisierungscode</td><td>Wir erhalten sie beim Start des Spiels, wenn dieses Gerät bereits bei Google Play Spiele angemeldet ist, oder wenn du die Verknüpfung in den Einstellungen auswählst; sie werden an Unity Authentication gesendet, um dein Spielkonto zu überprüfen und zu verknüpfen. Der Anzeigename erscheint auf dem Bildschirm, auf dem du das zu verknüpfende Konto bestätigst. Dein Google-Passwort und deine E-Mail-Adresse erhalten wir nicht</td></tr>
+  <tr><td>Serverabfrage</td><td>Plattform (Android/iOS), App-Version</td><td>Beim Start des Spiels, um Serverzeit, Wartungsarbeiten und Mindestversion zu prüfen (Unity Cloud Code)</td></tr>
+  <tr><td>Käufe</td><td>Gekauftes Produkt, Preis und Währung, Zeitpunkt des Kaufs, Transaktions-ID des Stores, Kaufbeleg, Konto-Token (ein nicht umkehrbarer Hashwert, der aus deiner Spieler-ID im Spiel erzeugt wird)</td><td>Verarbeitung über das Zahlungssystem von Google Play oder des App Store; das Konto-Token wird mit dem Kauf an den Store gesendet, damit erkennbar ist, welches Spielkonto ihn getätigt hat. Produkt, Zeitpunkt und Transaktions-ID werden in deinem Spielfortschritt gespeichert, um doppelte Gutschriften zu verhindern. Unity In-App Purchasing, das die Kauffunktion bereitstellt, sendet den Kaufbeleg und die Kaufdetails zusammen mit deiner Spieler-ID im Spiel, der Installations-ID und Geräteinformationen für Kaufstatistiken an Unity (deine Karten- oder Zahlungsdaten erhalten wir nie)</td></tr>
+  <tr><td>Werbung</td><td>Werbe-ID (Google-Werbe-ID; unter iOS die IDFA nur, wenn du Tracking erlaubst), IP-Adresse, Geräteinformationen (Modell, Betriebssystemversion, Sprache, Mobilfunkanbieter, Bildschirmgröße usw.), Interaktionen mit Werbung (Einblendungen, Ansichten), aus der IP-Adresse abgeleiteter ungefährer Standort (auf Länder-/Stadtebene), Spieler-ID im Spiel</td><td>Automatische Erhebung durch Werbe-SDKs, wenn eine Werbung mit Belohnung vorbereitet oder angezeigt wird (Unity LevelPlay und die darüber vermittelten Werbenetzwerke)</td></tr>
+  <tr><td>Aufzeichnung der Einwilligung zu Werbung</td><td>EWR/Vereinigtes Königreich/Schweiz: deine Auswahl im Einwilligungsformular von Google (TCF-Einwilligungsstring); iOS: Tracking-Erlaubnis; deine Auswahl zu personalisierter Werbung im Spiel</td><td>Speicherung auf deinem Gerät</td></tr>
+  <tr><td>Nutzungsstatistiken</td><td>Spieler-ID im Spiel, Installations-ID, Beginn und Ende der Sitzungen und Spielzeit, Geräteinformationen (Modell, Betriebssystemversion, Sprache), App-Version, aus der IP-Adresse abgeleitetes Land; Aufzeichnungen zum Spielverlauf (Beginn, Ergebnis und Runden einer Partie, Entwicklung der Helden, Zusammenfassung der Währungsbestände, Aufrufe des Shops und Kaufergebnisse, Angebote, Abschlüsse, Fehlschläge und Gutschriften bei Werbung mit Belohnung, Rekrutierung, Belohnungen für Tagesaufgaben und Wochenziele, Auswahl bei Speicherkonflikten, Ergebnisse der Einwilligung zu Werbung &ndash; nur Zahlen und IDs)</td><td>Erhebung durch Unity Analytics, nachdem du den Nutzungsbedingungen zugestimmt hast (keine Erhebung auf Geräten, deren Region oder Zeitzone auf den EWR, das Vereinigte Königreich oder die Schweiz hinweist)</td></tr>
+  <tr><td>Geräteeinstellungen</td><td>Ton- und Effekteinstellungen, Version der akzeptierten Nutzungsbedingungen, Auswahl zur Werbung</td><td>Speicherung nur auf deinem Gerät (wird nicht an Server gesendet)</td></tr>
+</table></div>
+<p>Wir erheben weder deinen Namen noch deine E-Mail-Adresse, deine Telefonnummer, deinen genauen Standort, deine Kontakte oder deine Fotos. Wenn du uns eine E-Mail schreibst, erhalten wir deine E-Mail-Adresse und deine Nachricht nur, um dir zu antworten. Das Spiel verwendet kein SDK für Absturzberichte.</p>
+
+<h2>2. Wofür wir die Daten verwenden</h2>
+<ul>
+  <li>Betrieb des Spiels: dein Gastkonto anlegen und dich darin anmelden, dein Konto bei Google Play Spiele verknüpfen, Fortschritt speichern und laden, tägliche Belohnungen und Werbelimits nach der Serverzeit zählen, Wartungsarbeiten und Updates ankündigen</li>
+  <li>Abwicklung von In-App-Käufen: Käufe bestätigen, Artikel gutschreiben, doppelte oder betrügerische Gutschriften verhindern, den Status der Monatskarte und der Pässe führen, Erstattungen und Streitfälle bearbeiten</li>
+  <li>Anzeige von Werbung: die von dir ausgewählte Werbung mit Belohnung ausliefern und die Belohnungen dafür gutschreiben, die Werbeleistung messen und Werbung personalisieren, soweit dies erlaubt ist</li>
+  <li>Betrugsprävention und Sicherheit: Werbebetrug und Missbrauch bei Käufen erkennen</li>
+  <li>Verbesserung des Spiels: Spielbalance und Qualität, Nutzungsstatistiken (aktive Spieler, Wiederkehrrate) und Kaufstatistiken</li>
+  <li>Beantwortung deiner E-Mails und Bearbeitung von Löschanträgen</li>
+</ul>
+
+<h2>3. Speicherdauer</h2>
+<div class="table-wrap"><table>
+  <tr><th>Daten</th><th>Speicherdauer</th></tr>
+  <tr><td>Spieler-ID im Spiel und Spielfortschritt</td><td>Solange du das Spiel nutzt; Löschung sofort, wenn du dein Konto im Spiel löschst, oder innerhalb von 30 Tagen nach einem geprüften Antrag per E-Mail</td></tr>
+  <tr><td>Nutzungsstatistiken</td><td>Nach den Aufbewahrungsrichtlinien von Unity Analytics; wenn du dein Konto löschst, fordern wir Unity auf, die Analysedaten des betreffenden Spielers zu löschen</td></tr>
+  <tr><td>Auf deinem Gerät gespeicherte Spieldaten</td><td>Werden entfernt, wenn du die App deinstallierst</td></tr>
+  <tr><td>Werbedaten</td><td>Wie in der Datenschutzerklärung des jeweiligen Werbeanbieters festgelegt</td></tr>
+  <tr><td>Kaufaufzeichnungen</td><td>Wie gesetzlich vorgeschrieben (z. B. nach dem koreanischen Gesetz über den Verbraucherschutz im elektronischen Geschäftsverkehr 5 Jahre für Zahlungs- und Lieferaufzeichnungen und 3 Jahre für Aufzeichnungen über Beschwerden/Streitfälle)</td></tr>
+  <tr><td>Support-E-Mails</td><td>1 Jahr nach Abschluss der Anfrage</td></tr>
+</table></div>
+
+<h2>4. Dritte</h2>
+<p>Wir verkaufen deine personenbezogenen Daten nicht. Wir setzen die folgenden Dienstleister ein, und Werbeanbieter erheben Daten direkt über ihre SDKs.</p>
+<div class="table-wrap"><table>
+  <tr><th>Empfänger</th><th>Rolle / Zweck</th><th>Daten</th><th>Datenschutzerklärung</th></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics, In-App Purchasing)</td><td>Authentifizierung des Gastkontos und über Google Play Spiele, Speicherung in der Cloud, Abfrage von Serverzeit und Version, Nutzungsstatistiken, Kaufstatistiken (Dienstleister)</td><td>Spieler-ID im Spiel, Spieler-ID und Autorisierungscode von Google Play Spiele, Spielfortschritt, Kaufdaten (einschließlich Kaufbelegen), Geräteinformationen, Daten der Nutzungsstatistiken</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>Werbevermittlung (Mediation): Auswahl und Auslieferung von Werbung mit Belohnung aus mehreren Netzwerken, Messung, Betrugsprävention</td><td>Werbe-ID, IP-Adresse, Geräteinformationen, Interaktionen mit Werbung, ungefährer Standort, Spieler-ID im Spiel</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">Datenschutzerklärung von ironSource Mobile</a></td></tr>
+  <tr><td>Über LevelPlay vermittelte Werbenetzwerke: Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>Auslieferung von Werbung, Messung, personalisierte Werbung, Betrugsprävention</td><td>Wie oben</td><td>Siehe die Datenschutzerklärung des jeweiligen Netzwerks</td></tr>
+  <tr><td>Google LLC (User Messaging Platform)</td><td>Einwilligungsformular für personalisierte Werbung im EWR, im Vereinigten Königreich und in der Schweiz (von Google zertifizierte Plattform zur Einwilligungsverwaltung)</td><td>Deine Auswahl zur Einwilligung (TCF-Einwilligungsstring), Geräteinformationen, IP-Adresse</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Spiele)</td><td>Plattform-Anmeldung unter Android</td><td>Spieler-ID bei Google Play Spiele, Anzeigename, Authentifizierungsdaten</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play-Abrechnung)</td><td>Zahlungsabwicklung unter Android</td><td>Produkt, Bestellnummer, Kauf-Token (Zahlungsdaten werden von Google verarbeitet)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc. (App Store)</td><td>Zahlungsabwicklung unter iOS</td><td>Produkt, Transaktions-ID, Kaufbeleg (Zahlungsdaten werden von Apple verarbeitet)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. Internationale Datenübermittlung</h2>
+<p>Wir haben unseren Sitz in der Republik Korea. Um das Spiel bereitzustellen und Werbung anzuzeigen, werden deine Daten während des Spielens über das Netzwerk an Server der oben genannten Anbieter übermittelt. Diese können sich in den Vereinigten Staaten, in Israel, in der EU und in anderen Ländern befinden. Die Anbieter schützen die Daten durch eigene Schutzmaßnahmen, zum Beispiel durch Standardvertragsklauseln, soweit diese anwendbar sind. Wenn du nicht möchtest, dass deine Daten übermittelt werden, kannst du die Nutzung des Spiels beenden und es deinstallieren.</p>
+
+<h2>6. Werbe-ID und personalisierte Werbung</h2>
+<ul>
+  <li>Das Spiel enthält <strong>nur Werbung mit Belohnung</strong>, bei der du selbst entscheidest, ob du sie ansiehst. Banner- oder Interstitial-Werbung gibt es nicht.</li>
+  <li>Du kannst deine Werbe-ID unter Android in <strong>Einstellungen → Google → Werbung</strong> löschen oder zurücksetzen. Du siehst dann weiterhin Werbung, sie ist aber nicht personalisiert.</li>
+  <li>Im EWR, im Vereinigten Königreich und in der Schweiz zeigt das Spiel ein Einwilligungsformular der User Messaging Platform von Google (einer von Google zertifizierten Plattform zur Einwilligungsverwaltung) an, bevor Werbung angefordert wird. Du kannst einwilligen, ablehnen oder für jeden Zweck einzeln entscheiden. Wenn du ablehnst, wird Werbung nicht personalisiert. Du kannst deine Antwort jederzeit unter <strong>Einstellungen → Konto → Datenschutz bei Werbung</strong> ändern; dort wird das Formular erneut geöffnet.</li>
+  <li>Unter iOS kann nach der jeweils erforderlichen Einwilligung die Erlaubnis nach Apples App Tracking Transparency (ATT) angefragt werden. Auch wenn du ablehnst, kannst du spielen und Werbung mit Belohnung nutzen. Du kannst dies unter iOS in <strong>Einstellungen → Datenschutz &amp; Sicherheit → Tracking</strong> ändern.</li>
+  <li>Werbeanfragen werden zurückgestellt, wenn die Einwilligung nicht festgestellt werden kann. Du kannst spielen, ohne Werbung anzusehen.</li>
+  <li>Solange eine Monatskarte aktiv ist, kannst du die Belohnungen aus Werbung mit Belohnung abholen, ohne Werbung anzusehen.</li>
+  <li>Das Spiel verwendet keine Web-Cookies.</li>
+</ul>
+
+<h2>7. Deine Rechte und wie du die Löschung beantragst</h2>
+<p>Du kannst jederzeit verlangen, Auskunft über deine Daten zu erhalten, sie berichtigen oder löschen zu lassen oder ihre Verarbeitung zu beenden. Je nachdem, wo du lebst (z. B. DSGVO im EWR/Vereinigten Königreich, CCPA/CPRA in Kalifornien, PIPA in Korea), stehen dir möglicherweise weitere Rechte zu, darunter das Recht, Beschwerde bei einer Aufsichtsbehörde einzulegen. Es gibt zwei Wege, deine Daten zu löschen. Einzelheiten findest du unter <a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html#de">Dein Konto und deine Daten löschen</a>.</p>
+<h3>Selbst im Spiel löschen</h3>
+<ol>
+  <li>Öffne im Spiel die <strong>Einstellungen</strong> und tippe ganz unten auf <strong>Konto löschen</strong>.</li>
+  <li>Tippe zur Bestätigung auf <strong>Konto und Fortschritt löschen</strong>. Dein Cloud-Speicherstand und dein Spielkonto werden sofort von unseren Servern gelöscht, wir fordern Unity auf, deine Nutzungsstatistiken zu löschen, und der auf deinem Gerät gespeicherte Fortschritt sowie die dort gespeicherten Aufzeichnungen zu deinen Einwilligungen werden entfernt.</li>
+</ol>
+<p>Du brauchst eine Internetverbindung. Wenn du das Spiel danach wieder startest, wirst du erneut gebeten, den Nutzungsbedingungen zuzustimmen, und beginnst mit einem neuen Gastkonto von vorn.</p>
+<h3>Oder per E-Mail anfragen</h3>
+<ol>
+  <li>Öffne im Spiel die <strong>Einstellungen</strong>. Deine <strong>Spieler-ID</strong> findest du im unteren Bereich in der Zeile, die mit „UID“ beginnt. Tippe darauf, um sie zu kopieren.</li>
+  <li>Schreibe eine E-Mail mit dem Betreff „Antrag auf Datenlöschung“ an <strong>pawintstudio@gmail.com</strong> und gib deine Spieler-ID an.</li>
+  <li>Wir löschen die mit dieser Spieler-ID verknüpften Serverdaten (Fortschritt, Währungen, Nutzungsstatistiken) innerhalb von 30 Tagen und bestätigen dir dies per Antwort. Kaufaufzeichnungen, die wir gesetzlich aufbewahren müssen, werden getrennt gespeichert und nach Ablauf dieser Frist gelöscht.</li>
+</ol>
+<p>Gelöschter Fortschritt und gelöschte Währungen, einschließlich gekaufter Juwelen, können nicht wiederhergestellt werden. Daten auf deinem Gerät werden entfernt, wenn du die App deinstallierst. Um die Verknüpfung mit Daten bei Werbeanbietern aufzuheben, lösche deine Werbe-ID, setze sie zurück oder wende dich direkt an den Anbieter.</p>
+
+<h2>8. Kinder</h2>
+<p>Das Spiel ist für ein allgemeines Publikum ab 13 Jahren bestimmt und richtet sich nicht an Kinder; es teilt Werbe-SDKs nicht mit, dass es eine an Kinder gerichtete App ist. Wir erheben nicht wissentlich personenbezogene Daten von Kindern unter 13 Jahren (oder unter 14 Jahren in Korea oder unter der in deinem Land geltenden Altersgrenze). Wenn wir erfahren, dass dies geschehen ist, löschen wir die Daten umgehend. Eltern oder Erziehungsberechtigte können sich unter pawintstudio@gmail.com an uns wenden.</p>
+
+<h2>9. Sicherheit</h2>
+<p>Daten, die zwischen dem Spiel und den Servern gesendet werden, sind bei der Übertragung verschlüsselt (HTTPS/TLS). Serverdaten werden mit Zugriffskontrollen in Unity Gaming Services gespeichert, und wir beschränken den internen Zugriff auf ein Minimum. Das Konto-Token, mit dem erkannt wird, welches Konto einen Kauf getätigt hat, ist ein nicht umkehrbarer Hashwert deiner Spieler-ID. Keine Übertragungs- oder Speichermethode ist zu 100 % sicher, aber wir treffen angemessene Maßnahmen, um deine Daten zu schützen.</p>
+
+<h2>10. Zuständige Stelle für den Datenschutz</h2>
+<p>Datenschutzteam, Pawint Studio · pawintstudio@gmail.com</p>
+
+<h2>11. Änderungen dieser Datenschutzerklärung</h2>
+<p>Wir veröffentlichen Änderungen auf dieser Seite mindestens 7 Tage, bevor sie in Kraft treten (30 Tage bei wesentlichen Änderungen), und aktualisieren das unten angegebene Datum des Inkrafttretens. Bei wesentlichen Änderungen informiert dich außerdem das Spiel beim Öffnen und bittet dich erneut um deine Zustimmung.</p>
+
+<h2>12. Kontakt</h2>
+<p>Pawint Studio · E-Mail pawintstudio@gmail.com · Website https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Gültig ab: 25. Dezember 2026 (erstmals veröffentlicht am 29. November 2026; Hinweis vom 22. Dezember 2026: Anmeldung über Google Play Spiele unter Android hinzugefügt; Hinweis vom 24. Dezember 2026: Angaben zum Umgang mit Kaufbelegen und Kaufstatistiken berichtigt; 27. Dezember 2026: Datum des Inkrafttretens auf den 25. Dezember berichtigt, den Tag, an dem das Spiel veröffentlicht wurde)</p>
+</section>
+
+<!-- ===================== Français ===================== -->
+<section class="lang-section" id="fr" data-lang="fr" lang="fr">
+
+<p class="meta">Ceci est une traduction fournie pour ta commodité. Si elle diffère de la version anglaise, la version anglaise s’applique, dans la mesure permise par la loi de ton pays.</p>
+
+<p>Pawint Studio (« nous ») respecte la vie privée des joueurs et joueuses du jeu mobile <strong>RuneBound</strong> (le « Jeu »). Cette politique explique quelles informations le Jeu traite, pourquoi, avec qui elles sont partagées et quels sont tes choix. Si les versions coréenne et anglaise diffèrent, la version coréenne prévaut pour les utilisateurs en Corée.</p>
+
+<div class="note">Le Jeu ne te demande pas de saisir ton nom, ton adresse e-mail, ton numéro de téléphone, ta position précise ou tes contacts. Quand tu acceptes les Conditions et cette politique, un <strong>compte invité</strong> anonyme est créé et son <strong>ID joueur</strong> sert à enregistrer ta progression. Sur Android, tu peux lier ton compte <strong>Google Play Jeux</strong> pour conserver ta progression. L’<strong>identifiant publicitaire et les informations sur l’appareil</strong> servent à afficher des publicités avec récompense. Tu peux jouer hors ligne ; la progression est alors enregistrée sur ton appareil.</div>
+
+<h2>1. Informations que nous traitons</h2>
+<p>Au premier démarrage, le Jeu te demande d’accepter les Conditions d’utilisation et cette Politique de confidentialité. Tant que tu ne les as pas acceptées, il ne se connecte pas aux serveurs du Jeu, n’envoie pas de statistiques d’utilisation et ne démarre pas le SDK publicitaire.</p>
+<div class="table-wrap"><table>
+  <tr><th>Catégorie</th><th>Données</th><th>Mode de collecte</th></tr>
+  <tr><td>Compte de jeu et progression</td><td>ID joueur du Jeu (anonyme), session de connexion ; progression du Jeu (or, gemmes et matériaux détenus, héros et leur évolution, résultats des étapes, équipes, état de la Carte mensuelle et des passes, historique de livraison des achats)</td><td>Compte invité créé après ton acceptation des Conditions ; sauvegarde dans le cloud après chaque partie, après un achat et quand l’application passe en arrière-plan (Unity Gaming Services)</td></tr>
+  <tr><td>Liaison avec Google Play Jeux (Android)</td><td>ID joueur Google Play Jeux, nom affiché, code d’autorisation à usage unique</td><td>Reçus au démarrage du Jeu si cet appareil est déjà connecté à Google Play Jeux, ou quand tu choisis de le lier dans les Paramètres ; envoyés à Unity Authentication pour vérifier et lier ton compte de jeu. Le nom affiché apparaît sur l’écran où tu confirmes le compte à lier. Nous ne recevons ni ton mot de passe Google ni ton adresse e-mail</td></tr>
+  <tr><td>Vérification du serveur</td><td>Plateforme (Android/iOS), version de l’application</td><td>Au démarrage du Jeu, pour vérifier l’heure du serveur, les maintenances et la version minimale (Unity Cloud Code)</td></tr>
+  <tr><td>Achats</td><td>Produit acheté, prix et devise, heure de l’achat, identifiant de transaction de la boutique d’applications, reçu, jeton de compte (hachage irréversible créé à partir de ton ID joueur du Jeu)</td><td>Traités via le système de paiement de Google Play ou de l’App Store ; le jeton de compte est envoyé à la boutique d’applications avec l’achat pour indiquer quel compte de jeu l’a effectué. Le produit, l’heure et l’identifiant de transaction sont conservés dans ta progression du Jeu pour éviter une double livraison. Unity In-App Purchasing, qui fournit la fonction d’achat, envoie à Unity le reçu et les détails de l’achat à des fins de statistiques d’achat, avec ton ID joueur du Jeu, l’identifiant d’installation et les informations sur l’appareil (nous ne recevons jamais les données de ta carte ou de ton moyen de paiement)</td></tr>
+  <tr><td>Publicité</td><td>Identifiant publicitaire (identifiant publicitaire Google ; sur iOS, IDFA uniquement si tu autorises le suivi), adresse IP, informations sur l’appareil (modèle, version du système d’exploitation, langue, opérateur, taille de l’écran, etc.), interactions avec les publicités (affichages, visionnages), position approximative déduite de l’adresse IP (au niveau du pays/de la ville), ID joueur du Jeu</td><td>Collectées automatiquement par les SDK publicitaires quand une publicité avec récompense est préparée ou affichée (Unity LevelPlay et les réseaux publicitaires dont il assure la médiation)</td></tr>
+  <tr><td>Enregistrement du consentement publicitaire</td><td>EEE/Royaume-Uni/Suisse : tes choix dans le formulaire de consentement de Google (chaîne de consentement TCF) ; iOS : autorisation de suivi ; ton choix concernant les publicités personnalisées dans le Jeu</td><td>Stocké sur ton appareil</td></tr>
+  <tr><td>Statistiques d’utilisation</td><td>ID joueur du Jeu, identifiant d’installation, heures de début et de fin de session et temps de jeu, informations sur l’appareil (modèle, version du système d’exploitation, langue), version de l’application, pays déduit de l’adresse IP ; données de jeu (début, résultat et tours des parties, évolution des héros, récapitulatif des soldes de monnaies, consultations de la boutique et résultats des achats, propositions, visionnages terminés, échecs et récompenses accordées pour les publicités avec récompense, recrutement, récompenses des tâches quotidiennes et des objectifs hebdomadaires, choix en cas de conflit de sauvegarde, résultats du consentement publicitaire &ndash; uniquement des nombres et des identifiants)</td><td>Collectées par Unity Analytics après ton acceptation des Conditions (pas de collecte sur les appareils dont la région ou le fuseau horaire indique l’EEE, le Royaume-Uni ou la Suisse)</td></tr>
+  <tr><td>Réglages de l’appareil</td><td>Réglages du son et des effets, version des Conditions acceptée, choix concernant les publicités</td><td>Stockés uniquement sur ton appareil (non envoyés aux serveurs)</td></tr>
+</table></div>
+<p>Nous ne collectons pas ton nom, ton adresse e-mail, ton numéro de téléphone, ta position précise, tes contacts ni tes photos. Si tu nous écris par e-mail, nous recevons ton adresse e-mail et ton message uniquement dans le but de te répondre. Le Jeu n’utilise pas de SDK de rapport de plantage.</p>
+
+<h2>2. Pourquoi nous les utilisons</h2>
+<ul>
+  <li>Faire fonctionner le Jeu : créer ton compte invité et t’y connecter, lier ton compte Google Play Jeux, enregistrer et charger la progression, compter les récompenses quotidiennes et les limites de publicités selon l’heure du serveur, annoncer les maintenances et les mises à jour</li>
+  <li>Traiter les achats intégrés : confirmer les achats, livrer les articles, empêcher les livraisons en double ou frauduleuses, tenir à jour l’état de la Carte mensuelle et des passes, gérer les remboursements et les litiges</li>
+  <li>Afficher des publicités : diffuser les publicités avec récompense que tu choisis et accorder leurs récompenses, mesurer les performances publicitaires et personnaliser les publicités lorsque c’est autorisé</li>
+  <li>Prévention de la fraude et sécurité : détecter la fraude publicitaire et les abus liés aux achats</li>
+  <li>Améliorer le Jeu : équilibre et qualité du Jeu, statistiques d’utilisation (joueurs actifs, rétention) et statistiques d’achat</li>
+  <li>Répondre à tes e-mails et traiter les demandes de suppression</li>
+</ul>
+
+<h2>3. Durée de conservation</h2>
+<div class="table-wrap"><table>
+  <tr><th>Données</th><th>Durée de conservation</th></tr>
+  <tr><td>ID joueur du Jeu et progression du Jeu</td><td>Tant que tu utilises le Jeu ; supprimés immédiatement quand tu supprimes ton compte dans le Jeu, ou dans un délai de 30 jours après une demande vérifiée par e-mail</td></tr>
+  <tr><td>Statistiques d’utilisation</td><td>Selon la politique de conservation d’Unity Analytics ; quand tu supprimes ton compte, nous demandons à Unity de supprimer les données d’analyse de ce joueur</td></tr>
+  <tr><td>Données du Jeu stockées sur ton appareil</td><td>Supprimées quand tu désinstalles l’application</td></tr>
+  <tr><td>Données publicitaires</td><td>Selon la politique de confidentialité de chaque fournisseur de publicité</td></tr>
+  <tr><td>Historique des achats</td><td>Selon les exigences de la loi (par exemple, 5 ans pour les données de paiement et de fourniture et 3 ans pour les données de réclamation/litige en vertu de la loi coréenne sur la protection des consommateurs dans le commerce électronique)</td></tr>
+  <tr><td>E-mails d’assistance</td><td>1 an après le traitement de la demande</td></tr>
+</table></div>
+
+<h2>4. Tiers</h2>
+<p>Nous ne vendons pas tes informations personnelles. Nous faisons appel aux prestataires suivants, et les fournisseurs de publicité collectent des données directement via leurs SDK.</p>
+<div class="table-wrap"><table>
+  <tr><th>Destinataire</th><th>Rôle / finalité</th><th>Données</th><th>Politique de confidentialité</th></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services : Authentication, Cloud Save, Cloud Code, Analytics, In-App Purchasing)</td><td>Authentification du compte invité et de Google Play Jeux, sauvegarde dans le cloud, vérification de l’heure du serveur et de la version, statistiques d’utilisation, statistiques d’achat (prestataire)</td><td>ID joueur du Jeu, ID joueur et code d’autorisation Google Play Jeux, progression du Jeu, données d’achat (y compris les reçus), informations sur l’appareil, données des statistiques d’utilisation</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>Médiation publicitaire : sélection et diffusion de publicités avec récompense issues de plusieurs réseaux, mesure, prévention de la fraude</td><td>Identifiant publicitaire, adresse IP, informations sur l’appareil, interactions avec les publicités, position approximative, ID joueur du Jeu</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">Politique de confidentialité d’ironSource Mobile</a></td></tr>
+  <tr><td>Réseaux publicitaires dont LevelPlay assure la médiation : Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>Diffusion de publicités, mesure, publicités personnalisées, prévention de la fraude</td><td>Identiques à ci-dessus</td><td>Voir la politique de confidentialité de chaque réseau</td></tr>
+  <tr><td>Google LLC (User Messaging Platform)</td><td>Formulaire de consentement aux publicités personnalisées dans l’EEE, au Royaume-Uni et en Suisse (plateforme de gestion du consentement certifiée par Google)</td><td>Tes choix de consentement (chaîne de consentement TCF), informations sur l’appareil, adresse IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Jeux)</td><td>Connexion à la plateforme sur Android</td><td>ID joueur Google Play Jeux, nom affiché, informations d’authentification</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (facturation Google Play)</td><td>Traitement des paiements sur Android</td><td>Produit, numéro de commande, jeton d’achat (les données de paiement sont traitées par Google)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc. (App Store)</td><td>Traitement des paiements sur iOS</td><td>Produit, identifiant de transaction, reçu (les données de paiement sont traitées par Apple)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. Transferts internationaux</h2>
+<p>Nous sommes établis en République de Corée. Pour fournir le Jeu et afficher des publicités, tes informations sont transférées par le réseau pendant que tu joues vers des serveurs exploités par les fournisseurs ci-dessus, qui peuvent se trouver aux États-Unis, en Israël, dans l’UE et dans d’autres pays. Ces fournisseurs protègent les données au moyen de leurs propres garanties, telles que des clauses contractuelles types le cas échéant. Si tu ne veux pas que tes informations soient transférées, tu peux cesser d’utiliser le Jeu et le désinstaller.</p>
+
+<h2>6. Identifiant publicitaire et publicités personnalisées</h2>
+<ul>
+  <li>Le Jeu contient <strong>uniquement des publicités avec récompense</strong> que tu choisis de regarder ; il n’y a ni bannières ni publicités interstitielles.</li>
+  <li>Tu peux supprimer ou réinitialiser ton identifiant publicitaire sur Android dans <strong>Paramètres → Google → Annonces</strong>. Tu verras toujours des publicités, mais elles ne seront pas personnalisées.</li>
+  <li>Dans l’EEE, au Royaume-Uni et en Suisse, le Jeu affiche un formulaire de consentement fourni par la User Messaging Platform de Google (une plateforme de gestion du consentement certifiée par Google) avant toute demande de publicité. Tu peux accepter, refuser ou choisir finalité par finalité ; si tu refuses, les publicités ne sont pas personnalisées. Tu peux modifier ta réponse à tout moment dans <strong>Paramètres → Compte → Options de confidentialité des pubs</strong>, ce qui rouvre le formulaire.</li>
+  <li>Sur iOS, après le consentement applicable, l’autorisation App Tracking Transparency (ATT) d’Apple peut être demandée. Un refus ne t’empêche ni de jouer ni d’utiliser les publicités avec récompense ; tu peux modifier ce choix sur iOS dans <strong>Réglages → Confidentialité et sécurité → Suivi</strong>.</li>
+  <li>Les demandes de publicités sont mises en attente si le consentement ne peut pas être établi. Tu peux jouer sans regarder de publicités.</li>
+  <li>Tant qu’une Carte mensuelle est active, tu peux récupérer les récompenses des publicités avec récompense sans regarder de publicité.</li>
+  <li>Le Jeu n’utilise pas de cookies web.</li>
+</ul>
+
+<h2>7. Tes droits et comment demander la suppression</h2>
+<p>Tu peux demander à tout moment à consulter, corriger ou supprimer tes informations, ou à en faire cesser le traitement. Selon ton lieu de résidence (par exemple, RGPD dans l’EEE/au Royaume-Uni, CCPA/CPRA en Californie, PIPA en Corée), tu peux avoir des droits supplémentaires, y compris le droit d’introduire une réclamation auprès d’une autorité de contrôle. Il existe deux façons de supprimer tes données ; consulte <a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html#fr">Supprimer ton compte et tes données</a> pour plus de détails.</p>
+<h3>Faire la suppression toi-même, dans le Jeu</h3>
+<ol>
+  <li>Ouvre les <strong>Paramètres</strong> du Jeu et touche <strong>Supprimer le compte</strong> tout en bas.</li>
+  <li>Touche <strong>Supprimer compte et progression</strong> pour confirmer. Ta sauvegarde dans le cloud et ton compte de jeu sont supprimés immédiatement de nos serveurs, nous demandons à Unity de supprimer tes statistiques d’utilisation, et la progression et les enregistrements de consentement stockés sur ton appareil sont effacés.</li>
+</ol>
+<p>Une connexion Internet est nécessaire. Si tu redémarres ensuite le Jeu, il te sera demandé d’accepter de nouveau les Conditions et tu repartiras de zéro avec un nouveau compte invité.</p>
+<h3>Ou nous le demander par e-mail</h3>
+<ol>
+  <li>Ouvre les <strong>Paramètres</strong> du Jeu et trouve ton <strong>ID joueur</strong> vers le bas, sur la ligne qui commence par « UID ». Touche-le pour le copier.</li>
+  <li>Écris à <strong>pawintstudio@gmail.com</strong> avec l’objet « Demande de suppression des données » et indique ton ID joueur.</li>
+  <li>Nous supprimerons les données du serveur liées à cet ID joueur (progression, monnaies, statistiques d’utilisation) dans un délai de 30 jours et te répondrons pour confirmer. L’historique des achats que la loi nous oblige à conserver est stocké séparément et supprimé à la fin de cette période.</li>
+</ol>
+<p>La progression et les monnaies supprimées, y compris les gemmes achetées, ne peuvent pas être rétablies. Les données sur ton appareil sont supprimées quand tu désinstalles l’application. Pour dissocier de toi les données détenues par les fournisseurs de publicité, supprime ou réinitialise ton identifiant publicitaire, ou contacte directement le fournisseur.</p>
+
+<h2>8. Enfants</h2>
+<p>Le Jeu est destiné à un public général âgé de 13 ans et plus et ne s’adresse pas aux enfants ; il n’indique pas aux SDK publicitaires qu’il s’agit d’une application destinée aux enfants. Nous ne collectons pas sciemment d’informations personnelles auprès d’enfants de moins de 13 ans (ou de moins de 14 ans en Corée, ou n’ayant pas l’âge applicable dans ton pays). Si nous apprenons que nous l’avons fait, nous les supprimerons rapidement. Les parents ou tuteurs peuvent nous contacter à l’adresse pawintstudio@gmail.com.</p>
+
+<h2>9. Sécurité</h2>
+<p>Les données échangées entre le Jeu et les serveurs sont chiffrées pendant leur transmission (HTTPS/TLS). Les données du serveur sont stockées dans Unity Gaming Services avec des contrôles d’accès, et nous limitons l’accès interne au minimum. Le jeton de compte servant à indiquer quel compte a effectué un achat est un hachage irréversible de ton ID joueur. Aucune méthode de transmission ou de stockage n’est sûre à 100 %, mais nous prenons des mesures raisonnables pour protéger tes informations.</p>
+
+<h2>10. Responsable de la confidentialité</h2>
+<p>Équipe chargée de la confidentialité, Pawint Studio · pawintstudio@gmail.com</p>
+
+<h2>11. Modifications de cette politique</h2>
+<p>Nous publierons toute modification sur cette page au moins 7 jours avant son entrée en vigueur (30 jours pour les modifications importantes) et mettrons à jour la date d’entrée en vigueur ci-dessous. En cas de modification importante, le Jeu t’en informera aussi et te demandera de nouveau ton accord à l’ouverture.</p>
+
+<h2>12. Contact</h2>
+<p>Pawint Studio · E-mail pawintstudio@gmail.com · Site web https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Date d’entrée en vigueur : 25 décembre 2026 (première publication le 29 novembre 2026 ; avis publié le 22 décembre 2026 : ajout de la connexion à Google Play Jeux sur Android ; avis publié le 24 décembre 2026 : correction des informations sur le traitement des reçus et des statistiques d’achat ; 27 décembre 2026 : date d’entrée en vigueur corrigée au 25 décembre, jour de la sortie du Jeu)</p>
+</section>
+
+<!-- ===================== Русский ===================== -->
+<section class="lang-section" id="ru" data-lang="ru" lang="ru">
+
+<p class="meta">Это перевод, предоставленный для твоего удобства. Если он расходится с английской версией, применяется английская версия — в той мере, в какой это допускает законодательство твоей страны.</p>
+
+<p>Pawint Studio («мы», «нас») уважает конфиденциальность игроков мобильной игры <strong>RuneBound</strong> («Игра»). В этой политике объясняется, какую информацию обрабатывает Игра, зачем она нужна, кому передаётся и какой выбор есть у тебя. Если корейская и английская версии расходятся, для пользователей в Корее преимущественную силу имеет корейская версия.</p>
+
+<div class="note">Игра не просит тебя указывать имя, адрес электронной почты, номер телефона, точное местоположение или контакты. Когда ты принимаешь Условия и эту политику, создаётся анонимный <strong>гостевой аккаунт</strong>, и для сохранения твоего прогресса используется его <strong>ID игрока</strong>. На Android можно привязать аккаунт <strong>Google Play Игры</strong>, чтобы сохранить прогресс. <strong>Рекламный идентификатор и информация об устройстве</strong> используются для показа рекламы с вознаграждением. Играть можно и без подключения к интернету: тогда прогресс сохраняется на твоём устройстве.</div>
+
+<h2>1. Какую информацию мы обрабатываем</h2>
+<p>При первом запуске Игра просит тебя принять Условия использования и эту Политику конфиденциальности. Пока ты этого не сделаешь, она не подключается к игровым серверам, не отправляет статистику использования и не запускает рекламный SDK.</p>
+<div class="table-wrap"><table>
+  <tr><th>Категория</th><th>Данные</th><th>Как мы их получаем</th></tr>
+  <tr><td>Игровой аккаунт и прогресс</td><td>ID игрока в Игре (анонимный), сеанс входа; игровой прогресс (имеющиеся золото, самоцветы и материалы, герои и их развитие, результаты этапов, составы отрядов, состояние Месячной карты и пропусков, записи о выдаче покупок)</td><td>Гостевой аккаунт создаётся после того, как ты принимаешь Условия; сохранение в облако выполняется после каждого боя, после покупки и при переходе приложения в фоновый режим (Unity Gaming Services)</td></tr>
+  <tr><td>Привязка Google Play Игры (Android)</td><td>ID игрока в Google Play Играх, отображаемое имя, одноразовый код авторизации</td><td>Мы получаем их при запуске Игры, если на этом устройстве уже выполнен вход в Google Play Игры, или когда ты выбираешь привязку в Настройках; они передаются в Unity Authentication, чтобы проверить и привязать твой игровой аккаунт. Отображаемое имя показывается на экране, где ты подтверждаешь, какой аккаунт привязать. Мы не получаем ни твой пароль Google, ни адрес электронной почты</td></tr>
+  <tr><td>Проверка сервера</td><td>Платформа (Android/iOS), версия приложения</td><td>При запуске Игры, чтобы проверить время сервера, техническое обслуживание и минимальную версию (Unity Cloud Code)</td></tr>
+  <tr><td>Покупки</td><td>Купленный товар, цена и валюта, время покупки, ID транзакции в магазине приложений, чек, токен аккаунта (необратимый хеш, созданный из твоего ID игрока)</td><td>Обрабатываются через платёжную систему Google Play или App Store; токен аккаунта передаётся магазину приложений вместе с покупкой, чтобы определить, с какого игрового аккаунта она сделана. Товар, время и ID транзакции хранятся в твоём игровом прогрессе, чтобы не допустить повторной выдачи. Сервис Unity In-App Purchasing, который обеспечивает функцию покупок, отправляет чек и сведения о покупке в Unity для статистики покупок вместе с твоим ID игрока, ID установки и информацией об устройстве (мы никогда не получаем данные твоей карты или платёжные реквизиты)</td></tr>
+  <tr><td>Реклама</td><td>Рекламный идентификатор (рекламный идентификатор Google; на iOS — IDFA, только если ты разрешишь отслеживание), IP-адрес, информация об устройстве (модель, версия ОС, язык, оператор связи, размер экрана и т. д.), взаимодействие с рекламой (показы, просмотры), приблизительное местоположение, определённое по IP-адресу (на уровне страны или города), ID игрока</td><td>Автоматически собираются рекламными SDK, когда реклама с вознаграждением готовится к показу или показывается (Unity LevelPlay и рекламные сети, подключённые через его медиацию)</td></tr>
+  <tr><td>Запись о согласии на рекламу</td><td>ЕЭЗ, Великобритания, Швейцария: твой выбор в форме согласия Google (строка согласия TCF); iOS: разрешение на отслеживание; твой выбор в Игре в отношении персональной рекламы</td><td>Хранится на твоём устройстве</td></tr>
+  <tr><td>Статистика использования</td><td>ID игрока, ID установки, время начала и окончания сеансов и время игры, информация об устройстве (модель, версия ОС, язык), версия приложения, страна, определённая по IP-адресу; записи об игре (начало боя, результат и число ходов, развитие героев, сводка по остатку валюты, просмотры магазина и результаты покупок, предложения рекламы с вознаграждением, её завершения, сбои и выдача наград, награды за найм, ежедневные задания и еженедельные цели, выбор при конфликте сохранений, результаты запроса согласия на рекламу &mdash; только числа и идентификаторы)</td><td>Собирается сервисом Unity Analytics после того, как ты принимаешь Условия (не собирается на устройствах, регион или часовой пояс которых указывает на ЕЭЗ, Великобританию или Швейцарию)</td></tr>
+  <tr><td>Настройки устройства</td><td>Настройки звука и эффектов, версия принятых условий, выбор в отношении рекламы</td><td>Хранятся только на твоём устройстве (не отправляются на серверы)</td></tr>
+</table></div>
+<p>Мы не собираем твоё имя, адрес электронной почты, номер телефона, точное местоположение, контакты или фотографии. Если ты напишешь нам по электронной почте, мы получим твой адрес и сообщение только для того, чтобы тебе ответить. В Игре не используется SDK для отчётов о сбоях.</p>
+
+<h2>2. Для чего мы её используем</h2>
+<ul>
+  <li>Для работы Игры: создание гостевого аккаунта и вход в него, привязка твоего аккаунта Google Play Игры, сохранение и загрузка прогресса, учёт ежедневных наград и лимитов рекламы по времени сервера, сообщения о техническом обслуживании и обновлениях</li>
+  <li>Для обработки внутриигровых покупок: подтверждение покупок, выдача товаров, предотвращение повторной или мошеннической выдачи, учёт состояния Месячной карты и пропусков, обработка возвратов и споров</li>
+  <li>Для показа рекламы: показ выбранной тобой рекламы с вознаграждением и выдача наград за неё, измерение эффективности рекламы и её персонализация там, где это разрешено</li>
+  <li>Предотвращение мошенничества и безопасность: выявление рекламного мошенничества и злоупотреблений при покупках</li>
+  <li>Для улучшения Игры: игровой баланс и качество, статистика использования (активные игроки, удержание) и статистика покупок</li>
+  <li>Для ответов на твои письма и обработки запросов на удаление</li>
+</ul>
+
+<h2>3. Сроки хранения</h2>
+<div class="table-wrap"><table>
+  <tr><th>Данные</th><th>Срок хранения</th></tr>
+  <tr><td>ID игрока и игровой прогресс</td><td>Пока ты пользуешься Игрой; удаляются сразу, когда ты удаляешь аккаунт в Игре, или в течение 30 дней после подтверждённого запроса по электронной почте</td></tr>
+  <tr><td>Статистика использования</td><td>Согласно правилам хранения данных Unity Analytics; когда ты удаляешь аккаунт, мы просим Unity удалить аналитические данные этого игрока</td></tr>
+  <tr><td>Данные Игры на твоём устройстве</td><td>Удаляются при удалении приложения</td></tr>
+  <tr><td>Рекламные данные</td><td>Согласно политике конфиденциальности каждого поставщика рекламы</td></tr>
+  <tr><td>Записи о покупках</td><td>В течение срока, установленного законом (например, 5 лет для записей об оплате и поставке и 3 года для записей о жалобах и спорах согласно корейскому Закону о защите прав потребителей в электронной торговле)</td></tr>
+  <tr><td>Письма в поддержку</td><td>1 год после решения вопроса</td></tr>
+</table></div>
+
+<h2>4. Третьи стороны</h2>
+<p>Мы не продаём твои персональные данные. Мы пользуемся услугами перечисленных ниже поставщиков, а поставщики рекламы собирают данные напрямую через свои SDK.</p>
+<div class="table-wrap"><table>
+  <tr><th>Получатель</th><th>Роль и цель</th><th>Данные</th><th>Политика конфиденциальности</th></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics, In-App Purchasing)</td><td>Аутентификация гостевого аккаунта и Google Play Игры, сохранение в облаке, проверка времени сервера и версии, статистика использования, статистика покупок (поставщик услуг)</td><td>ID игрока в Игре, ID игрока и код авторизации Google Play Игры, игровой прогресс, данные о покупках (включая чеки), информация об устройстве, данные статистики использования</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>Медиация рекламы: выбор и показ рекламы с вознаграждением из нескольких сетей, измерение, предотвращение мошенничества</td><td>Рекламный идентификатор, IP-адрес, информация об устройстве, взаимодействие с рекламой, приблизительное местоположение, ID игрока</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">Политика конфиденциальности ironSource Mobile</a></td></tr>
+  <tr><td>Рекламные сети, подключённые через LevelPlay: Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>Показ рекламы, измерение, персональная реклама, предотвращение мошенничества</td><td>Те же, что выше</td><td>См. политику конфиденциальности каждой сети</td></tr>
+  <tr><td>Google LLC (User Messaging Platform)</td><td>Форма согласия на персональную рекламу в ЕЭЗ, Великобритании и Швейцарии (платформа управления согласием, сертифицированная Google)</td><td>Твой выбор в форме согласия (строка согласия TCF), информация об устройстве, IP-адрес</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Игры)</td><td>Вход через платформу на Android</td><td>ID игрока в Google Play Играх, отображаемое имя, данные аутентификации</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (платёжная система Google Play)</td><td>Обработка платежей на Android</td><td>Товар, номер заказа, токен покупки (платёжные реквизиты обрабатывает Google)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc. (App Store)</td><td>Обработка платежей на iOS</td><td>Товар, ID транзакции, чек (платёжные реквизиты обрабатывает Apple)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. Международная передача данных</h2>
+<p>Мы находимся в Республике Корея. Чтобы обеспечить работу Игры и показ рекламы, твоя информация во время игры передаётся по сети на серверы перечисленных выше поставщиков, которые могут находиться в США, Израиле, ЕС и других странах. Эти поставщики защищают данные собственными мерами, например стандартными договорными условиями, когда они применимы. Если ты не хочешь, чтобы твоя информация передавалась, можно перестать пользоваться Игрой и удалить её.</p>
+
+<h2>6. Рекламный идентификатор и персональная реклама</h2>
+<ul>
+  <li>В Игре есть <strong>только реклама с вознаграждением</strong>, которую ты смотришь по собственному выбору; баннеров и межстраничной рекламы нет.</li>
+  <li>Рекламный идентификатор можно удалить или сбросить на Android: <strong>Настройки → Google → Реклама</strong>. Реклама по-прежнему будет показываться, но не будет персональной.</li>
+  <li>В ЕЭЗ, Великобритании и Швейцарии перед любым запросом рекламы Игра показывает форму согласия, которую предоставляет User Messaging Platform компании Google (платформа управления согласием, сертифицированная Google). Можно согласиться, отказаться или сделать выбор по каждой цели; если ты откажешься, реклама не будет персональной. Ответ можно изменить в любое время: <strong>Настройки → Аккаунт → Реклама и личные данные</strong> — форма откроется снова.</li>
+  <li>На iOS после получения необходимого согласия может быть запрошено разрешение App Tracking Transparency (ATT) от Apple. Отказ не мешает играть и смотреть рекламу с вознаграждением; изменить выбор можно на iOS: <strong>Настройки → Конфиденциальность и безопасность → Отслеживание</strong>.</li>
+  <li>Если согласие не удаётся установить, запросы рекламы откладываются. Играть можно и без просмотра рекламы.</li>
+  <li>Пока действует Месячная карта, награды за рекламу с вознаграждением можно забирать без просмотра рекламы.</li>
+  <li>Игра не использует веб-файлы cookie.</li>
+</ul>
+
+<h2>7. Твои права и как запросить удаление</h2>
+<p>В любое время можно запросить доступ к своей информации, её исправление, удаление или прекращение её обработки. В зависимости от места проживания (например, GDPR в ЕЭЗ и Великобритании, CCPA/CPRA в Калифорнии, PIPA в Корее) у тебя могут быть дополнительные права, включая право подать жалобу в надзорный орган. Удалить данные можно двумя способами; подробнее см. на странице <a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html#ru">«Удаление аккаунта и данных»</a>.</p>
+<h3>Удалить самостоятельно в Игре</h3>
+<ol>
+  <li>Открой в Игре <strong>Настройки</strong> и нажми <strong>Удаление аккаунта</strong> в самом низу.</li>
+  <li>Для подтверждения нажми <strong>Удалить аккаунт и прогресс</strong>. Твоё облачное сохранение и игровой аккаунт сразу удаляются с наших серверов, мы просим Unity удалить твою статистику использования, а прогресс и записи о согласии, хранящиеся на твоём устройстве, стираются.</li>
+</ol>
+<p>Нужно подключение к интернету. Если после этого снова запустить Игру, она опять попросит принять Условия, и ты начнёшь с нуля с новым гостевым аккаунтом.</p>
+<h3>Или запросить по электронной почте</h3>
+<ol>
+  <li>Открой в Игре <strong>Настройки</strong> и найди внизу свой <strong>ID игрока</strong> — в строке, которая начинается с «UID». Нажми на неё, чтобы скопировать.</li>
+  <li>Напиши на <strong>pawintstudio@gmail.com</strong> письмо с темой «Запрос на удаление данных» и укажи свой ID игрока.</li>
+  <li>Мы удалим серверные данные, связанные с этим ID игрока (прогресс, валюту, статистику использования), в течение 30 дней и ответим с подтверждением. Записи о покупках, которые мы обязаны хранить по закону, хранятся отдельно и удаляются по окончании этого срока.</li>
+</ol>
+<p>Удалённые прогресс и валюту, включая купленные самоцветы, восстановить нельзя. Данные на твоём устройстве удаляются при удалении приложения. Чтобы разорвать связь с данными, которые хранятся у поставщиков рекламы, удали или сбрось рекламный идентификатор либо обратись напрямую к поставщику.</p>
+
+<h2>8. Дети</h2>
+<p>Игра предназначена для широкой аудитории в возрасте от 13 лет и не ориентирована на детей; она не сообщает рекламным SDK, что является приложением для детей. Мы не ведём осознанного сбора персональных данных детей младше 13 лет (либо младше 14 лет в Корее, либо младше возраста, установленного в твоей стране). Если мы узнаем, что такие данные были собраны, мы незамедлительно их удалим. Родители или опекуны могут связаться с нами по адресу pawintstudio@gmail.com.</p>
+
+<h2>9. Безопасность</h2>
+<p>Данные, которыми обмениваются Игра и серверы, шифруются при передаче (HTTPS/TLS). Серверные данные хранятся в Unity Gaming Services с контролем доступа, а доступ внутри нашей компании мы сводим к минимуму. Токен аккаунта, по которому определяется, с какого аккаунта сделана покупка, — это необратимый хеш твоего ID игрока. Ни один способ передачи или хранения не безопасен на 100 %, но мы принимаем разумные меры для защиты твоей информации.</p>
+
+<h2>10. Ответственный за защиту персональных данных</h2>
+<p>Отдел защиты персональных данных, Pawint Studio · pawintstudio@gmail.com</p>
+
+<h2>11. Изменение этой политики</h2>
+<p>Мы публикуем любые изменения на этой странице не менее чем за 7 дней до их вступления в силу (за 30 дней, если изменения существенные) и обновляем указанную ниже дату вступления в силу. О существенных изменениях Игра также сообщит тебе при запуске и снова попросит твоего согласия.</p>
+
+<h2>12. Контакты</h2>
+<p>Pawint Studio · Электронная почта pawintstudio@gmail.com · Сайт https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Дата вступления в силу: 25 декабря 2026 г. (впервые опубликовано 29 ноября 2026 г.; уведомление опубликовано 22 декабря 2026 г.: добавлен вход через Google Play Игры на Android; уведомление опубликовано 24 декабря 2026 г.: исправлено описание обработки чеков и статистики покупок; 27 декабря 2026 г.: дата вступления в силу исправлена на 25 декабря — день выпуска Игры)</p>
+</section>
+
+<!-- ===================== Indonesia ===================== -->
+<section class="lang-section" id="id" data-lang="id" lang="id">
+
+<p class="meta">Ini adalah terjemahan yang disediakan untuk memudahkanmu. Jika isinya berbeda dengan versi bahasa Inggris, versi bahasa Inggris yang berlaku, sejauh diizinkan oleh hukum di negaramu.</p>
+
+<p>Pawint Studio ("kami") menghormati privasi pemain game seluler <strong>RuneBound</strong> ("Game"). Kebijakan ini menjelaskan informasi apa yang diproses oleh Game, alasannya, dengan siapa informasi itu dibagikan, dan pilihan apa yang kamu miliki. Jika versi bahasa Korea dan versi bahasa Inggris berbeda, versi bahasa Korea yang berlaku bagi pengguna di Korea Selatan.</p>
+
+<div class="note">Game tidak memintamu memasukkan nama, email, nomor telepon, lokasi akurat, atau kontak. Saat kamu menyetujui Ketentuan dan kebijakan ini, <strong>akun tamu</strong> anonim akan dibuat dan <strong>ID pemain game</strong> dari akun itu digunakan untuk menyimpan progresmu. Di Android, kamu dapat menautkan akun <strong>Google Play Games</strong> untuk menjaga progresmu. <strong>ID iklan dan informasi perangkat</strong> digunakan untuk menampilkan iklan berhadiah. Kamu bisa bermain secara offline; saat itu progres disimpan di perangkatmu.</div>
+
+<h2>1. Informasi yang kami proses</h2>
+<p>Game memintamu menyetujui Ketentuan Layanan dan Kebijakan Privasi ini saat kamu pertama kali membukanya. Sebelum kamu menyetujuinya, Game tidak terhubung ke server game, tidak mengirim statistik penggunaan, dan tidak menjalankan SDK iklan.</p>
+<div class="table-wrap"><table>
+  <tr><th>Kategori</th><th>Data</th><th>Cara pengumpulan</th></tr>
+  <tr><td>Akun game &amp; progres</td><td>ID pemain game (anonim), sesi masuk; progres game (emas, permata, dan bahan yang dimiliki, hero dan pertumbuhannya, catatan tahap, formasi tim, status Kartu Bulanan dan pass, catatan pengiriman pembelian)</td><td>Akun tamu dibuat setelah kamu menyetujui Ketentuan; disimpan ke cloud setelah setiap putaran permainan, setelah pembelian, dan saat aplikasi berpindah ke latar belakang (Unity Gaming Services)</td></tr>
+  <tr><td>Penautan Google Play Games (Android)</td><td>ID pemain Google Play Games, nama tampilan, kode otorisasi sekali pakai</td><td>Diterima saat Game dibuka jika perangkat ini sudah masuk ke Google Play Games, atau saat kamu memilih untuk menautkannya di Pengaturan; dikirim ke Unity Authentication untuk memverifikasi dan menautkan akun game-mu. Nama tampilan ditampilkan di layar tempat kamu mengonfirmasi akun yang akan ditautkan. Kami tidak menerima kata sandi Google atau alamat emailmu</td></tr>
+  <tr><td>Pemeriksaan server</td><td>Platform (Android/iOS), versi aplikasi</td><td>Saat Game dibuka, untuk memeriksa waktu server, pemeliharaan, dan versi minimum (Unity Cloud Code)</td></tr>
+  <tr><td>Pembelian</td><td>Produk yang dibeli, harga dan mata uang, waktu pembelian, ID transaksi toko aplikasi, tanda terima, token akun (hash yang tidak dapat dibalik, dibuat dari ID pemain game-mu)</td><td>Diproses melalui sistem penagihan Google Play atau App Store; token akun dikirim ke toko aplikasi bersama pembelian untuk mengetahui akun game mana yang melakukannya. Produk, waktu, dan ID transaksi disimpan dalam progres game-mu untuk mencegah pengiriman ganda. Unity In-App Purchasing, yang menyediakan fitur pembelian, mengirim tanda terima dan detail pembelian ke Unity untuk statistik pembelian, bersama ID pemain game, ID instalasi, dan informasi perangkatmu (kami tidak pernah menerima detail kartu atau pembayaranmu)</td></tr>
+  <tr><td>Periklanan</td><td>ID iklan (ID Iklan Google; di iOS, IDFA hanya jika kamu mengizinkan pelacakan), alamat IP, informasi perangkat (model, versi OS, bahasa, operator seluler, ukuran layar, dll.), interaksi iklan (impresi, penayangan), perkiraan lokasi yang diperoleh dari IP (tingkat negara/kota), ID pemain game</td><td>Dikumpulkan secara otomatis oleh SDK iklan saat iklan berhadiah disiapkan atau ditampilkan (Unity LevelPlay dan jaringan iklan yang dimediasinya)</td></tr>
+  <tr><td>Catatan persetujuan iklan</td><td>EEA/Inggris Raya/Swiss: pilihanmu di formulir persetujuan Google (string persetujuan TCF); iOS: izin pelacakan; pilihan iklan personalmu di dalam game</td><td>Disimpan di perangkatmu</td></tr>
+  <tr><td>Statistik penggunaan</td><td>ID pemain game, ID instalasi, waktu mulai dan akhir sesi serta waktu bermain, informasi perangkat (model, versi OS, bahasa), versi aplikasi, negara yang diperoleh dari IP; catatan permainan (awal, hasil, dan giliran setiap putaran permainan, pertumbuhan hero, ringkasan saldo mata uang, kunjungan ke toko dan hasil pembelian, penawaran, penyelesaian, kegagalan, dan pemberian hadiah iklan berhadiah, perekrutan hero, hadiah tugas harian dan target mingguan, pilihan saat terjadi konflik simpanan, hasil persetujuan iklan &mdash; hanya angka dan ID)</td><td>Dikumpulkan oleh Unity Analytics setelah kamu menyetujui Ketentuan (tidak dikumpulkan di perangkat yang wilayah atau zona waktunya menunjukkan EEA, Inggris Raya, atau Swiss)</td></tr>
+  <tr><td>Pengaturan perangkat</td><td>Pengaturan suara dan efek, versi ketentuan yang disetujui, pilihan iklan</td><td>Hanya disimpan di perangkatmu (tidak dikirim ke server)</td></tr>
+</table></div>
+<p>Kami tidak mengumpulkan nama, alamat email, nomor telepon, lokasi akurat, kontak, atau fotomu. Jika kamu mengirim email kepada kami, kami menerima alamat email dan pesanmu hanya untuk keperluan menjawabmu. Game tidak menggunakan SDK pelaporan kerusakan aplikasi.</p>
+
+<h2>2. Alasan kami menggunakannya</h2>
+<ul>
+  <li>Untuk menjalankan Game: membuat akun tamu dan masuk ke akun tersebut, menautkan akun Google Play Games, menyimpan dan memuat progres, menghitung hadiah harian dan batas iklan berdasarkan waktu server, mengumumkan pemeliharaan dan pembaruan</li>
+  <li>Untuk memproses pembelian dalam aplikasi: mengonfirmasi pembelian, mengirimkan item, mencegah pengiriman ganda atau pengiriman yang bersifat curang, menyimpan status Kartu Bulanan dan pass, menangani pengembalian dana dan sengketa</li>
+  <li>Untuk menampilkan iklan: menayangkan iklan berhadiah yang kamu pilih dan memberikan hadiahnya, mengukur performa iklan, dan mempersonalisasi iklan jika diizinkan</li>
+  <li>Pencegahan penipuan dan keamanan: mendeteksi penipuan iklan dan penyalahgunaan pembelian</li>
+  <li>Untuk meningkatkan Game: keseimbangan dan kualitas game, statistik penggunaan (pemain aktif, retensi), dan statistik pembelian</li>
+  <li>Untuk menjawab emailmu dan menangani permintaan penghapusan</li>
+</ul>
+
+<h2>3. Masa penyimpanan</h2>
+<div class="table-wrap"><table>
+  <tr><th>Data</th><th>Masa penyimpanan</th></tr>
+  <tr><td>ID pemain game dan progres game</td><td>Selama kamu menggunakan Game; langsung dihapus saat kamu menghapus akunmu di dalam Game, atau dalam waktu 30 hari setelah permintaan melalui email diverifikasi</td></tr>
+  <tr><td>Statistik penggunaan</td><td>Sesuai kebijakan penyimpanan Unity Analytics; saat kamu menghapus akunmu, kami meminta Unity menghapus data analitik pemain tersebut</td></tr>
+  <tr><td>Data game yang tersimpan di perangkatmu</td><td>Dihapus saat kamu menghapus instalasi aplikasi</td></tr>
+  <tr><td>Data periklanan</td><td>Sebagaimana ditetapkan dalam kebijakan privasi masing-masing penyedia iklan</td></tr>
+  <tr><td>Catatan pembelian</td><td>Sebagaimana diwajibkan oleh hukum (misalnya, 5 tahun untuk catatan pembayaran dan penyediaan barang serta 3 tahun untuk catatan keluhan/sengketa berdasarkan Undang-Undang Korea Selatan tentang Perlindungan Konsumen dalam Perdagangan Elektronik)</td></tr>
+  <tr><td>Email dukungan</td><td>1 tahun setelah pertanyaan diselesaikan</td></tr>
+</table></div>
+
+<h2>4. Pihak ketiga</h2>
+<p>Kami tidak menjual informasi pribadimu. Kami menggunakan penyedia layanan berikut, dan penyedia iklan mengumpulkan data secara langsung melalui SDK mereka.</p>
+<div class="table-wrap"><table>
+  <tr><th>Penerima</th><th>Peran / tujuan</th><th>Data</th><th>Kebijakan privasi</th></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics, In-App Purchasing)</td><td>Autentikasi akun tamu dan Google Play Games, penyimpanan cloud, pemeriksaan waktu server dan versi, statistik penggunaan, statistik pembelian (penyedia layanan)</td><td>ID pemain game, ID pemain dan kode otorisasi Google Play Games, progres game, data pembelian (termasuk tanda terima), informasi perangkat, data statistik penggunaan</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>Mediasi iklan: memilih dan menayangkan iklan berhadiah dari beberapa jaringan, pengukuran, pencegahan penipuan</td><td>ID iklan, IP, informasi perangkat, interaksi iklan, perkiraan lokasi, ID pemain game</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">Kebijakan Privasi ironSource Mobile</a></td></tr>
+  <tr><td>Jaringan iklan yang dimediasi oleh LevelPlay: Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>Penayangan iklan, pengukuran, iklan personal, pencegahan penipuan</td><td>Sama seperti di atas</td><td>Lihat kebijakan privasi masing-masing jaringan</td></tr>
+  <tr><td>Google LLC (User Messaging Platform)</td><td>Formulir persetujuan iklan personal di EEA, Inggris Raya, dan Swiss (platform pengelolaan persetujuan yang disertifikasi oleh Google)</td><td>Pilihan persetujuanmu (string persetujuan TCF), informasi perangkat, IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Games)</td><td>Proses masuk platform Android</td><td>ID pemain Google Play Games, nama tampilan, informasi autentikasi</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Billing)</td><td>Pemrosesan pembayaran Android</td><td>Produk, ID pesanan, token pembelian (detail pembayaran ditangani oleh Google)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc. (App Store)</td><td>Pemrosesan pembayaran iOS</td><td>Produk, ID transaksi, tanda terima (detail pembayaran ditangani oleh Apple)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. Transfer internasional</h2>
+<p>Kami berbasis di Republik Korea. Untuk menyediakan Game dan menampilkan iklan, saat kamu bermain, informasimu ditransfer melalui jaringan ke server yang dioperasikan oleh para penyedia di atas, yang mungkin berlokasi di Amerika Serikat, Israel, Uni Eropa, dan negara lain. Para penyedia ini melindungi data dengan langkah perlindungan mereka sendiri, seperti klausul kontrak standar jika berlaku. Jika kamu tidak ingin informasimu ditransfer, kamu dapat berhenti menggunakan Game dan menghapus instalasinya.</p>
+
+<h2>6. ID iklan dan iklan personal</h2>
+<ul>
+  <li>Game <strong>hanya memiliki iklan berhadiah</strong> yang kamu pilih sendiri untuk ditonton; tidak ada iklan banner atau iklan interstisial.</li>
+  <li>Kamu dapat menghapus atau mereset ID iklanmu di Android melalui <strong>Setelan → Google → Iklan</strong>. Kamu tetap akan melihat iklan, tetapi iklan tersebut tidak dipersonalisasi.</li>
+  <li>Di EEA, Inggris Raya, dan Swiss, Game menampilkan formulir persetujuan yang disediakan oleh User Messaging Platform dari Google (platform pengelolaan persetujuan yang disertifikasi oleh Google) sebelum iklan apa pun diminta. Kamu dapat menyetujui, menolak, atau memilih untuk setiap tujuan; jika kamu menolak, iklan tidak dipersonalisasi. Kamu dapat mengubah jawabanmu kapan saja di <strong>Pengaturan → Akun → Opsi Privasi Iklan</strong>, yang akan membuka kembali formulir tersebut.</li>
+  <li>Di iOS, setelah proses persetujuan yang berlaku, izin App Tracking Transparency (ATT) dari Apple mungkin diminta. Menolak izin ini tidak menghalangimu bermain atau menonton iklan berhadiah; kamu dapat mengubahnya di iOS melalui <strong>Pengaturan → Privasi &amp; Keamanan → Pelacakan</strong>.</li>
+  <li>Permintaan iklan akan menunggu jika persetujuan tidak dapat dipastikan. Kamu bisa bermain tanpa menonton iklan.</li>
+  <li>Selama Kartu Bulanan aktif, hadiah dari iklan berhadiah dapat diambil tanpa menonton iklan.</li>
+  <li>Game tidak menggunakan cookie web.</li>
+</ul>
+
+<h2>7. Hakmu dan cara meminta penghapusan</h2>
+<p>Kamu dapat meminta untuk mengakses, memperbaiki, menghapus, atau menghentikan pemrosesan informasimu kapan saja. Tergantung tempat tinggalmu (misalnya, GDPR di EEA/Inggris Raya, CCPA/CPRA di California, PIPA di Korea Selatan), kamu mungkin memiliki hak tambahan, termasuk hak untuk mengajukan keluhan kepada otoritas pengawas. Ada dua cara untuk menghapus datamu; lihat <a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html#id">Menghapus akun dan datamu</a> untuk detailnya.</p>
+<h3>Hapus sendiri di dalam Game</h3>
+<ol>
+  <li>Buka <strong>Pengaturan</strong> di dalam Game dan ketuk <strong>Hapus Akun</strong> di bagian paling bawah.</li>
+  <li>Ketuk <strong>Hapus Akun dan Progres</strong> untuk mengonfirmasi. Simpanan cloud dan akun game-mu langsung dihapus dari server kami, kami meminta Unity menghapus statistik penggunaanmu, dan progres serta catatan persetujuan yang tersimpan di perangkatmu dihapus.</li>
+</ol>
+<p>Kamu memerlukan koneksi internet. Jika setelah itu kamu membuka Game lagi, kamu akan diminta menyetujui Ketentuan lagi dan memulai dari awal dengan akun tamu baru.</p>
+<h3>Atau minta kami melalui email</h3>
+<ol>
+  <li>Buka <strong>Pengaturan</strong> di dalam Game dan temukan <strong>ID pemain</strong> milikmu di dekat bagian bawah, pada baris yang diawali dengan "UID". Ketuk untuk menyalinnya.</li>
+  <li>Kirim email ke <strong>pawintstudio@gmail.com</strong> dengan subjek "Permintaan penghapusan data" dan cantumkan ID pemain milikmu.</li>
+  <li>Kami akan menghapus data server yang terkait dengan ID pemain tersebut (progres, mata uang, statistik penggunaan) dalam waktu 30 hari dan membalas untuk mengonfirmasi. Catatan pembelian yang wajib kami simpan menurut hukum disimpan secara terpisah dan dihapus saat masa penyimpanan itu berakhir.</li>
+</ol>
+<p>Progres dan mata uang yang telah dihapus, termasuk permata yang dibeli, tidak dapat dipulihkan. Data di perangkatmu dihapus saat kamu menghapus instalasi aplikasi. Untuk memutus tautan data yang disimpan oleh penyedia iklan, hapus atau reset ID iklanmu, atau hubungi penyedia tersebut secara langsung.</p>
+
+<h2>8. Anak-anak</h2>
+<p>Game ditujukan bagi khalayak umum berusia 13 tahun ke atas dan tidak ditujukan bagi anak-anak; Game tidak memberi tahu SDK iklan bahwa ini adalah aplikasi yang ditujukan bagi anak-anak. Kami tidak dengan sengaja mengumpulkan informasi pribadi dari anak di bawah 13 tahun (atau di bawah 14 tahun di Korea Selatan, atau usia yang berlaku di negaramu). Jika kami mengetahui bahwa kami telah mengumpulkannya, kami akan segera menghapusnya. Orang tua atau wali dapat menghubungi kami di pawintstudio@gmail.com.</p>
+
+<h2>9. Keamanan</h2>
+<p>Data yang dikirim antara Game dan server dienkripsi selama pengiriman (HTTPS/TLS). Data server disimpan di Unity Gaming Services dengan kontrol akses, dan kami menjaga akses internal seminimal mungkin. Token akun yang digunakan untuk mengetahui akun mana yang melakukan pembelian adalah hash dari ID pemain milikmu yang tidak dapat dibalik. Tidak ada metode pengiriman atau penyimpanan yang 100% aman, tetapi kami mengambil langkah-langkah yang wajar untuk melindungi informasimu.</p>
+
+<h2>10. Penanggung jawab privasi</h2>
+<p>Tim privasi, Pawint Studio · pawintstudio@gmail.com</p>
+
+<h2>11. Perubahan pada kebijakan ini</h2>
+<p>Kami akan mengumumkan setiap perubahan di halaman ini setidaknya 7 hari sebelum perubahan itu berlaku (30 hari untuk perubahan penting) dan memperbarui tanggal berlaku di bawah. Untuk perubahan penting, Game juga akan memberitahumu dan meminta persetujuanmu lagi saat kamu membukanya.</p>
+
+<h2>12. Kontak</h2>
+<p>Pawint Studio · Email pawintstudio@gmail.com · Situs web https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Tanggal berlaku: 25 Desember 2026 (pertama kali diterbitkan 29 November 2026; pemberitahuan diumumkan 22 Desember 2026: penambahan proses masuk Google Play Games di Android; pemberitahuan diumumkan 24 Desember 2026: koreksi tentang cara penanganan tanda terima dan statistik pembelian; 27 Desember 2026: tanggal berlaku dikoreksi menjadi 25 Desember, hari Game dirilis)</p>
+</section>
+
+<!-- ===================== Türkçe ===================== -->
+<section class="lang-section" id="tr" data-lang="tr" lang="tr">
+
+<p class="meta">Bu metin, sana kolaylık sağlamak için sunulan bir çeviridir. İngilizce sürümden farklı olduğu durumlarda, ülkendeki yasaların izin verdiği ölçüde İngilizce sürüm geçerlidir.</p>
+
+<p>Pawint Studio ("biz", "bize"), <strong>RuneBound</strong> adlı mobil oyunun ("Oyun") oyuncularının gizliliğine saygı duyar. Bu politika; Oyun'un hangi bilgileri neden işlediğini, bu bilgilerin kimlerle paylaşıldığını ve hangi seçeneklere sahip olduğunu açıklar. Korece ve İngilizce sürümler arasında fark varsa, Kore'deki kullanıcılar için Korece sürüm geçerlidir.</p>
+
+<div class="note">Oyun senden adını, e-posta adresini, telefon numaranı, kesin konumunu veya rehberindeki kişileri girmeni istemez. Şartları ve bu politikayı kabul ettiğinde anonim bir <strong>misafir hesabı</strong> oluşturulur ve ilerlemeni kaydetmek için bu hesabın <strong>oyuncu kimliği</strong> kullanılır. Android'de ilerlemeni korumak için <strong>Google Play Games</strong> hesabını bağlayabilirsin. <strong>Reklam kimliği ve cihaz bilgileri</strong>, ödüllü reklamları göstermek için kullanılır. Çevrimdışı oynayabilirsin; bu durumda ilerlemen cihazına kaydedilir.</div>
+
+<h2>1. İşlediğimiz bilgiler</h2>
+<p>Oyun, ilk kez başlattığında senden Hizmet Şartları'nı ve bu Gizlilik Politikası'nı kabul etmeni ister. Sen kabul edene kadar Oyun, oyun sunucularına bağlanmaz, kullanım istatistiği göndermez ve reklam SDK'sını başlatmaz.</p>
+<div class="table-wrap"><table>
+  <tr><th>Kategori</th><th>Veriler</th><th>Nasıl toplanır?</th></tr>
+  <tr><td>Oyun hesabı ve ilerleme</td><td>Oyundaki oyuncu kimliği (anonim), oturum bilgisi; oyun ilerlemesi (sahip olunan altın, elmas ve malzemeler, kahramanlar ve gelişimleri, aşama kayıtları, takım dizilişleri, Aylık Kart ve Pass durumu, satın alım teslim kayıtları)</td><td>Misafir hesabı, sen Şartları kabul ettikten sonra oluşturulur; her savaştan sonra, satın alımdan sonra ve uygulama arka plana geçtiğinde buluta kayıt yapılır (Unity Gaming Services)</td></tr>
+  <tr><td>Google Play Games bağlantısı (Android)</td><td>Google Play Games oyuncu kimliği, görünen ad, tek kullanımlık yetkilendirme kodu</td><td>Bu cihazda Google Play Games oturumu zaten açıksa Oyun başladığında veya Ayarlar'da hesap bağlamayı seçtiğinde alınır; oyun hesabını doğrulamak ve bağlamak için Unity Authentication'a gönderilir. Görünen ad, bağlanacak hesabı onayladığın ekranda gösterilir. Google şifreni veya e-posta adresini almayız</td></tr>
+  <tr><td>Sunucu kontrolü</td><td>Platform (Android/iOS), uygulama sürümü</td><td>Oyun başladığında sunucu saatini, bakım durumunu ve minimum sürümü kontrol etmek için (Unity Cloud Code)</td></tr>
+  <tr><td>Satın alımlar</td><td>Satın alınan ürün, fiyat ve para birimi, satın alma zamanı, mağaza işlem kimliği, makbuz, hesap belirteci (oyuncu kimliğinden oluşturulan, geri döndürülemez bir karma değer)</td><td>Google Play veya App Store ödeme sistemi üzerinden işlenir; hesap belirteci, satın alımı hangi oyun hesabının yaptığını ayırt etmek için satın alımla birlikte mağazaya gönderilir. Ürün, zaman ve işlem kimliği, mükerrer teslimatı önlemek için oyun ilerlemende saklanır. Satın alma özelliğini sağlayan Unity In-App Purchasing, makbuzu ve satın alma ayrıntılarını oyuncu kimliğin, kurulum kimliğin ve cihaz bilgilerinle birlikte satın alma istatistikleri için Unity'ye gönderir (kart veya ödeme bilgilerini hiçbir zaman almayız)</td></tr>
+  <tr><td>Reklam</td><td>Reklam kimliği (Google reklam kimliği; iOS'te yalnızca takibe izin verirsen IDFA), IP adresi, cihaz bilgileri (model, işletim sistemi sürümü, dil, operatör, ekran boyutu vb.), reklam etkileşimleri (gösterimler, izlemeler), IP'den elde edilen yaklaşık konum (ülke/şehir düzeyinde), oyuncu kimliği</td><td>Ödüllü bir reklam hazırlanırken veya gösterilirken reklam SDK'ları tarafından otomatik olarak toplanır (Unity LevelPlay ve aracılık ettiği reklam ağları)</td></tr>
+  <tr><td>Reklam izni kaydı</td><td>AEA/Birleşik Krallık/İsviçre: Google'ın izin formundaki seçimlerin (TCF izin dizesi); iOS: takip izni; oyundaki Kişisel Reklamlar seçimin</td><td>Cihazında saklanır</td></tr>
+  <tr><td>Kullanım istatistikleri</td><td>Oyuncu kimliği, kurulum kimliği, oturum başlangıç ve bitiş zamanları ile oyun süresi, cihaz bilgileri (model, işletim sistemi sürümü, dil), uygulama sürümü, IP'den elde edilen ülke; oynanış kayıtları (savaş başlangıcı, sonucu ve hamle sayısı, kahraman gelişimi, oyun parası bakiyesi özeti, mağaza görüntülemeleri ve satın alma sonuçları, ödüllü reklam teklifleri, tamamlamaları, hataları ve ödül teslimleri, kahraman alma, günlük görev ve haftalık hedef ödülleri, kayıt çakışması seçimleri, reklam izni sonuçları &mdash; yalnızca sayılar ve kimlikler)</td><td>Sen Şartları kabul ettikten sonra Unity Analytics tarafından toplanır (bölgesi veya saat dilimi AEA'yı, Birleşik Krallık'ı veya İsviçre'yi gösteren cihazlarda toplanmaz)</td></tr>
+  <tr><td>Cihaz ayarları</td><td>Ses ve efekt ayarları, kabul edilen şartların sürümü, reklam seçimi</td><td>Yalnızca cihazında saklanır (sunuculara gönderilmez)</td></tr>
+</table></div>
+<p>Adını, e-posta adresini, telefon numaranı, kesin konumunu, rehberindeki kişileri veya fotoğraflarını toplamayız. Bize e-posta gönderirsen e-posta adresini ve mesajını yalnızca sana yanıt vermek amacıyla alırız. Oyun, çökme raporlama SDK'sı kullanmaz.</p>
+
+<h2>2. Bilgileri neden kullanıyoruz?</h2>
+<ul>
+  <li>Oyun'u çalıştırmak için: misafir hesabını oluşturmak ve bu hesapla oturum açmak, Google Play Games hesabını bağlamak, ilerlemeyi kaydetmek ve yüklemek, günlük ödülleri ve reklam sınırlarını sunucu saatine göre saymak, bakım ve güncellemeleri duyurmak</li>
+  <li>Uygulama içi satın alımları işlemek için: satın alımları onaylamak, ürünleri teslim etmek, mükerrer veya hileli teslimatı önlemek, Aylık Kart ve Pass durumunu tutmak, iadeleri ve anlaşmazlıkları ele almak</li>
+  <li>Reklam göstermek için: seçtiğin ödüllü reklamları sunmak ve ödüllerini vermek, reklam performansını ölçmek ve izin verilen yerlerde reklamları kişiselleştirmek</li>
+  <li>Dolandırıcılığı önleme ve güvenlik: reklam dolandırıcılığını ve satın alma sisteminin kötüye kullanımını tespit etmek</li>
+  <li>Oyun'u iyileştirmek için: oyun dengesi ve kalitesi, kullanım istatistikleri (aktif oyuncular, elde tutma) ve satın alma istatistikleri</li>
+  <li>E-postalarını yanıtlamak ve silme taleplerini ele almak için</li>
+</ul>
+
+<h2>3. Saklama süreleri</h2>
+<div class="table-wrap"><table>
+  <tr><th>Veriler</th><th>Saklama süresi</th></tr>
+  <tr><td>Oyuncu kimliği ve oyun ilerlemesi</td><td>Oyun'u kullandığın sürece; hesabını Oyun'da sildiğinde hemen veya doğrulanmış bir e-posta talebinden sonra 30 gün içinde silinir</td></tr>
+  <tr><td>Kullanım istatistikleri</td><td>Unity Analytics'in saklama politikasına göre; hesabını sildiğinde Unity'den o oyuncunun analiz verilerini silmesini isteriz</td></tr>
+  <tr><td>Cihazında saklanan oyun verileri</td><td>Uygulamayı kaldırdığında silinir</td></tr>
+  <tr><td>Reklam verileri</td><td>Her reklam sağlayıcısının gizlilik politikasında belirtildiği şekilde</td></tr>
+  <tr><td>Satın alma kayıtları</td><td>Yasaların gerektirdiği süre boyunca (örneğin Kore'nin Elektronik Ticarette Tüketicinin Korunması Kanunu uyarınca ödeme ve tedarik kayıtları için 5 yıl, şikâyet/anlaşmazlık kayıtları için 3 yıl)</td></tr>
+  <tr><td>Destek e-postaları</td><td>Talep çözüldükten sonra 1 yıl</td></tr>
+</table></div>
+
+<h2>4. Üçüncü taraflar</h2>
+<p>Kişisel bilgilerini satmayız. Aşağıdaki hizmet sağlayıcıları kullanırız; reklam sağlayıcıları ise verileri kendi SDK'ları aracılığıyla doğrudan toplar.</p>
+<div class="table-wrap"><table>
+  <tr><th>Alıcı</th><th>Rol / amaç</th><th>Veriler</th><th>Gizlilik politikası</th></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics, In-App Purchasing)</td><td>Misafir hesabı ve Google Play Games kimlik doğrulaması, buluta kayıt, sunucu saati ve sürüm kontrolü, kullanım istatistikleri, satın alma istatistikleri (hizmet sağlayıcı)</td><td>Oyundaki oyuncu kimliği, Google Play Games oyuncu kimliği ve yetkilendirme kodu, oyun ilerlemesi, satın alma verileri (makbuzlar dâhil), cihaz bilgileri, kullanım istatistiği verileri</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>Reklam aracılığı: birden çok ağdan ödüllü reklam seçme ve sunma, ölçüm, dolandırıcılığı önleme</td><td>Reklam kimliği, IP, cihaz bilgileri, reklam etkileşimleri, yaklaşık konum, oyuncu kimliği</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">ironSource Mobile Gizlilik Politikası</a></td></tr>
+  <tr><td>LevelPlay'in aracılık ettiği reklam ağları: Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>Reklam sunma, ölçüm, kişiselleştirilmiş reklamlar, dolandırıcılığı önleme</td><td>Yukarıdakiyle aynı</td><td>Her ağın gizlilik politikasına bak</td></tr>
+  <tr><td>Google LLC (User Messaging Platform)</td><td>AEA, Birleşik Krallık ve İsviçre'de kişiselleştirilmiş reklam izni formu (Google onaylı izin yönetimi platformu)</td><td>İzin seçimlerin (TCF izin dizesi), cihaz bilgileri, IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Games)</td><td>Android platformunda oturum açma</td><td>Google Play Games oyuncu kimliği, görünen ad, kimlik doğrulama bilgileri</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play ödeme sistemi)</td><td>Android'de ödeme işleme</td><td>Ürün, sipariş numarası, satın alma belirteci (ödeme bilgileri Google tarafından işlenir)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc. (App Store)</td><td>iOS'te ödeme işleme</td><td>Ürün, işlem kimliği, makbuz (ödeme bilgileri Apple tarafından işlenir)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. Uluslararası aktarımlar</h2>
+<p>Kore Cumhuriyeti'nde bulunuyoruz. Oyun'u sunmak ve reklam göstermek için bilgilerin, sen oynarken ağ üzerinden yukarıdaki sağlayıcıların işlettiği sunuculara aktarılır; bu sunucular Amerika Birleşik Devletleri, İsrail, AB ve diğer ülkelerde bulunabilir. Bu sağlayıcılar verileri, geçerli olduğu durumlarda standart sözleşme maddeleri gibi kendi güvenceleriyle korur. Bilgilerinin aktarılmasını istemiyorsan Oyun'u kullanmayı bırakıp kaldırabilirsin.</p>
+
+<h2>6. Reklam kimliği ve kişiselleştirilmiş reklamlar</h2>
+<ul>
+  <li>Oyun'da <strong>yalnızca ödüllü reklamlar</strong> bulunur ve bunları izlemeyi sen seçersin; banner veya geçiş reklamı yoktur.</li>
+  <li>Reklam kimliğini Android'de <strong>Ayarlar → Google → Reklamlar</strong> bölümünden silebilir veya sıfırlayabilirsin. Reklam görmeye devam edersin ancak reklamlar kişiselleştirilmez.</li>
+  <li>AEA, Birleşik Krallık ve İsviçre'de Oyun, herhangi bir reklam istenmeden önce Google'ın User Messaging Platform hizmetinin (Google onaylı bir izin yönetimi platformu) sağladığı bir izin formu gösterir. İzin verebilir, reddedebilir veya her amaç için ayrı seçim yapabilirsin; reddedersen reklamlar kişiselleştirilmez. Yanıtını istediğin zaman, formu yeniden açan <strong>Ayarlar → Hesap → Reklam Gizlilik Seçenekleri</strong> bölümünden değiştirebilirsin.</li>
+  <li>iOS'te, gerekli izin alındıktan sonra Apple'ın App Tracking Transparency (ATT) izni istenebilir. Reddetmen, oynamanı veya ödüllü reklamları kullanmanı engellemez; bu seçimi iOS'te <strong>Ayarlar → Gizlilik ve Güvenlik → Takip</strong> bölümünden değiştirebilirsin.</li>
+  <li>İzin durumu belirlenemezse reklam istekleri bekletilir. Reklam izlemeden oynayabilirsin.</li>
+  <li>Aylık Kart etkinken ödüllü reklamların ödülleri, reklam izlemeden alınabilir.</li>
+  <li>Oyun, web çerezleri kullanmaz.</li>
+</ul>
+
+<h2>7. Hakların ve silme talebinde bulunma</h2>
+<p>İstediğin zaman bilgilerine erişmeyi, bilgilerinin düzeltilmesini, silinmesini veya işlenmesinin durdurulmasını isteyebilirsin. Yaşadığın yere bağlı olarak (örneğin AEA/Birleşik Krallık GDPR, Kaliforniya CCPA/CPRA, Kore PIPA), bir denetim makamına şikâyette bulunma hakkı dâhil ek hakların olabilir. Verilerini silmenin iki yolu vardır; ayrıntılar için <a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html#tr">Hesabını ve verilerini silme</a> sayfasına bak.</p>
+<h3>Oyun'da kendin sil</h3>
+<ol>
+  <li>Oyun'da <strong>Ayarlar</strong> bölümünü aç ve en alttaki <strong>Hesabı Sil</strong> seçeneğine dokun.</li>
+  <li>Onaylamak için <strong>Hesabı ve İlerlemeyi Sil</strong> düğmesine dokun. Bulut kaydın ve oyun hesabın sunucularımızdan hemen silinir, Unity'den kullanım istatistiklerini silmesini isteriz ve cihazında saklanan ilerleme ile onay kayıtları silinir.</li>
+</ol>
+<p>İnternet bağlantısı gerekir. Sonrasında Oyun'u yeniden başlatırsan Şartları tekrar kabul etmen istenir ve yeni bir misafir hesabıyla baştan başlarsın.</p>
+<h3>Ya da e-postayla bizden iste</h3>
+<ol>
+  <li>Oyun'da <strong>Ayarlar</strong> bölümünü aç ve alt kısımda, "UID" ile başlayan satırda <strong>oyuncu kimliğini</strong> bul. Kopyalamak için üzerine dokun.</li>
+  <li><strong>pawintstudio@gmail.com</strong> adresine "Veri silme talebi" konulu bir e-posta gönder ve oyuncu kimliğini ekle.</li>
+  <li>Bu oyuncu kimliğine bağlı sunucu verilerini (ilerleme, oyun paraları, kullanım istatistikleri) 30 gün içinde siler ve onaylamak için yanıt veririz. Yasa gereği saklamamız gereken satın alma kayıtları ayrı olarak saklanır ve bu süre sona erdiğinde silinir.</li>
+</ol>
+<p>Satın alınan elmaslar dâhil, silinen ilerleme ve oyun paraları geri yüklenemez. Cihazındaki veriler, uygulamayı kaldırdığında silinir. Reklam sağlayıcılarının elindeki verilerle bağlantıyı kesmek için reklam kimliğini sil veya sıfırla ya da doğrudan sağlayıcıyla iletişime geç.</p>
+
+<h2>8. Çocuklar</h2>
+<p>Oyun, 13 yaş ve üzeri genel kitleye yöneliktir ve çocukları hedeflemez; reklam SDK'larına çocuklara yönelik bir uygulama olduğunu bildirmez. 13 yaşından küçük (Kore'de 14 yaşından küçük veya ülkende geçerli olan yaşın altındaki) çocuklardan bilerek kişisel bilgi toplamayız. Topladığımızı öğrenirsek bu bilgileri derhâl sileriz. Ebeveynler veya vasiler bize pawintstudio@gmail.com adresinden ulaşabilir.</p>
+
+<h2>9. Güvenlik</h2>
+<p>Oyun ile sunucular arasında gönderilen veriler aktarım sırasında şifrelenir (HTTPS/TLS). Sunucu verileri, erişim denetimleriyle Unity Gaming Services'te saklanır ve şirket içi erişimi en düşük düzeyde tutarız. Bir satın alımı hangi hesabın yaptığını ayırt etmek için kullanılan hesap belirteci, oyuncu kimliğinin geri döndürülemez bir karma değeridir. Hiçbir aktarım veya saklama yöntemi %100 güvenli değildir, ancak bilgilerini korumak için makul önlemler alırız.</p>
+
+<h2>10. Gizlilik sorumlusu</h2>
+<p>Gizlilik ekibi, Pawint Studio · pawintstudio@gmail.com</p>
+
+<h2>11. Bu politikada yapılan değişiklikler</h2>
+<p>Tüm değişiklikleri, yürürlüğe girmelerinden en az 7 gün önce (önemli değişikliklerde 30 gün önce) bu sayfada yayınlar ve aşağıdaki yürürlük tarihini güncelleriz. Önemli değişikliklerde Oyun, açtığında seni ayrıca bilgilendirir ve onayını yeniden ister.</p>
+
+<h2>12. İletişim</h2>
+<p>Pawint Studio · E-posta pawintstudio@gmail.com · Web sitesi https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">Yürürlük tarihi: 25 Aralık 2026 (ilk yayın tarihi 29 Kasım 2026; duyuru 22 Aralık 2026'da yayınlandı: Android'de Google Play Games ile oturum açma eklendi; duyuru 24 Aralık 2026'da yayınlandı: makbuzların ve satın alma istatistiklerinin nasıl işlendiğine ilişkin açıklama düzeltildi; 27 Aralık 2026: yürürlük tarihi, Oyun'un yayınlandığı gün olan 25 Aralık olarak düzeltildi)</p>
+</section>
+
+<!-- ===================== ไทย ===================== -->
+<section class="lang-section" id="th" data-lang="th" lang="th">
+
+<p class="meta">เอกสารนี้เป็นคำแปลที่จัดทำขึ้นเพื่ออำนวยความสะดวกแก่คุณ หากเนื้อหาแตกต่างจากฉบับภาษาอังกฤษ ให้ใช้ฉบับภาษาอังกฤษเป็นหลัก เท่าที่กฎหมายในประเทศของคุณอนุญาต</p>
+
+<p>Pawint Studio ("เรา") เคารพความเป็นส่วนตัวของผู้เล่นเกมมือถือ <strong>RuneBound</strong> ("เกม") นโยบายนี้อธิบายว่าเกมประมวลผลข้อมูลใดบ้าง เพราะเหตุใด แชร์ข้อมูลกับใคร และคุณมีทางเลือกอะไรบ้าง หากฉบับภาษาเกาหลีกับฉบับภาษาอังกฤษแตกต่างกัน ให้ใช้ฉบับภาษาเกาหลีเป็นหลักสำหรับผู้ใช้ในเกาหลีใต้</p>
+
+<div class="note">เกมไม่ได้ขอให้คุณกรอกชื่อ อีเมล หมายเลขโทรศัพท์ ตำแหน่งที่แน่นอน หรือรายชื่อติดต่อ เมื่อคุณยอมรับข้อกำหนดและนโยบายนี้ ระบบจะสร้าง<strong>บัญชีผู้เยี่ยมชม</strong>แบบไม่ระบุตัวตน และใช้<strong>ไอดีผู้เล่นของเกม</strong>ในบัญชีนั้นเพื่อบันทึกความคืบหน้าของคุณ สำหรับ Android คุณสามารถผูกบัญชี <strong>Google Play Games</strong> เพื่อรักษาความคืบหน้าไว้ได้ ส่วน<strong>รหัสโฆษณาและข้อมูลอุปกรณ์</strong>ใช้สำหรับแสดงโฆษณาแบบมีรางวัล คุณเล่นแบบออฟไลน์ได้ โดยความคืบหน้าจะบันทึกไว้ในอุปกรณ์ของคุณ</div>
+
+<h2>1. ข้อมูลที่เราประมวลผล</h2>
+<p>เกมจะขอให้คุณยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวนี้เมื่อคุณเปิดเกมครั้งแรก จนกว่าคุณจะยอมรับ เกมจะไม่เชื่อมต่อกับเซิร์ฟเวอร์เกม ไม่ส่งสถิติการใช้งาน และไม่เริ่มการทำงานของ SDK โฆษณา</p>
+<div class="table-wrap"><table>
+  <tr><th>หมวดหมู่</th><th>ข้อมูล</th><th>วิธีเก็บรวบรวม</th></tr>
+  <tr><td>บัญชีเกมและความคืบหน้า</td><td>ไอดีผู้เล่นของเกม (ไม่ระบุตัวตน) เซสชันการลงชื่อเข้าใช้; ความคืบหน้าของเกม (ทอง เจม และวัตถุดิบที่มี ฮีโร่และการพัฒนาฮีโร่ สถิติด่าน การจัดทีม สถานะของบัตรรายเดือนและพาส บันทึกการส่งมอบสินค้าที่ซื้อ)</td><td>สร้างบัญชีผู้เยี่ยมชมหลังจากที่คุณยอมรับข้อกำหนด; บันทึกบนคลาวด์หลังจบการเล่นแต่ละรอบ หลังการซื้อ และเมื่อแอปสลับไปทำงานในเบื้องหลัง (Unity Gaming Services)</td></tr>
+  <tr><td>การผูกบัญชี Google Play Games (Android)</td><td>ไอดีผู้เล่น Google Play Games ชื่อที่แสดง รหัสการให้สิทธิ์แบบใช้ครั้งเดียว</td><td>ได้รับเมื่อเกมเริ่มทำงาน หากอุปกรณ์นี้ลงชื่อเข้าใช้ Google Play Games อยู่แล้ว หรือเมื่อคุณเลือกผูกบัญชีในหน้าตั้งค่า และส่งไปยัง Unity Authentication เพื่อยืนยันและผูกบัญชีเกมของคุณ ชื่อที่แสดงจะปรากฏบนหน้าจอที่คุณยืนยันบัญชีที่จะผูก เราไม่ได้รับรหัสผ่าน Google หรือที่อยู่อีเมลของคุณ</td></tr>
+  <tr><td>การตรวจสอบเซิร์ฟเวอร์</td><td>แพลตฟอร์ม (Android/iOS) เวอร์ชันแอป</td><td>เมื่อเกมเริ่มทำงาน เพื่อตรวจสอบเวลาของเซิร์ฟเวอร์ การบำรุงรักษา และเวอร์ชันขั้นต่ำ (Unity Cloud Code)</td></tr>
+  <tr><td>การซื้อ</td><td>สินค้าที่ซื้อ ราคาและสกุลเงิน เวลาที่ซื้อ รหัสธุรกรรมของสโตร์ ใบเสร็จ โทเค็นบัญชี (แฮชที่ย้อนกลับไม่ได้ซึ่งสร้างจากไอดีผู้เล่นของเกมของคุณ)</td><td>ดำเนินการผ่านระบบเรียกเก็บเงินของ Google Play หรือ App Store โดยส่งโทเค็นบัญชีไปยังสโตร์พร้อมกับการซื้อเพื่อระบุว่าบัญชีเกมใดเป็นผู้ซื้อ ข้อมูลสินค้า เวลา และรหัสธุรกรรมจะเก็บไว้ในความคืบหน้าของเกมเพื่อป้องกันการส่งมอบซ้ำ ส่วน Unity In-App Purchasing ซึ่งให้บริการฟีเจอร์การซื้อ จะส่งใบเสร็จและรายละเอียดการซื้อไปยัง Unity เพื่อจัดทำสถิติการซื้อ พร้อมกับไอดีผู้เล่นของเกม รหัสการติดตั้ง และข้อมูลอุปกรณ์ของคุณ (เราไม่เคยได้รับรายละเอียดบัตรหรือการชำระเงินของคุณ)</td></tr>
+  <tr><td>โฆษณา</td><td>รหัสโฆษณา (รหัสโฆษณาของ Google ส่วนบน iOS เป็น IDFA เฉพาะเมื่อคุณอนุญาตการติดตาม) ที่อยู่ IP ข้อมูลอุปกรณ์ (รุ่น เวอร์ชันระบบปฏิบัติการ ภาษา ผู้ให้บริการเครือข่าย ขนาดหน้าจอ ฯลฯ) การโต้ตอบกับโฆษณา (การแสดงผล การรับชม) ตำแหน่งโดยประมาณที่ได้จาก IP (ระดับประเทศ/เมือง) ไอดีผู้เล่นของเกม</td><td>SDK โฆษณาเก็บรวบรวมโดยอัตโนมัติเมื่อเตรียมหรือแสดงโฆษณาแบบมีรางวัล (Unity LevelPlay และเครือข่ายโฆษณาที่ Unity LevelPlay เป็นสื่อกลาง)</td></tr>
+  <tr><td>บันทึกความยินยอมเกี่ยวกับโฆษณา</td><td>EEA/สหราชอาณาจักร/สวิตเซอร์แลนด์: ตัวเลือกของคุณในแบบฟอร์มความยินยอมของ Google (สตริงความยินยอม TCF); iOS: สิทธิ์การติดตาม; ตัวเลือกโฆษณาตามความสนใจของคุณในเกม</td><td>เก็บไว้ในอุปกรณ์ของคุณ</td></tr>
+  <tr><td>สถิติการใช้งาน</td><td>ไอดีผู้เล่นของเกม รหัสการติดตั้ง เวลาเริ่มและสิ้นสุดเซสชันและระยะเวลาที่เล่น ข้อมูลอุปกรณ์ (รุ่น เวอร์ชันระบบปฏิบัติการ ภาษา) เวอร์ชันแอป ประเทศที่ได้จาก IP; บันทึกการเล่น (การเริ่ม ผลลัพธ์ และจำนวนเทิร์นของการเล่นแต่ละรอบ การพัฒนาฮีโร่ สรุปยอดคงเหลือของเงินในเกม การเข้าดูร้านค้าและผลการซื้อ การเสนอ การดูจบ ความล้มเหลว และการให้รางวัลของโฆษณาแบบมีรางวัล การจ้างฮีโร่ รางวัลภารกิจรายวันและเป้าหมายรายสัปดาห์ ตัวเลือกเมื่อเซฟขัดแย้งกัน ผลความยินยอมเกี่ยวกับโฆษณา &mdash; เฉพาะตัวเลขและรหัสเท่านั้น)</td><td>Unity Analytics เก็บรวบรวมหลังจากที่คุณยอมรับข้อกำหนด (ไม่เก็บรวบรวมในอุปกรณ์ที่ภูมิภาคหรือเขตเวลาระบุว่าอยู่ใน EEA สหราชอาณาจักร หรือสวิตเซอร์แลนด์)</td></tr>
+  <tr><td>การตั้งค่าของอุปกรณ์</td><td>การตั้งค่าเสียงและเอฟเฟกต์ เวอร์ชันของข้อกำหนดที่ยอมรับ ตัวเลือกโฆษณา</td><td>เก็บไว้ในอุปกรณ์ของคุณเท่านั้น (ไม่ส่งไปยังเซิร์ฟเวอร์)</td></tr>
+</table></div>
+<p>เราไม่เก็บรวบรวมชื่อ ที่อยู่อีเมล หมายเลขโทรศัพท์ ตำแหน่งที่แน่นอน รายชื่อติดต่อ หรือรูปภาพของคุณ หากคุณส่งอีเมลถึงเรา เราจะได้รับที่อยู่อีเมลและข้อความของคุณเพื่อวัตถุประสงค์ในการตอบคุณเท่านั้น เกมไม่ใช้ SDK สำหรับรายงานการขัดข้อง</p>
+
+<h2>2. เหตุผลที่เราใช้ข้อมูล</h2>
+<ul>
+  <li>เพื่อให้บริการเกม: สร้างและลงชื่อเข้าใช้บัญชีผู้เยี่ยมชมของคุณ ผูกบัญชี Google Play Games ของคุณ บันทึกและโหลดความคืบหน้า นับรางวัลรายวันและจำนวนจำกัดของโฆษณาตามเวลาของเซิร์ฟเวอร์ ประกาศการบำรุงรักษาและการอัปเดต</li>
+  <li>เพื่อดำเนินการซื้อในแอป: ยืนยันการซื้อ ส่งมอบไอเทม ป้องกันการส่งมอบซ้ำหรือการส่งมอบโดยทุจริต เก็บสถานะของบัตรรายเดือนและพาส จัดการการคืนเงินและข้อพิพาท</li>
+  <li>เพื่อแสดงโฆษณา: แสดงโฆษณาแบบมีรางวัลที่คุณเลือกและให้รางวัลของโฆษณานั้น วัดประสิทธิภาพของโฆษณา และปรับโฆษณาตามความสนใจในกรณีที่ได้รับอนุญาต</li>
+  <li>การป้องกันการทุจริตและความปลอดภัย: ตรวจจับการทุจริตเกี่ยวกับโฆษณาและการใช้การซื้อในทางที่ผิด</li>
+  <li>เพื่อปรับปรุงเกม: ความสมดุลและคุณภาพของเกม สถิติการใช้งาน (ผู้เล่นที่ใช้งานอยู่ อัตราการกลับมาเล่น) และสถิติการซื้อ</li>
+  <li>เพื่อตอบอีเมลของคุณและดำเนินการตามคำขอลบข้อมูล</li>
+</ul>
+
+<h2>3. ระยะเวลาการเก็บรักษา</h2>
+<div class="table-wrap"><table>
+  <tr><th>ข้อมูล</th><th>ระยะเวลาการเก็บรักษา</th></tr>
+  <tr><td>ไอดีผู้เล่นของเกมและความคืบหน้าของเกม</td><td>ตลอดเวลาที่คุณใช้งานเกม โดยจะลบทันทีเมื่อคุณลบบัญชีในเกม หรือภายใน 30 วันหลังจากคำขอทางอีเมลได้รับการยืนยัน</td></tr>
+  <tr><td>สถิติการใช้งาน</td><td>ตามนโยบายการเก็บรักษาข้อมูลของ Unity Analytics เมื่อคุณลบบัญชี เราจะขอให้ Unity ลบข้อมูลวิเคราะห์ของผู้เล่นรายนั้น</td></tr>
+  <tr><td>ข้อมูลเกมที่เก็บไว้ในอุปกรณ์ของคุณ</td><td>ลบเมื่อคุณถอนการติดตั้งแอป</td></tr>
+  <tr><td>ข้อมูลโฆษณา</td><td>ตามที่กำหนดไว้ในนโยบายความเป็นส่วนตัวของผู้ให้บริการโฆษณาแต่ละราย</td></tr>
+  <tr><td>บันทึกการซื้อ</td><td>ตามที่กฎหมายกำหนด (เช่น 5 ปีสำหรับบันทึกการชำระเงินและการส่งมอบสินค้า และ 3 ปีสำหรับบันทึกข้อร้องเรียน/ข้อพิพาท ตามกฎหมายของเกาหลีใต้ว่าด้วยการคุ้มครองผู้บริโภคในการพาณิชย์อิเล็กทรอนิกส์)</td></tr>
+  <tr><td>อีเมลติดต่อฝ่ายสนับสนุน</td><td>1 ปีหลังจากแก้ไขเรื่องที่สอบถามเสร็จสิ้น</td></tr>
+</table></div>
+
+<h2>4. บุคคลที่สาม</h2>
+<p>เราไม่ขายข้อมูลส่วนบุคคลของคุณ เราใช้ผู้ให้บริการต่อไปนี้ และผู้ให้บริการโฆษณาเก็บรวบรวมข้อมูลโดยตรงผ่าน SDK ของตน</p>
+<div class="table-wrap"><table>
+  <tr><th>ผู้รับข้อมูล</th><th>บทบาท / วัตถุประสงค์</th><th>ข้อมูล</th><th>นโยบายความเป็นส่วนตัว</th></tr>
+  <tr><td>Unity Technologies (Unity Gaming Services: Authentication, Cloud Save, Cloud Code, Analytics, In-App Purchasing)</td><td>การยืนยันตัวตนของบัญชีผู้เยี่ยมชมและ Google Play Games การบันทึกบนคลาวด์ การตรวจสอบเวลาของเซิร์ฟเวอร์และเวอร์ชัน สถิติการใช้งาน สถิติการซื้อ (ผู้ให้บริการ)</td><td>ไอดีผู้เล่นของเกม ไอดีผู้เล่นและรหัสการให้สิทธิ์ของ Google Play Games ความคืบหน้าของเกม ข้อมูลการซื้อ (รวมถึงใบเสร็จ) ข้อมูลอุปกรณ์ ข้อมูลสถิติการใช้งาน</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity LevelPlay (ironSource Mobile / Unity Technologies)</td><td>สื่อกลางโฆษณา: เลือกและแสดงโฆษณาแบบมีรางวัลจากหลายเครือข่าย การวัดผล การป้องกันการทุจริต</td><td>รหัสโฆษณา IP ข้อมูลอุปกรณ์ การโต้ตอบกับโฆษณา ตำแหน่งโดยประมาณ ไอดีผู้เล่นของเกม</td><td><a href="https://developers.is.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">นโยบายความเป็นส่วนตัวของ ironSource Mobile</a></td></tr>
+  <tr><td>เครือข่ายโฆษณาที่ LevelPlay เป็นสื่อกลาง: Unity Ads (Unity Technologies), Google AdMob (Google LLC), Meta Audience Network (Meta Platforms, Inc.)</td><td>การแสดงโฆษณา การวัดผล โฆษณาตามความสนใจ การป้องกันการทุจริต</td><td>เช่นเดียวกับข้างต้น</td><td>ดูนโยบายความเป็นส่วนตัวของแต่ละเครือข่าย</td></tr>
+  <tr><td>Google LLC (User Messaging Platform)</td><td>แบบฟอร์มความยินยอมสำหรับโฆษณาตามความสนใจใน EEA สหราชอาณาจักร และสวิตเซอร์แลนด์ (แพลตฟอร์มการจัดการความยินยอมที่ได้รับการรับรองจาก Google)</td><td>ตัวเลือกความยินยอมของคุณ (สตริงความยินยอม TCF) ข้อมูลอุปกรณ์ IP</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Games)</td><td>การลงชื่อเข้าใช้แพลตฟอร์ม Android</td><td>ไอดีผู้เล่น Google Play Games ชื่อที่แสดง ข้อมูลการยืนยันตัวตน</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Google LLC (Google Play Billing)</td><td>การดำเนินการชำระเงินบน Android</td><td>สินค้า หมายเลขคำสั่งซื้อ โทเค็นการซื้อ (Google เป็นผู้จัดการรายละเอียดการชำระเงิน)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>Apple Inc. (App Store)</td><td>การดำเนินการชำระเงินบน iOS</td><td>สินค้า รหัสธุรกรรม ใบเสร็จ (Apple เป็นผู้จัดการรายละเอียดการชำระเงิน)</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+</table></div>
+
+<h2>5. การถ่ายโอนข้อมูลระหว่างประเทศ</h2>
+<p>เราตั้งอยู่ในสาธารณรัฐเกาหลี ขณะที่คุณเล่น ข้อมูลของคุณจะถูกถ่ายโอนผ่านเครือข่ายไปยังเซิร์ฟเวอร์ที่ผู้ให้บริการข้างต้นดูแล เพื่อให้บริการเกมและแสดงโฆษณา โดยเซิร์ฟเวอร์เหล่านี้อาจตั้งอยู่ในสหรัฐอเมริกา อิสราเอล สหภาพยุโรป และประเทศอื่นๆ ผู้ให้บริการเหล่านี้คุ้มครองข้อมูลด้วยมาตรการคุ้มครองของตนเอง เช่น ข้อสัญญามาตรฐานในกรณีที่ใช้บังคับ หากคุณไม่ต้องการให้ถ่ายโอนข้อมูลของคุณ คุณสามารถหยุดใช้งานเกมและถอนการติดตั้งได้</p>
+
+<h2>6. รหัสโฆษณาและโฆษณาตามความสนใจ</h2>
+<ul>
+  <li>เกม<strong>มีเฉพาะโฆษณาแบบมีรางวัล</strong>ที่คุณเลือกดูเองเท่านั้น โดยไม่มีโฆษณาแบนเนอร์หรือโฆษณาคั่นระหว่างหน้า</li>
+  <li>คุณลบหรือรีเซ็ตรหัสโฆษณาได้ใน Android ที่ <strong>การตั้งค่า → Google → โฆษณา</strong> คุณจะยังคงเห็นโฆษณา แต่จะไม่ใช่โฆษณาตามความสนใจ</li>
+  <li>ใน EEA สหราชอาณาจักร และสวิตเซอร์แลนด์ เกมจะแสดงแบบฟอร์มความยินยอมจาก User Messaging Platform ของ Google (แพลตฟอร์มการจัดการความยินยอมที่ได้รับการรับรองจาก Google) ก่อนที่จะขอโฆษณาใดๆ คุณสามารถให้ความยินยอม ปฏิเสธ หรือเลือกตามวัตถุประสงค์แต่ละข้อได้ หากคุณปฏิเสธ โฆษณาจะไม่ปรับตามความสนใจ คุณเปลี่ยนคำตอบได้ทุกเมื่อที่ <strong>ตั้งค่า → บัญชี → ตัวเลือกความเป็นส่วนตัวของโฆษณา</strong> ซึ่งจะเปิดแบบฟอร์มขึ้นมาอีกครั้ง</li>
+  <li>บน iOS หลังจากขั้นตอนความยินยอมที่เกี่ยวข้อง ระบบอาจขอสิทธิ์ App Tracking Transparency (ATT) ของ Apple แม้คุณปฏิเสธ คุณก็ยังเล่นเกมและดูโฆษณาแบบมีรางวัลได้ และคุณเปลี่ยนการอนุญาตได้ใน iOS ที่ <strong>การตั้งค่า → ความเป็นส่วนตัวและความปลอดภัย → การติดตาม</strong></li>
+  <li>การขอโฆษณาจะรอไว้ก่อนหากยังยืนยันความยินยอมไม่ได้ คุณเล่นเกมได้โดยไม่ต้องดูโฆษณา</li>
+  <li>ขณะที่บัตรรายเดือนใช้งานอยู่ คุณรับรางวัลจากโฆษณาแบบมีรางวัลได้โดยไม่ต้องดูโฆษณา</li>
+  <li>เกมไม่ใช้คุกกี้ของเว็บ</li>
+</ul>
+
+<h2>7. สิทธิ์ของคุณและวิธีขอลบข้อมูล</h2>
+<p>คุณสามารถขอเข้าถึง แก้ไข ลบ หรือหยุดการประมวลผลข้อมูลของคุณได้ทุกเมื่อ คุณอาจมีสิทธิ์เพิ่มเติมโดยขึ้นอยู่กับที่ที่คุณอาศัยอยู่ (เช่น GDPR ของ EEA/สหราชอาณาจักร, CCPA/CPRA ของแคลิฟอร์เนีย, PIPA ของเกาหลีใต้) รวมถึงสิทธิ์ในการยื่นเรื่องร้องเรียนต่อหน่วยงานกำกับดูแล คุณลบข้อมูลของคุณได้สองวิธี ดูรายละเอียดได้ที่<a href="https://pawintstudio.github.io/pawint-legal/runebound/delete.html#th">ลบบัญชีและข้อมูลของคุณ</a></p>
+<h3>ลบด้วยตนเองในเกม</h3>
+<ol>
+  <li>เปิดหน้า <strong>ตั้งค่า</strong> ในเกม แล้วแตะ <strong>ลบบัญชี</strong> ที่ด้านล่างสุด</li>
+  <li>แตะ <strong>ลบบัญชีและความคืบหน้า</strong> เพื่อยืนยัน จากนั้นเซฟบนคลาวด์และบัญชีเกมของคุณจะถูกลบออกจากเซิร์ฟเวอร์ของเราทันที เราจะขอให้ Unity ลบสถิติการใช้งานของคุณ และความคืบหน้ากับบันทึกความยินยอมที่เก็บไว้ในอุปกรณ์ของคุณจะถูกลบ</li>
+</ol>
+<p>คุณต้องเชื่อมต่ออินเทอร์เน็ต หากคุณเปิดเกมอีกครั้งหลังจากนั้น เกมจะขอให้คุณยอมรับข้อกำหนดอีกครั้ง และคุณจะเริ่มเล่นใหม่ด้วยบัญชีผู้เยี่ยมชมใหม่</p>
+<h3>หรือขอให้เราลบทางอีเมล</h3>
+<ol>
+  <li>เปิดหน้า <strong>ตั้งค่า</strong> ในเกม แล้วดู<strong>ไอดีผู้เล่น</strong>ของคุณที่บริเวณด้านล่าง ในบรรทัดที่ขึ้นต้นด้วย "UID" แตะเพื่อคัดลอก</li>
+  <li>ส่งอีเมลไปที่ <strong>pawintstudio@gmail.com</strong> โดยใช้หัวเรื่อง "คำขอลบข้อมูล" และระบุไอดีผู้เล่นของคุณ</li>
+  <li>เราจะลบข้อมูลบนเซิร์ฟเวอร์ที่เชื่อมโยงกับไอดีผู้เล่นนั้น (ความคืบหน้า เงินในเกม สถิติการใช้งาน) ภายใน 30 วัน และตอบกลับเพื่อยืนยัน ส่วนบันทึกการซื้อที่เราต้องเก็บรักษาตามกฎหมายจะเก็บแยกไว้และลบเมื่อสิ้นสุดระยะเวลานั้น</li>
+</ol>
+<p>ความคืบหน้าและเงินในเกมที่ลบไปแล้ว รวมถึงเจมที่ซื้อ จะกู้คืนไม่ได้ ข้อมูลในอุปกรณ์ของคุณจะถูกลบเมื่อคุณถอนการติดตั้งแอป หากต้องการยกเลิกการเชื่อมโยงข้อมูลที่ผู้ให้บริการโฆษณาเก็บไว้ ให้ลบหรือรีเซ็ตรหัสโฆษณาของคุณ หรือติดต่อผู้ให้บริการนั้นโดยตรง</p>
+
+<h2>8. เด็ก</h2>
+<p>เกมนี้มีไว้สำหรับผู้เล่นทั่วไปที่มีอายุ 13 ปีขึ้นไป และไม่ได้มุ่งเป้าไปที่เด็ก โดยเกมไม่ได้แจ้ง SDK โฆษณาว่าเป็นแอปที่มุ่งเป้าไปที่เด็ก เราไม่มีเจตนาเก็บรวบรวมข้อมูลส่วนบุคคลจากเด็กอายุต่ำกว่า 13 ปี (หรือต่ำกว่า 14 ปีในเกาหลีใต้ หรือตามอายุที่ใช้บังคับในประเทศของคุณ) หากเราทราบว่าได้เก็บรวบรวมข้อมูลดังกล่าว เราจะลบโดยเร็ว พ่อแม่หรือผู้ปกครองสามารถติดต่อเราได้ที่ pawintstudio@gmail.com</p>
+
+<h2>9. ความปลอดภัย</h2>
+<p>ข้อมูลที่ส่งระหว่างเกมกับเซิร์ฟเวอร์จะเข้ารหัสระหว่างการส่ง (HTTPS/TLS) ข้อมูลบนเซิร์ฟเวอร์จัดเก็บไว้ใน Unity Gaming Services ที่มีการควบคุมการเข้าถึง และเราจำกัดการเข้าถึงภายในให้น้อยที่สุด โทเค็นบัญชีที่ใช้ระบุว่าบัญชีใดเป็นผู้ซื้อคือแฮชของไอดีผู้เล่นของคุณซึ่งย้อนกลับไม่ได้ ไม่มีวิธีส่งหรือจัดเก็บข้อมูลใดที่ปลอดภัย 100% แต่เราใช้มาตรการตามสมควรเพื่อปกป้องข้อมูลของคุณ</p>
+
+<h2>10. ผู้รับผิดชอบด้านความเป็นส่วนตัว</h2>
+<p>ทีมความเป็นส่วนตัว Pawint Studio · pawintstudio@gmail.com</p>
+
+<h2>11. การเปลี่ยนแปลงนโยบายนี้</h2>
+<p>เราจะประกาศการเปลี่ยนแปลงใดๆ ในหน้านี้อย่างน้อย 7 วันก่อนมีผลบังคับใช้ (30 วันสำหรับการเปลี่ยนแปลงที่สำคัญ) และอัปเดตวันที่มีผลบังคับใช้ด้านล่าง สำหรับการเปลี่ยนแปลงที่สำคัญ เกมจะแจ้งให้คุณทราบและขอให้คุณยอมรับอีกครั้งเมื่อคุณเปิดเกมด้วย</p>
+
+<h2>12. ติดต่อเรา</h2>
+<p>Pawint Studio · อีเมล pawintstudio@gmail.com · เว็บไซต์ https://pawintstudio.github.io/pawint-legal/</p>
+
+<p class="meta">วันที่มีผลบังคับใช้: 25 ธันวาคม 2026 (เผยแพร่ครั้งแรก 29 พฤศจิกายน 2026; ประกาศแจ้งเมื่อ 22 ธันวาคม 2026: เพิ่มการลงชื่อเข้าใช้ Google Play Games บน Android; ประกาศแจ้งเมื่อ 24 ธันวาคม 2026: แก้ไขวิธีจัดการใบเสร็จและสถิติการซื้อให้ถูกต้อง; 27 ธันวาคม 2026: แก้ไขวันที่มีผลบังคับใช้ให้ถูกต้องเป็น 25 ธันวาคม ซึ่งเป็นวันที่เปิดให้บริการเกม)</p>
+</section>
+
 <footer>© 2026 Pawint Studio · RuneBound</footer>
 </main>
 <script>
   (function () {
-    var root = document.documentElement;
     var tabs = [].slice.call(document.querySelectorAll("nav.lang a"));
-    var titles = { en: "RuneBound Privacy Policy", ko: "RuneBound 개인정보처리방침" };
-    function show(lang) {
-      root.lang = lang;
-      document.title = titles[lang];
+    var titles = {"en": "RuneBound Privacy Policy", "ko": "RuneBound 개인정보처리방침", "ja": "RuneBound プライバシーポリシー", "zh": "RuneBound 隱私權政策", "es": "Política de privacidad de RuneBound", "pt": "Política de Privacidade do RuneBound", "de": "Datenschutzerklärung für RuneBound", "fr": "Politique de confidentialité de RuneBound", "ru": "Политика конфиденциальности RuneBound", "id": "Kebijakan Privasi RuneBound", "tr": "RuneBound Gizlilik Politikası", "th": "นโยบายความเป็นส่วนตัวของ RuneBound"};
+    function show(id) {
+      LEGAL.show(id);
+      document.title = titles[id];
       tabs.forEach(function (tab) {
-        var on = tab.hash === "#" + lang;
+        var on = tab.hash === "#" + id;
         tab.setAttribute("aria-selected", on);
         tab.tabIndex = on ? 0 : -1;
       });
@@ -339,7 +1452,7 @@
     }
     document.querySelector("nav.lang").setAttribute("role", "tablist");
     tabs.forEach(function (tab, i) {
-      var panel = document.querySelector(tab.hash);
+      var panel = document.getElementById(tab.hash.slice(1));
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", panel.id);
       panel.setAttribute("role", "tabpanel");
@@ -356,10 +1469,10 @@
       });
     });
     window.addEventListener("hashchange", function () {
-      var lang = location.hash.slice(1);
-      if (titles[lang]) show(lang);
+      var id = location.hash.slice(1);
+      if (LEGAL.has(id)) show(id);
     });
-    show(root.lang);
+    show(LEGAL.start);
   })();
 </script>
 </body>
